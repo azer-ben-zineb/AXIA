@@ -76,14 +76,6 @@ npm run dev
 
 ---
 
-## 🔑 Identifiants Démo (1-Click Login sur `/login`)
-
-| Rôle | Email | Mot de passe | Description |
-| :--- | :--- | :--- | :--- |
-| **Super Admin** | `superadmin@axiavault.com` | `SuperAdmin@123` | Supervision globale multi-tenant |
-| **Admin TechCorp** | `alice@techcorp.com` | `Password@123` | Entreprise Business (Serveurs, Banques, SMTP) |
-| **Admin FinanceGroup** | `francois@financegroup.com` | `Password@123` | Entreprise Pro (Banques, Comptabilité) |
-| **Admin StartupIO** | `isabelle@startupio.com` | `Password@123` | Entreprise Free |
 
 ---
 
