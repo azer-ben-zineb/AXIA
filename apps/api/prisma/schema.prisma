@@ -1,0 +1,532 @@
+// ──────────────────────────────────────────────────────────────────
+// AXIAVault — Prisma Schema
+// Shared-database, shared-schema multi-tenant model.
+// Every tenant-scoped table carries a mandatory `companyId` FK.
+// ──────────────────────────────────────────────────────────────────
+
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["fullTextSearchPostgres"]
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─── Company (Tenant) ────────────────────────────────────────────
+
+model Company {
+  id           String   @id @default(uuid())
+  name         String
+  address      String?
+  logo         String?  // URL or file path
+  country      String?
+  currency     String   @default("EUR")
+  language     String   @default("fr")
+  status       Status   @default(ACTIVE)
+  storageUsed  Int      @default(0) // in bytes
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  users         User[]
+  categories    Category[]
+  dynamicForms  DynamicForm[]
+  recordEntries RecordEntry[]
+  tags          Tag[]
+  folders       Folder[]
+  auditLogs     AuditLog[]
+  subscriptions Subscription[]
+  notifications Notification[]
+  shareLinks    ShareLink[]
+  webhooks      Webhook[]
+
+  @@index([status])
+  @@map("companies")
+}
+
+// ─── User ────────────────────────────────────────────────────────
+
+model User {
+  id               String    @id @default(uuid())
+  name             String
+  email            String    @unique // globally unique
+  phone            String?
+  avatar           String?   // URL or file path
+  password         String    // hashed with Argon2
+  role             Role      @default(USER)
+  status           Status    @default(ACTIVE)
+  companyId        String?   // null for SUPER_ADMIN
+  company          Company?  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  
+  // 2FA future-ready fields
+  twoFactorEnabled Boolean   @default(false)
+  twoFactorSecret  String?
+  
+  deletedAt        DateTime?
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  refreshTokens  RefreshToken[]
+  recordEntries  RecordEntry[]
+  attachments    Attachment[]   @relation("UploadedBy")
+  auditLogs      AuditLog[]
+  notifications  Notification[]
+  shareLinks     ShareLink[]
+
+  @@index([companyId])
+  @@index([email])
+  @@index([role])
+  @@index([status])
+  @@map("users")
+}
+
+// ─── Refresh Token ───────────────────────────────────────────────
+
+model RefreshToken {
+  id        String   @id @default(uuid())
+  token     String   @unique
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  expiresAt DateTime
+  revoked   Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([userId])
+  @@index([token])
+  @@index([expiresAt])
+  @@map("refresh_tokens")
+}
+
+// ─── Category ────────────────────────────────────────────────────
+
+model Category {
+  id          String    @id @default(uuid())
+  name        String
+  icon        String?
+  color       String?   // hex color code
+  description String?
+  companyId   String
+  company     Company   @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  parentId    String?
+  parent      Category? @relation("CategoryTree", fields: [parentId], references: [id], onDelete: SetNull)
+  children    Category[] @relation("CategoryTree")
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  dynamicForms DynamicForm[]
+
+  @@index([companyId])
+  @@index([parentId])
+  @@index([name])
+  @@map("categories")
+}
+
+// ─── Dynamic Form ────────────────────────────────────────────────
+
+model DynamicForm {
+  id          String   @id @default(uuid())
+  name        String
+  description String?
+  categoryId  String
+  category    Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+  companyId   String
+  company     Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  version     Int      @default(1) // for future versioning
+  status      Status   @default(ACTIVE)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  fields       FormField[]
+  recordEntries RecordEntry[]
+
+  @@index([companyId])
+  @@index([categoryId])
+  @@index([status])
+  @@map("dynamic_forms")
+}
+
+// ─── Form Field ──────────────────────────────────────────────────
+
+model FormField {
+  id           String   @id @default(uuid())
+  label        String
+  type         FieldType
+  required     Boolean  @default(false)
+  order        Int      @default(0)
+  placeholder  String?
+  defaultValue Json?
+  options      Json?    // for SELECT, RADIO, MULTI_SELECT: [{ label, value }]
+  validations  Json?    // { minLength, maxLength, min, max, pattern, patternMessage }
+  formId       String
+  form         DynamicForm @relation(fields: [formId], references: [id], onDelete: Cascade)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([formId])
+  @@index([order])
+  @@map("form_fields")
+}
+
+// ─── Record Entry (stored form data) ─────────────────────────────
+
+model RecordEntry {
+  id             String    @id @default(uuid())
+  title          String
+  formId         String
+  form           DynamicForm @relation(fields: [formId], references: [id], onDelete: Cascade)
+  companyId      String
+  company        Company   @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  userId         String
+  user           User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  values         Json      // structured JSON matching FormField definitions
+  folderId       String?
+  folder         Folder?   @relation(fields: [folderId], references: [id], onDelete: SetNull)
+  status         Status    @default(ACTIVE)
+  
+  // Future-ready fields
+  expiresAt      DateTime? // for secret expiration
+  lastRotatedAt  DateTime? // for password rotation tracking
+  
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  tags         RecordTag[]
+  attachments  Attachment[]
+
+  @@index([companyId])
+  @@index([formId])
+  @@index([userId])
+  @@index([folderId])
+  @@index([status])
+  @@index([title])
+  @@map("record_entries")
+}
+
+// ─── Tag ─────────────────────────────────────────────────────────
+
+model Tag {
+  id        String   @id @default(uuid())
+  name      String
+  color     String   // hex color code
+  companyId String
+  company   Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  records RecordTag[]
+
+  @@unique([name, companyId])
+  @@index([companyId])
+  @@map("tags")
+}
+
+// ─── Record ↔ Tag (junction) ─────────────────────────────────────
+
+model RecordTag {
+  id       String      @id @default(uuid())
+  recordId String
+  record   RecordEntry @relation(fields: [recordId], references: [id], onDelete: Cascade)
+  tagId    String
+  tag      Tag         @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@unique([recordId, tagId])
+  @@index([recordId])
+  @@index([tagId])
+  @@map("record_tags")
+}
+
+// ─── Folder ──────────────────────────────────────────────────────
+
+model Folder {
+  id        String   @id @default(uuid())
+  name      String
+  companyId String
+  company   Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  parentId  String?
+  parent    Folder?  @relation("FolderTree", fields: [parentId], references: [id], onDelete: SetNull)
+  children  Folder[] @relation("FolderTree")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  recordEntries RecordEntry[]
+
+  @@index([companyId])
+  @@index([parentId])
+  @@map("folders")
+}
+
+// ─── Attachment ──────────────────────────────────────────────────
+
+model Attachment {
+  id         String      @id @default(uuid())
+  filename   String
+  mimeType   String
+  size       Int         // in bytes
+  path       String      // file path or URL
+  recordId   String
+  record     RecordEntry @relation(fields: [recordId], references: [id], onDelete: Cascade)
+  uploadedBy String
+  uploader   User        @relation("UploadedBy", fields: [uploadedBy], references: [id], onDelete: Cascade)
+  createdAt  DateTime    @default(now())
+
+  @@index([recordId])
+  @@index([uploadedBy])
+  @@map("attachments")
+}
+
+// ─── Audit Log ───────────────────────────────────────────────────
+
+model AuditLog {
+  id         String      @id @default(uuid())
+  action     AuditAction
+  entity     EntityType
+  entityId   String?
+  userId     String?
+  user       User?       @relation(fields: [userId], references: [id], onDelete: SetNull)
+  companyId  String?
+  company    Company?    @relation(fields: [companyId], references: [id], onDelete: SetNull)
+  oldValue   Json?
+  newValue   Json?
+  ip         String?
+  userAgent  String?
+  result     AuditResult @default(SUCCESS)
+  timestamp  DateTime    @default(now())
+
+  @@index([companyId])
+  @@index([userId])
+  @@index([entity])
+  @@index([action])
+  @@index([timestamp])
+  @@map("audit_logs")
+}
+
+// ─── Subscription Plan ───────────────────────────────────────────
+
+model SubscriptionPlan {
+  id        String   @id @default(uuid())
+  name      String   @unique
+  tier      PlanTier @unique
+  price     Decimal  @db.Decimal(10, 2)
+  limits    Json     // { maxUsers, maxCategories, maxForms, maxRecords, maxStorageMB, maxAttachments }
+  features  Json     // string array of feature flags
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  subscriptions Subscription[]
+
+  @@map("subscription_plans")
+}
+
+// ─── Subscription ────────────────────────────────────────────────
+
+model Subscription {
+  id            String             @id @default(uuid())
+  companyId     String
+  company       Company            @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  planId        String
+  plan          SubscriptionPlan   @relation(fields: [planId], references: [id])
+  status        SubscriptionStatus @default(ACTIVE)
+  startDate     DateTime           @default(now())
+  endDate       DateTime?
+  paymentMethod String?
+  createdAt     DateTime           @default(now())
+  updatedAt     DateTime           @updatedAt
+
+  payments Payment[]
+
+  @@index([companyId])
+  @@index([planId])
+  @@index([status])
+  @@map("subscriptions")
+}
+
+// ─── Payment (Simulated) ─────────────────────────────────────────
+
+model Payment {
+  id             String        @id @default(uuid())
+  subscriptionId String
+  subscription   Subscription  @relation(fields: [subscriptionId], references: [id], onDelete: Cascade)
+  amount         Decimal       @db.Decimal(10, 2)
+  status         PaymentStatus @default(PENDING)
+  method         String?
+  invoiceNumber  String?       @unique
+  paidAt         DateTime?
+  createdAt      DateTime      @default(now())
+
+  @@index([subscriptionId])
+  @@index([status])
+  @@map("payments")
+}
+
+// ─── Notification ────────────────────────────────────────────────
+
+model Notification {
+  id          String             @id @default(uuid())
+  type        NotificationType   @default(IN_APP)
+  recipientId String
+  recipient   User               @relation(fields: [recipientId], references: [id], onDelete: Cascade)
+  companyId   String?
+  company     Company?           @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  title       String?
+  content     String
+  status      NotificationStatus @default(PENDING)
+  readAt      DateTime?
+  createdAt   DateTime           @default(now())
+
+  @@index([recipientId])
+  @@index([companyId])
+  @@index([status])
+  @@map("notifications")
+}
+
+// ─── Share Link (Future-ready) ───────────────────────────────────
+
+model ShareLink {
+  id          String    @id @default(uuid())
+  token       String    @unique @default(uuid())
+  recordId    String
+  permissions Json?     // { canView: true, canEdit: false }
+  expiresAt   DateTime?
+  createdBy   String
+  creator     User      @relation(fields: [createdBy], references: [id], onDelete: Cascade)
+  companyId   String
+  company     Company   @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  accessCount Int       @default(0)
+  maxAccess   Int?      // null = unlimited
+  isActive    Boolean   @default(true)
+  createdAt   DateTime  @default(now())
+
+  @@index([token])
+  @@index([recordId])
+  @@index([companyId])
+  @@map("share_links")
+}
+
+// ─── Webhook (Future-ready) ──────────────────────────────────────
+
+model Webhook {
+  id        String   @id @default(uuid())
+  url       String
+  events    Json     // string array of event names
+  secret    String   // for HMAC verification
+  companyId String
+  company   Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  isActive  Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([companyId])
+  @@map("webhooks")
+}
+
+// ─── Enums ───────────────────────────────────────────────────────
+
+enum Role {
+  SUPER_ADMIN
+  ADMIN
+  MANAGER
+  USER
+}
+
+enum Status {
+  ACTIVE
+  INACTIVE
+  SUSPENDED
+  DELETED
+}
+
+enum FieldType {
+  TEXT
+  PASSWORD
+  TEXTAREA
+  NUMBER
+  EMAIL
+  URL
+  DATE
+  TIME
+  CHECKBOX
+  RADIO
+  SELECT
+  MULTI_SELECT
+  COLOR
+  FILE
+  IMAGE
+  JSON
+  MARKDOWN
+}
+
+enum PlanTier {
+  FREE
+  PRO
+  BUSINESS
+  ENTERPRISE
+}
+
+enum SubscriptionStatus {
+  ACTIVE
+  CANCELLED
+  EXPIRED
+  PAST_DUE
+  TRIALING
+}
+
+enum PaymentStatus {
+  PENDING
+  SUCCESS
+  FAILED
+  REFUNDED
+}
+
+enum NotificationType {
+  EMAIL
+  SMS
+  PUSH
+  IN_APP
+}
+
+enum NotificationStatus {
+  PENDING
+  SENT
+  READ
+  FAILED
+}
+
+enum AuditAction {
+  CREATE
+  UPDATE
+  DELETE
+  LOGIN
+  LOGOUT
+  LOGIN_FAILED
+  DOWNLOAD
+  EXPORT
+  IMPORT
+  PASSWORD_RESET
+  PASSWORD_CHANGE
+  PERMISSION_CHANGE
+  SUBSCRIPTION_CHANGE
+  COMPANY_DISABLED
+  COMPANY_ENABLED
+}
+
+enum AuditResult {
+  SUCCESS
+  FAILURE
+}
+
+enum EntityType {
+  USER
+  COMPANY
+  CATEGORY
+  DYNAMIC_FORM
+  FORM_FIELD
+  RECORD_ENTRY
+  TAG
+  FOLDER
+  ATTACHMENT
+  SUBSCRIPTION
+  PAYMENT
+  NOTIFICATION
+}

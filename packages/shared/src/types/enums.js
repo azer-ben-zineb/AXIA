@@ -1,0 +1,118 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.EntityType = exports.AuditResult = exports.AuditAction = exports.NotificationStatus = exports.NotificationType = exports.PaymentMethod = exports.PaymentStatus = exports.SubscriptionStatus = exports.PlanTier = exports.FieldType = exports.Status = exports.Role = void 0;
+var Role;
+(function (Role) {
+    Role["SUPER_ADMIN"] = "SUPER_ADMIN";
+    Role["ADMIN"] = "ADMIN";
+    Role["MANAGER"] = "MANAGER";
+    Role["USER"] = "USER";
+})(Role || (exports.Role = Role = {}));
+var Status;
+(function (Status) {
+    Status["ACTIVE"] = "ACTIVE";
+    Status["INACTIVE"] = "INACTIVE";
+    Status["SUSPENDED"] = "SUSPENDED";
+    Status["DELETED"] = "DELETED";
+})(Status || (exports.Status = Status = {}));
+var FieldType;
+(function (FieldType) {
+    FieldType["TEXT"] = "TEXT";
+    FieldType["PASSWORD"] = "PASSWORD";
+    FieldType["TEXTAREA"] = "TEXTAREA";
+    FieldType["NUMBER"] = "NUMBER";
+    FieldType["EMAIL"] = "EMAIL";
+    FieldType["URL"] = "URL";
+    FieldType["DATE"] = "DATE";
+    FieldType["TIME"] = "TIME";
+    FieldType["CHECKBOX"] = "CHECKBOX";
+    FieldType["RADIO"] = "RADIO";
+    FieldType["SELECT"] = "SELECT";
+    FieldType["MULTI_SELECT"] = "MULTI_SELECT";
+    FieldType["COLOR"] = "COLOR";
+    FieldType["FILE"] = "FILE";
+    FieldType["IMAGE"] = "IMAGE";
+    FieldType["JSON"] = "JSON";
+    FieldType["MARKDOWN"] = "MARKDOWN";
+})(FieldType || (exports.FieldType = FieldType = {}));
+var PlanTier;
+(function (PlanTier) {
+    PlanTier["FREE"] = "FREE";
+    PlanTier["PRO"] = "PRO";
+    PlanTier["BUSINESS"] = "BUSINESS";
+    PlanTier["ENTERPRISE"] = "ENTERPRISE";
+})(PlanTier || (exports.PlanTier = PlanTier = {}));
+var SubscriptionStatus;
+(function (SubscriptionStatus) {
+    SubscriptionStatus["ACTIVE"] = "ACTIVE";
+    SubscriptionStatus["CANCELLED"] = "CANCELLED";
+    SubscriptionStatus["EXPIRED"] = "EXPIRED";
+    SubscriptionStatus["PAST_DUE"] = "PAST_DUE";
+    SubscriptionStatus["TRIALING"] = "TRIALING";
+})(SubscriptionStatus || (exports.SubscriptionStatus = SubscriptionStatus = {}));
+var PaymentStatus;
+(function (PaymentStatus) {
+    PaymentStatus["PENDING"] = "PENDING";
+    PaymentStatus["SUCCESS"] = "SUCCESS";
+    PaymentStatus["FAILED"] = "FAILED";
+    PaymentStatus["REFUNDED"] = "REFUNDED";
+})(PaymentStatus || (exports.PaymentStatus = PaymentStatus = {}));
+var PaymentMethod;
+(function (PaymentMethod) {
+    PaymentMethod["CREDIT_CARD"] = "CREDIT_CARD";
+    PaymentMethod["BANK_TRANSFER"] = "BANK_TRANSFER";
+    PaymentMethod["PAYPAL"] = "PAYPAL";
+})(PaymentMethod || (exports.PaymentMethod = PaymentMethod = {}));
+var NotificationType;
+(function (NotificationType) {
+    NotificationType["EMAIL"] = "EMAIL";
+    NotificationType["SMS"] = "SMS";
+    NotificationType["PUSH"] = "PUSH";
+    NotificationType["IN_APP"] = "IN_APP";
+})(NotificationType || (exports.NotificationType = NotificationType = {}));
+var NotificationStatus;
+(function (NotificationStatus) {
+    NotificationStatus["PENDING"] = "PENDING";
+    NotificationStatus["SENT"] = "SENT";
+    NotificationStatus["READ"] = "READ";
+    NotificationStatus["FAILED"] = "FAILED";
+})(NotificationStatus || (exports.NotificationStatus = NotificationStatus = {}));
+var AuditAction;
+(function (AuditAction) {
+    AuditAction["CREATE"] = "CREATE";
+    AuditAction["UPDATE"] = "UPDATE";
+    AuditAction["DELETE"] = "DELETE";
+    AuditAction["LOGIN"] = "LOGIN";
+    AuditAction["LOGOUT"] = "LOGOUT";
+    AuditAction["LOGIN_FAILED"] = "LOGIN_FAILED";
+    AuditAction["DOWNLOAD"] = "DOWNLOAD";
+    AuditAction["EXPORT"] = "EXPORT";
+    AuditAction["IMPORT"] = "IMPORT";
+    AuditAction["PASSWORD_RESET"] = "PASSWORD_RESET";
+    AuditAction["PASSWORD_CHANGE"] = "PASSWORD_CHANGE";
+    AuditAction["PERMISSION_CHANGE"] = "PERMISSION_CHANGE";
+    AuditAction["SUBSCRIPTION_CHANGE"] = "SUBSCRIPTION_CHANGE";
+    AuditAction["COMPANY_DISABLED"] = "COMPANY_DISABLED";
+    AuditAction["COMPANY_ENABLED"] = "COMPANY_ENABLED";
+})(AuditAction || (exports.AuditAction = AuditAction = {}));
+var AuditResult;
+(function (AuditResult) {
+    AuditResult["SUCCESS"] = "SUCCESS";
+    AuditResult["FAILURE"] = "FAILURE";
+})(AuditResult || (exports.AuditResult = AuditResult = {}));
+var EntityType;
+(function (EntityType) {
+    EntityType["USER"] = "USER";
+    EntityType["COMPANY"] = "COMPANY";
+    EntityType["CATEGORY"] = "CATEGORY";
+    EntityType["DYNAMIC_FORM"] = "DYNAMIC_FORM";
+    EntityType["FORM_FIELD"] = "FORM_FIELD";
+    EntityType["RECORD_ENTRY"] = "RECORD_ENTRY";
+    EntityType["TAG"] = "TAG";
+    EntityType["FOLDER"] = "FOLDER";
+    EntityType["ATTACHMENT"] = "ATTACHMENT";
+    EntityType["SUBSCRIPTION"] = "SUBSCRIPTION";
+    EntityType["PAYMENT"] = "PAYMENT";
+    EntityType["NOTIFICATION"] = "NOTIFICATION";
+})(EntityType || (exports.EntityType = EntityType = {}));
+//# sourceMappingURL=enums.js.map

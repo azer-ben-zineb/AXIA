@@ -1,0 +1,363 @@
+'use client';
+
+import React, { useState } from 'react';
+import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { apiClient } from '@/lib/api-client';
+import { RecordCard } from '@/components/ui/record-card';
+import { VaultSearchBar } from '@/components/ui/vault-search-bar';
+import { CategoryFilterChips } from '@/components/ui/category-filter-chips';
+import { Plus, X, Shield, Key, AlertCircle, Check } from 'lucide-react';
+
+export default function RecordsPage() {
+  const queryClient = useQueryClient();
+  const [searchQuery, setSearchQuery] = useState('');
+  const [selectedCategoryId, setSelectedCategoryId] = useState<string | undefined>();
+  const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
+
+  // Form creation modal state
+  const [selectedFormId, setSelectedFormId] = useState<string>('');
+  const [recordTitle, setRecordTitle] = useState('');
+  const [formValues, setFormValues] = useState<Record<string, any>>({});
+  const [validationError, setValidationError] = useState<string | null>(null);
+
+  // Fetch Categories
+  const { data: categories = [] } = useQuery({
+    queryKey: ['categories'],
+    queryFn: async () => {
+      const res: any = await apiClient.get('/categories');
+      return res.data || res;
+    },
+  });
+
+  // Fetch Available Dynamic Forms
+  const { data: forms = [] } = useQuery({
+    queryKey: ['dynamic-forms'],
+    queryFn: async () => {
+      const res: any = await apiClient.get('/forms');
+      return res.data || res;
+    },
+  });
+
+  // Fetch Records with filters
+  const { data: recordsData, isLoading } = useQuery({
+    queryKey: ['records', searchQuery, selectedCategoryId],
+    queryFn: async () => {
+      const params = new URLSearchParams();
+      if (searchQuery) params.append('q', searchQuery);
+      if (selectedCategoryId) params.append('categoryId', selectedCategoryId);
+
+      const res: any = await apiClient.get(`/records?${params.toString()}`);
+      return res.data || res;
+    },
+  });
+
+  const records = recordsData?.records || [];
+
+  // Selected form definition for dynamic field rendering
+  const activeForm = forms.find((f: any) => f.id === selectedFormId);
+
+  // Create Record Mutation
+  const createRecordMutation = useMutation({
+    mutationFn: async (payload: any) => {
+      return apiClient.post('/records', payload);
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['records'] });
+      queryClient.invalidateQueries({ queryKey: ['dashboard-stats'] });
+      setIsCreateModalOpen(false);
+      setRecordTitle('');
+      setFormValues({});
+      setSelectedFormId('');
+      setValidationError(null);
+    },
+    onError: (err: any) => {
+      setValidationError(
+        err.response?.data?.message || err.message || 'Erreur lors de la création',
+      );
+    },
+  });
+
+  const handleCreateSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setValidationError(null);
+
+    if (!selectedFormId) {
+      setValidationError('Veuillez sélectionner un formulaire');
+      return;
+    }
+    if (!recordTitle) {
+      setValidationError('Veuillez saisir un titre');
+      return;
+    }
+
+    createRecordMutation.mutate({
+      title: recordTitle,
+      formId: selectedFormId,
+      values: formValues,
+    });
+  };
+
+  const handleDeleteRecord = async (id: string) => {
+    if (confirm('Voulez-vous vraiment supprimer cet enregistrement ?')) {
+      await apiClient.delete(`/records/${id}`);
+      queryClient.invalidateQueries({ queryKey: ['records'] });
+      queryClient.invalidateQueries({ queryKey: ['dashboard-stats'] });
+    }
+  };
+
+  return (
+    <div className="space-y-6 max-w-6xl">
+      {/* Page Header */}
+      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <h1 className="text-2xl font-black text-[#222222] tracking-tight">
+            Coffre-fort Numérique
+          </h1>
+          <p className="text-xs text-gray-500 font-medium">
+            Accédez en toute sécurité à vos serveurs, clés SSH, comptes bancaires et tokens API.
+          </p>
+        </div>
+
+        <button
+          onClick={() => setIsCreateModalOpen(true)}
+          className="airbnb-btn-primary flex items-center gap-2 text-xs shadow-md"
+        >
+          <Plus className="w-4 h-4" />
+          <span>Nouveau Secret</span>
+        </button>
+      </div>
+
+      {/* Floating Vault Search Bar */}
+      <VaultSearchBar
+        onSearch={(query, categoryId) => {
+          setSearchQuery(query);
+          if (categoryId !== undefined) setSelectedCategoryId(categoryId);
+        }}
+        categories={categories}
+        initialQuery={searchQuery}
+        initialCategory={selectedCategoryId}
+      />
+
+      {/* Category Filter Chips */}
+      <CategoryFilterChips
+        categories={categories}
+        selectedCategoryId={selectedCategoryId}
+        onSelectCategory={(id) => setSelectedCategoryId(id)}
+      />
+
+      {/* Vault Records Grid */}
+      {isLoading ? (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {[1, 2, 3, 4, 5, 6].map((i) => (
+            <div key={i} className="airbnb-card p-6 bg-white animate-pulse space-y-3">
+              <div className="h-4 bg-gray-200 rounded w-1/3" />
+              <div className="h-6 bg-gray-200 rounded w-2/3" />
+              <div className="h-20 bg-gray-100 rounded-xl" />
+            </div>
+          ))}
+        </div>
+      ) : records.length > 0 ? (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {records.map((r: any) => (
+            <RecordCard
+              key={r.id}
+              id={r.id}
+              title={r.title}
+              categoryName={r.form?.category?.name}
+              categoryColor={r.form?.category?.color}
+              folderName={r.folder?.name}
+              tags={r.tags?.map((t: any) => t.tag)}
+              values={r.values || {}}
+              updatedAt={r.updatedAt}
+              onDelete={() => handleDeleteRecord(r.id)}
+            />
+          ))}
+        </div>
+      ) : (
+        <div className="airbnb-card p-12 bg-white text-center flex flex-col items-center justify-center space-y-3">
+          <div className="w-12 h-12 rounded-2xl bg-rose-50 text-[#ff385c] flex items-center justify-center">
+            <Shield className="w-6 h-6" />
+          </div>
+          <h3 className="text-base font-bold text-[#222222]">
+            Aucun enregistrement trouvé
+          </h3>
+          <p className="text-xs text-gray-400 max-w-sm">
+            Essayez de modifier votre recherche ou créez un nouveau secret dans le coffre-fort.
+          </p>
+          <button
+            onClick={() => setIsCreateModalOpen(true)}
+            className="airbnb-btn-primary text-xs"
+          >
+            Ajouter un secret
+          </button>
+        </div>
+      )}
+
+      {/* Dynamic Create Record Modal */}
+      {isCreateModalOpen && (
+        <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl animate-in zoom-in-95 duration-200">
+            <div className="flex items-center justify-between border-b border-gray-100 pb-4 mb-4">
+              <div className="flex items-center gap-2">
+                <div className="w-8 h-8 rounded-xl bg-rose-50 text-[#ff385c] flex items-center justify-center font-bold">
+                  <Key className="w-4 h-4" />
+                </div>
+                <h3 className="text-lg font-bold text-[#222222]">
+                  Nouveau Secret Vault
+                </h3>
+              </div>
+              <button
+                onClick={() => setIsCreateModalOpen(false)}
+                className="p-1.5 rounded-full text-gray-400 hover:bg-gray-100"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            {validationError && (
+              <div className="mb-4 p-3 rounded-xl bg-red-50 border border-red-100 text-xs text-red-600 flex items-center gap-2">
+                <AlertCircle className="w-4 h-4 text-red-500 shrink-0" />
+                <span>{validationError}</span>
+              </div>
+            )}
+
+            <form onSubmit={handleCreateSubmit} className="space-y-4">
+              {/* Form Selector */}
+              <div>
+                <label className="block text-xs font-bold text-gray-700 mb-1">
+                  Type de Formulaire Dynamique
+                </label>
+                <select
+                  value={selectedFormId}
+                  onChange={(e) => {
+                    setSelectedFormId(e.target.value);
+                    setFormValues({});
+                  }}
+                  className="w-full p-3 border border-gray-200 rounded-2xl text-xs text-[#222222] font-semibold focus:outline-none focus:border-[#ff385c]"
+                  required
+                >
+                  <option value="">Sélectionnez un modèle (Serveur, Banque, SMTP...)</option>
+                  {forms.map((f: any) => (
+                    <option key={f.id} value={f.id}>
+                      {f.name} ({f.category?.name || 'Général'})
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              {/* Record Title */}
+              <div>
+                <label className="block text-xs font-bold text-gray-700 mb-1">
+                  Titre du Secret
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={recordTitle}
+                  onChange={(e) => setRecordTitle(e.target.value)}
+                  placeholder="ex: srv-prod-01 — Serveur Web Principal"
+                  className="w-full p-3 border border-gray-200 rounded-2xl text-xs text-[#222222] focus:outline-none focus:border-[#ff385c]"
+                />
+              </div>
+
+              {/* Dynamically Rendered Form Fields */}
+              {activeForm && activeForm.fields && activeForm.fields.length > 0 && (
+                <div className="space-y-3 pt-3 border-t border-gray-100">
+                  <p className="text-xs font-bold text-gray-500 uppercase tracking-wider">
+                    Champs requis ({activeForm.name})
+                  </p>
+
+                  {activeForm.fields.map((field: any) => (
+                    <div key={field.id}>
+                      <label className="block text-xs font-semibold text-gray-700 mb-1">
+                        {field.label} {field.required && <span className="text-red-500">*</span>}
+                      </label>
+
+                      {field.type === 'SELECT' ? (
+                        <select
+                          value={formValues[field.label] || ''}
+                          onChange={(e) =>
+                            setFormValues((prev) => ({
+                              ...prev,
+                              [field.label]: e.target.value,
+                            }))
+                          }
+                          className="w-full p-2.5 border border-gray-200 rounded-xl text-xs text-[#222222]"
+                          required={field.required}
+                        >
+                          <option value="">Choisir une option...</option>
+                          {field.options?.map((opt: any) => (
+                            <option key={opt.value} value={opt.value}>
+                              {opt.label}
+                            </option>
+                          ))}
+                        </select>
+                      ) : field.type === 'TEXTAREA' || field.type === 'MARKDOWN' ? (
+                        <textarea
+                          rows={3}
+                          value={formValues[field.label] || ''}
+                          onChange={(e) =>
+                            setFormValues((prev) => ({
+                              ...prev,
+                              [field.label]: e.target.value,
+                            }))
+                          }
+                          placeholder={field.placeholder}
+                          className="w-full p-2.5 border border-gray-200 rounded-xl text-xs text-[#222222]"
+                          required={field.required}
+                        />
+                      ) : (
+                        <input
+                          type={
+                            field.type === 'PASSWORD'
+                              ? 'password'
+                              : field.type === 'NUMBER'
+                              ? 'number'
+                              : field.type === 'EMAIL'
+                              ? 'email'
+                              : 'text'
+                          }
+                          value={formValues[field.label] ?? ''}
+                          onChange={(e) =>
+                            setFormValues((prev) => ({
+                              ...prev,
+                              [field.label]:
+                                field.type === 'NUMBER'
+                                  ? Number(e.target.value)
+                                  : e.target.value,
+                            }))
+                          }
+                          placeholder={field.placeholder}
+                          className="w-full p-2.5 border border-gray-200 rounded-xl text-xs text-[#222222]"
+                          required={field.required}
+                        />
+                      )}
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              {/* Submit Buttons */}
+              <div className="pt-4 flex items-center justify-end gap-3 border-t border-gray-100">
+                <button
+                  type="button"
+                  onClick={() => setIsCreateModalOpen(false)}
+                  className="airbnb-btn-secondary text-xs"
+                >
+                  Annuler
+                </button>
+                <button
+                  type="submit"
+                  disabled={createRecordMutation.isPending}
+                  className="airbnb-btn-primary text-xs"
+                >
+                  {createRecordMutation.isPending ? 'Enregistrement...' : 'Enregistrer le secret'}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
