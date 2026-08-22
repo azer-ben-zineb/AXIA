@@ -19,10 +19,7 @@ export class RedisService implements OnModuleDestroy {
 
   async onModuleDestroy(): Promise<void> {
     await this.client.quit();
-    this.logger.log('Redis disconnected');
   }
-
-  // ─── Key-Value Operations ──────────────────────────────────
 
   async get(key: string): Promise<string | null> {
     return this.client.get(key);
@@ -41,11 +38,8 @@ export class RedisService implements OnModuleDestroy {
   }
 
   async exists(key: string): Promise<boolean> {
-    const result = await this.client.exists(key);
-    return result === 1;
+    return (await this.client.exists(key)) === 1;
   }
-
-  // ─── JSON Operations ──────────────────────────────────────
 
   async getJson<T>(key: string): Promise<T | null> {
     const value = await this.get(key);
@@ -61,8 +55,6 @@ export class RedisService implements OnModuleDestroy {
     await this.set(key, JSON.stringify(value), ttlSeconds);
   }
 
-  // ─── JWT Blacklist ──────────────────────────────────────────
-
   async blacklistJwt(jti: string, ttlSeconds: number): Promise<void> {
     await this.set(`jwt:blacklist:${jti}`, '1', ttlSeconds);
   }
@@ -71,9 +63,7 @@ export class RedisService implements OnModuleDestroy {
     return this.exists(`jwt:blacklist:${jti}`);
   }
 
-  // ─── OTP Operations ────────────────────────────────────────
-
-  async setOtp(identifier: string, otp: string, ttlSeconds: number = 600): Promise<void> {
+  async setOtp(identifier: string, otp: string, ttlSeconds = 600): Promise<void> {
     await this.set(`otp:${identifier}`, otp, ttlSeconds);
   }
 
@@ -84,8 +74,6 @@ export class RedisService implements OnModuleDestroy {
   async deleteOtp(identifier: string): Promise<void> {
     await this.del(`otp:${identifier}`);
   }
-
-  // ─── Cache Operations ──────────────────────────────────────
 
   async getCache<T>(prefix: string, key: string): Promise<T | null> {
     return this.getJson<T>(`cache:${prefix}:${key}`);
@@ -99,7 +87,6 @@ export class RedisService implements OnModuleDestroy {
     if (key) {
       await this.del(`cache:${prefix}:${key}`);
     } else {
-      // Invalidate all keys with this prefix
       const keys = await this.client.keys(`cache:${prefix}:*`);
       if (keys.length > 0) {
         await this.client.del(...keys);

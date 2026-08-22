@@ -14,30 +14,16 @@ export interface Response<T> {
 }
 
 @Injectable()
-export class TransformInterceptor<T>
-  implements NestInterceptor<T, Response<T>>
-{
-  intercept(
-    context: ExecutionContext,
-    next: CallHandler,
-  ): Observable<Response<T>> {
-    const response = context.switchToHttp().getResponse();
-    const statusCode = response.statusCode;
+export class TransformInterceptor<T> implements NestInterceptor<T, Response<T>> {
+  intercept(context: ExecutionContext, next: CallHandler): Observable<Response<T>> {
+    const statusCode = context.switchToHttp().getResponse().statusCode;
 
     return next.handle().pipe(
       map((res) => {
-        // If response already has data/meta format, pass it through
         if (res && typeof res === 'object' && 'data' in res) {
-          return {
-            statusCode,
-            ...res,
-          };
+          return { statusCode, ...res };
         }
-
-        return {
-          statusCode,
-          data: res,
-        };
+        return { statusCode, data: res };
       }),
     );
   }

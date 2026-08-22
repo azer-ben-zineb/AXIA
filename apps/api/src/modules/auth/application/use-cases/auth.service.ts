@@ -72,21 +72,15 @@ export class AuthService {
     };
 
     const accessToken = this.jwtService.sign(payload, {
-      secret: this.configService.get<string>(
-        'JWT_ACCESS_SECRET',
-        'default-access-secret-32-chars-long',
-      ),
-      expiresIn: 900, // 15 minutes in seconds
+      secret: this.configService.get<string>('JWT_ACCESS_SECRET', 'default-access-secret-32-chars-long'),
+      expiresIn: 900,
     });
 
     const refreshToken = this.jwtService.sign(
       { sub: user.id, jti: uuidv4() },
       {
-        secret: this.configService.get<string>(
-          'JWT_REFRESH_SECRET',
-          'default-refresh-secret-32-chars-long',
-        ),
-        expiresIn: 604800, // 7 days in seconds
+        secret: this.configService.get<string>('JWT_REFRESH_SECRET', 'default-refresh-secret-32-chars-long'),
+        expiresIn: 604800,
       },
     );
 
@@ -108,21 +102,11 @@ export class AuthService {
 
   async login(dto: LoginDto): Promise<AuthTokens> {
     const user = await this.authRepository.findByEmail(dto.email);
-    if (!user) {
-      throw new UnauthorizedException('Invalid email or password');
-    }
+    if (!user) throw new UnauthorizedException('Invalid email or password');
+    if (!user.isActive()) throw new UnauthorizedException('Account is inactive or suspended');
 
-    if (!user.isActive()) {
-      throw new UnauthorizedException('Account is inactive or suspended');
-    }
-
-    const isValidPassword = await this.verifyPassword(
-      user.password,
-      dto.password,
-    );
-    if (!isValidPassword) {
-      throw new UnauthorizedException('Invalid email or password');
-    }
+    const isValid = await this.verifyPassword(user.password, dto.password);
+    if (!isValid) throw new UnauthorizedException('Invalid email or password');
 
     return this.generateTokens(user);
   }
@@ -132,10 +116,8 @@ export class AuthService {
       throw new BadRequestException('Passwords do not match');
     }
 
-    const existingUser = await this.authRepository.findByEmail(dto.email);
-    if (existingUser) {
-      throw new BadRequestException('Email already registered');
-    }
+    const existing = await this.authRepository.findByEmail(dto.email);
+    if (existing) throw new BadRequestException('Email already registered');
 
     const passwordHash = await this.hashPassword(dto.password);
 
@@ -153,21 +135,16 @@ export class AuthService {
   async refreshToken(refreshToken: string): Promise<{ accessToken: string; refreshToken: string }> {
     try {
       const payload = this.jwtService.verify(refreshToken, {
-        secret: this.configService.get<string>(
-          'JWT_REFRESH_SECRET',
-          'default-refresh-secret-32-chars-long',
-        ),
+        secret: this.configService.get<string>('JWT_REFRESH_SECRET', 'default-refresh-secret-32-chars-long'),
       });
 
-      const storedToken = await this.authRepository.findRefreshToken(refreshToken);
-      if (!storedToken || storedToken.revoked || storedToken.expiresAt < new Date()) {
+      const stored = await this.authRepository.findRefreshToken(refreshToken);
+      if (!stored || stored.revoked || stored.expiresAt < new Date()) {
         throw new UnauthorizedException('Invalid or expired refresh token');
       }
 
       const user = await this.authRepository.findById(payload.sub);
-      if (!user || !user.isActive()) {
-        throw new UnauthorizedException('User not found or inactive');
-      }
+      if (!user || !user.isActive()) throw new UnauthorizedException('User not found or inactive');
 
       await this.authRepository.revokeRefreshToken(refreshToken);
 
@@ -189,31 +166,31 @@ export class AuthService {
     if (accessToken) {
       try {
         const decoded: any = this.jwtService.decode(accessToken);
-        if (decoded && decoded.jti && decoded.exp) {
+        if (decoded?.jti && decoded?.exp) {
           const ttl = Math.max(0, decoded.exp - Math.floor(Date.now() / 1000));
           if (ttl > 0) {
             await this.redisService.blacklistJwt(decoded.jti, ttl);
           }
         }
       } catch {
-        // Ignore decode error
+        // token already expired or malformed — nothing to blacklist
       }
     }
   }
 
   async forgotPassword(dto: ForgotPasswordDto): Promise<{ message: string }> {
-    const user = await this.authRepository.findByEmail(dto.email);
     const genericResponse = {
-      message:
-        'If an account exists with that email, a password reset token has been generated.',
+      message: 'If an account exists with that email, a password reset token has been sent.',
     };
 
+    const user = await this.authRepository.findByEmail(dto.email);
     if (!user) return genericResponse;
 
     const otp = uuidv4();
     await this.redisService.setOtp(user.email, otp, 900);
 
-    console.log(`[MOCK EMAIL] Password reset for ${user.email}: Token = ${otp}`);
+    // TODO: replace with real email service
+    console.log(`[DEV] Password reset OTP for ${user.email}: ${otp}`);
 
     return genericResponse;
   }
@@ -222,8 +199,6 @@ export class AuthService {
     if (dto.password !== dto.confirmPassword) {
       throw new BadRequestException('Passwords do not match');
     }
-
-    const passwordHash = await this.hashPassword(dto.password);
 
     const redis = this.redisService.getClient();
     const keys = await redis.keys('otp:*');
@@ -237,15 +212,12 @@ export class AuthService {
       }
     }
 
-    if (!matchedEmail) {
-      throw new BadRequestException('Invalid or expired reset token');
-    }
+    if (!matchedEmail) throw new BadRequestException('Invalid or expired reset token');
 
     const user = await this.authRepository.findByEmail(matchedEmail);
-    if (!user) {
-      throw new NotFoundException('User not found');
-    }
+    if (!user) throw new NotFoundException('User not found');
 
+    const passwordHash = await this.hashPassword(dto.password);
     await this.authRepository.updateUserPassword(user.id, passwordHash);
     await this.redisService.deleteOtp(matchedEmail);
 

@@ -1,7 +1,5 @@
 import { Injectable, Inject, NotFoundException } from '@nestjs/common';
-import {
-  IRECORD_REPOSITORY,
-} from '../../domain/repositories/record.repository.interface';
+import { IRECORD_REPOSITORY } from '../../domain/repositories/record.repository.interface';
 import type { IRecordRepository } from '../../domain/repositories/record.repository.interface';
 import { DynamicFormsService } from '../../../dynamic-forms/application/use-cases/dynamic-forms.service';
 import { EncryptionService } from '../../../../common/services/encryption.service';
@@ -28,13 +26,11 @@ export class RecordsService {
   }) {
     const { records, total } = await this.recordRepository.findAll(params);
 
-    const decryptedRecords = records.map((r: any) => ({
-      ...r,
-      values: this.encryptionService.decryptRecordValues(r.values),
-    }));
-
     return {
-      records: decryptedRecords,
+      records: records.map((r: any) => ({
+        ...r,
+        values: this.encryptionService.decryptRecordValues(r.values),
+      })),
       meta: {
         total,
         page: params.page,
@@ -46,9 +42,7 @@ export class RecordsService {
 
   async findOne(id: string, companyId: string) {
     const record = await this.recordRepository.findById(id, companyId);
-    if (!record) {
-      throw new NotFoundException('Record entry not found');
-    }
+    if (!record) throw new NotFoundException('Record entry not found');
     return {
       ...record,
       values: this.encryptionService.decryptRecordValues(record.values as any),
@@ -56,19 +50,10 @@ export class RecordsService {
   }
 
   async create(dto: CreateRecordInput & { companyId: string; userId: string }) {
-    // 1. Fetch form definition
     const form = await this.dynamicFormsService.findOne(dto.formId, dto.companyId);
-
-    // 2. Validate submitted values against form definition using dynamic Zod engine
-    const validatedValues = this.dynamicFormsService.validateSubmission(
-      form.fields,
-      dto.values,
-    );
-
-    // 3. Encrypt sensitive values using AES-256-GCM before saving to database
+    const validatedValues = this.dynamicFormsService.validateSubmission(form.fields, dto.values);
     const encryptedValues = this.encryptionService.encryptRecordValues(validatedValues);
 
-    // 4. Persist encrypted record
     const created = await this.recordRepository.create({
       title: dto.title,
       formId: dto.formId,
@@ -79,10 +64,7 @@ export class RecordsService {
       tagIds: dto.tagIds,
     });
 
-    return {
-      ...created,
-      values: validatedValues,
-    };
+    return { ...created, values: validatedValues };
   }
 
   async update(id: string, companyId: string, dto: UpdateRecordInput) {
@@ -91,15 +73,14 @@ export class RecordsService {
     let validatedValues = existing.values;
     if (dto.values) {
       const form = await this.dynamicFormsService.findOne(existing.formId, companyId);
-      const existingObj = (existing.values && typeof existing.values === 'object') ? existing.values : {};
+      const base = (existing.values && typeof existing.values === 'object') ? existing.values : {};
       validatedValues = this.dynamicFormsService.validateSubmission(
         form.fields,
-        { ...existingObj, ...dto.values },
+        { ...base, ...dto.values },
       ) as any;
     }
 
     const encryptedValues = this.encryptionService.encryptRecordValues(validatedValues);
-
     const updated = await this.recordRepository.update(id, companyId, {
       title: dto.title,
       values: encryptedValues,
@@ -107,10 +88,7 @@ export class RecordsService {
       tagIds: dto.tagIds,
     });
 
-    return {
-      ...updated,
-      values: validatedValues,
-    };
+    return { ...updated, values: validatedValues };
   }
 
   async remove(id: string, companyId: string) {
@@ -120,11 +98,7 @@ export class RecordsService {
   }
 
   async exportRecords(companyId: string, format: 'json' | 'csv' = 'json') {
-    const { records } = await this.recordRepository.findAll({
-      companyId,
-      page: 1,
-      limit: 1000,
-    });
+    const { records } = await this.recordRepository.findAll({ companyId, page: 1, limit: 1000 });
 
     if (format === 'csv') {
       const headers = ['ID', 'Titre', 'Formulaire', 'Catégorie', 'Dossier', 'Date de création'];
@@ -150,7 +124,11 @@ export class RecordsService {
     }));
   }
 
-  async importRecords(companyId: string, userId: string, items: Array<{ title: string; formId: string; values: any }>) {
+  async importRecords(
+    companyId: string,
+    userId: string,
+    items: Array<{ title: string; formId: string; values: any }>,
+  ) {
     const imported: any[] = [];
     for (const item of items) {
       if (item.title && item.formId) {

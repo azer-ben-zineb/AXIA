@@ -21,7 +21,7 @@ export class PlanLimitGuard implements CanActivate {
   constructor(
     private readonly reflector: Reflector,
     private readonly prisma: PrismaService,
-  ) { }
+  ) {}
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
     const resource = this.reflector.getAllAndOverride<PlanLimitResource>(
@@ -31,26 +31,24 @@ export class PlanLimitGuard implements CanActivate {
 
     if (!resource) return true;
 
-    const request = context.switchToHttp().getRequest();
-    const user = request.user as UserPayload | undefined;
-
-    if (!user || !user.companyId) return true;
+    const user = context.switchToHttp().getRequest().user as UserPayload | undefined;
+    if (!user?.companyId) return true;
     if (user.role === Role.SUPER_ADMIN) return true;
 
-    // Fetch company's active subscription plan
     const activeSub = await this.prisma.subscription.findFirst({
       where: { companyId: user.companyId, status: 'ACTIVE' },
       include: { plan: true },
     });
 
-    if (!activeSub || !activeSub.plan) return true;
+    if (!activeSub?.plan) return true;
+
     const limits: any = activeSub.plan.limits;
 
     if (resource === 'users' && limits?.maxUsers !== undefined && limits.maxUsers !== -1) {
-      const currentUsersCount = await this.prisma.user.count({
+      const count = await this.prisma.user.count({
         where: { companyId: user.companyId, deletedAt: null },
       });
-      if (currentUsersCount >= limits.maxUsers) {
+      if (count >= limits.maxUsers) {
         throw new ForbiddenException(
           `Abonnement ${activeSub.plan.name} : Limite maximale de ${limits.maxUsers} utilisateurs atteinte. Veuillez mettre à niveau votre forfait.`,
         );
@@ -58,10 +56,10 @@ export class PlanLimitGuard implements CanActivate {
     }
 
     if (resource === 'forms' && limits?.maxForms !== undefined && limits.maxForms !== -1) {
-      const currentFormsCount = await this.prisma.dynamicForm.count({
+      const count = await this.prisma.dynamicForm.count({
         where: { companyId: user.companyId },
       });
-      if (currentFormsCount >= limits.maxForms) {
+      if (count >= limits.maxForms) {
         throw new ForbiddenException(
           `Abonnement ${activeSub.plan.name} : Limite maximale de ${limits.maxForms} formulaires atteinte. Veuillez mettre à niveau votre forfait.`,
         );
@@ -69,10 +67,10 @@ export class PlanLimitGuard implements CanActivate {
     }
 
     if (resource === 'records' && limits?.maxRecords !== undefined && limits.maxRecords !== -1) {
-      const currentRecordsCount = await this.prisma.recordEntry.count({
+      const count = await this.prisma.recordEntry.count({
         where: { companyId: user.companyId },
       });
-      if (currentRecordsCount >= limits.maxRecords) {
+      if (count >= limits.maxRecords) {
         throw new ForbiddenException(
           `Abonnement ${activeSub.plan.name} : Limite maximale de ${limits.maxRecords} enregistrements vault atteinte. Veuillez mettre à niveau votre forfait.`,
         );

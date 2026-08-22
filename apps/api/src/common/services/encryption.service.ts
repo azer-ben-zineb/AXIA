@@ -12,34 +12,23 @@ export class EncryptionService {
       'ENCRYPTION_MASTER_KEY',
       'axiavault-master-encryption-key-32bytes-secret!',
     );
-    // Derive a 256-bit (32-byte) key using PBKDF2/scrypt
     this.key = crypto.scryptSync(masterSecret, 'axiavault-aes-256-salt', 32);
   }
 
-  /**
-   * Encrypts plain text using AES-256-GCM.
-   * Returns string format `iv:authTag:ciphertext`
-   */
   encrypt(text: string): string {
     if (!text) return text;
-    const iv = crypto.randomBytes(12); // 96-bit IV standard for GCM
+    const iv = crypto.randomBytes(12);
     const cipher = crypto.createCipheriv(this.algorithm, this.key, iv);
 
     let encrypted = cipher.update(text, 'utf8', 'hex');
     encrypted += cipher.final('hex');
 
     const authTag = cipher.getAuthTag().toString('hex');
-
     return `${iv.toString('hex')}:${authTag}:${encrypted}`;
   }
 
-  /**
-   * Decrypts AES-256-GCM formatted ciphertext `iv:authTag:ciphertext`
-   */
   decrypt(ciphertext: string): string {
-    if (!ciphertext || !ciphertext.includes(':')) {
-      return ciphertext;
-    }
+    if (!ciphertext || !ciphertext.includes(':')) return ciphertext;
 
     const parts = ciphertext.split(':');
     if (parts.length !== 3) return ciphertext;
@@ -57,10 +46,6 @@ export class EncryptionService {
     return decrypted;
   }
 
-  /**
-   * Scans a Record's values payload and automatically encrypts sensitive fields
-   * (passwords, secrets, keys, pins, tokens, IBANs) at rest.
-   */
   encryptRecordValues(values: Record<string, any>): Record<string, any> {
     if (!values) return {};
     const result: Record<string, any> = {};
@@ -79,11 +64,9 @@ export class EncryptionService {
           lowerKey.includes('iban') ||
           lowerKey.includes('card');
 
-        if (isSensitive && !val.startsWith('enc:')) {
-          result[key] = `enc:${this.encrypt(val)}`;
-        } else {
-          result[key] = val;
-        }
+        result[key] = isSensitive && !val.startsWith('enc:')
+          ? `enc:${this.encrypt(val)}`
+          : val;
       } else {
         result[key] = val;
       }
@@ -91,9 +74,6 @@ export class EncryptionService {
     return result;
   }
 
-  /**
-   * Decrypts sensitive fields marked with `enc:` prefix in Record values.
-   */
   decryptRecordValues(values: Record<string, any>): Record<string, any> {
     if (!values) return {};
     const result: Record<string, any> = {};
@@ -101,8 +81,7 @@ export class EncryptionService {
     for (const [key, val] of Object.entries(values)) {
       if (typeof val === 'string' && val.startsWith('enc:')) {
         try {
-          const rawCipher = val.replace('enc:', '');
-          result[key] = this.decrypt(rawCipher);
+          result[key] = this.decrypt(val.replace('enc:', ''));
         } catch {
           result[key] = val;
         }

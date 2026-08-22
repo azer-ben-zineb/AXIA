@@ -26,11 +26,8 @@ export class JwtStrategy extends PassportStrategy(Strategy, 'jwt') {
   }
 
   async validate(req: any, payload: any): Promise<UserPayload> {
-    // Check if token is blacklisted in Redis
     if (payload.jti) {
-      const isBlacklisted = await this.redisService.isJwtBlacklisted(
-        payload.jti,
-      );
+      const isBlacklisted = await this.redisService.isJwtBlacklisted(payload.jti);
       if (isBlacklisted) {
         throw new UnauthorizedException('Token has been revoked');
       }
