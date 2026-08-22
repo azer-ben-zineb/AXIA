@@ -6,13 +6,18 @@ import { apiClient } from '@/lib/api-client';
 import { RecordCard } from '@/components/ui/record-card';
 import { VaultSearchBar } from '@/components/ui/vault-search-bar';
 import { CategoryFilterChips } from '@/components/ui/category-filter-chips';
-import { Plus, X, Shield, Key, AlertCircle, Check } from 'lucide-react';
+import { ViewToggle } from '@/components/ui/view-toggle';
+import { PasswordGeneratorModal } from '@/components/ui/password-generator';
+import { Plus, X, Shield, Key, AlertCircle, Trash2, Folder, Tag, Sparkles } from 'lucide-react';
 
 export default function RecordsPage() {
   const queryClient = useQueryClient();
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategoryId, setSelectedCategoryId] = useState<string | undefined>();
   const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
+  const [isPasswordGenOpen, setIsPasswordGenOpen] = useState(false);
+  const [activePasswordField, setActivePasswordField] = useState<string | null>(null);
+  const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
 
   // Form creation modal state
   const [selectedFormId, setSelectedFormId] = useState<string>('');
@@ -118,13 +123,16 @@ export default function RecordsPage() {
           </p>
         </div>
 
-        <button
-          onClick={() => setIsCreateModalOpen(true)}
-          className="airbnb-btn-primary flex items-center gap-2 text-xs shadow-md"
-        >
-          <Plus className="w-4 h-4" />
-          <span>Nouveau Secret</span>
-        </button>
+        <div className="flex items-center gap-3">
+          <ViewToggle viewMode={viewMode} onViewChange={setViewMode} />
+          <button
+            onClick={() => setIsCreateModalOpen(true)}
+            className="airbnb-btn-primary flex items-center gap-2 text-xs shadow-md"
+          >
+            <Plus className="w-4 h-4" />
+            <span>Nouveau Secret</span>
+          </button>
+        </div>
       </div>
 
       {/* Floating Vault Search Bar */}
@@ -145,9 +153,9 @@ export default function RecordsPage() {
         onSelectCategory={(id) => setSelectedCategoryId(id)}
       />
 
-      {/* Vault Records Grid */}
+      {/* Vault Records Display */}
       {isLoading ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <div className={viewMode === 'grid' ? "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" : "space-y-3"}>
           {[1, 2, 3, 4, 5, 6].map((i) => (
             <div key={i} className="airbnb-card p-6 bg-white animate-pulse space-y-3">
               <div className="h-4 bg-gray-200 rounded w-1/3" />
@@ -157,22 +165,99 @@ export default function RecordsPage() {
           ))}
         </div>
       ) : records.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {records.map((r: any) => (
-            <RecordCard
-              key={r.id}
-              id={r.id}
-              title={r.title}
-              categoryName={r.form?.category?.name}
-              categoryColor={r.form?.category?.color}
-              folderName={r.folder?.name}
-              tags={r.tags?.map((t: any) => t.tag)}
-              values={r.values || {}}
-              updatedAt={r.updatedAt}
-              onDelete={() => handleDeleteRecord(r.id)}
-            />
-          ))}
-        </div>
+        viewMode === 'grid' ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {records.map((r: any) => (
+              <RecordCard
+                key={r.id}
+                id={r.id}
+                title={r.title}
+                categoryName={r.form?.category?.name}
+                categoryColor={r.form?.category?.color}
+                folderName={r.folder?.name}
+                tags={r.tags?.map((t: any) => t.tag)}
+                values={r.values || {}}
+                updatedAt={r.updatedAt}
+                onDelete={() => handleDeleteRecord(r.id)}
+              />
+            ))}
+          </div>
+        ) : (
+          /* List View Table */
+          <div className="airbnb-card bg-white overflow-hidden">
+            <div className="overflow-x-auto">
+              <table className="w-full text-left text-xs">
+                <thead className="bg-gray-50 border-b border-gray-100 text-gray-400 font-bold uppercase tracking-wider">
+                  <tr>
+                    <th className="px-4 py-3">Titre & Catégorie</th>
+                    <th className="px-4 py-3">Dossier</th>
+                    <th className="px-4 py-3">Tags</th>
+                    <th className="px-4 py-3">Modifié le</th>
+                    <th className="px-4 py-3 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-gray-100 font-medium">
+                  {records.map((r: any) => (
+                    <tr key={r.id} className="hover:bg-rose-50/30 transition-colors">
+                      <td className="px-4 py-3">
+                        <div className="flex items-center gap-3">
+                          <div
+                            className="w-3 h-3 rounded-full shrink-0"
+                            style={{ backgroundColor: r.form?.category?.color || '#3b82f6' }}
+                          />
+                          <div>
+                            <p className="font-bold text-[#222222]">{r.title}</p>
+                            <p className="text-[10px] text-gray-400">
+                              {r.form?.category?.name || 'Général'}
+                            </p>
+                          </div>
+                        </div>
+                      </td>
+                      <td className="px-4 py-3">
+                        {r.folder?.name ? (
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-50 text-amber-700 text-[10px] font-bold">
+                            <Folder className="w-3 h-3" />
+                            {r.folder.name}
+                          </span>
+                        ) : (
+                          <span className="text-gray-400 text-[10px]">—</span>
+                        )}
+                      </td>
+                      <td className="px-4 py-3">
+                        <div className="flex flex-wrap gap-1">
+                          {r.tags && r.tags.length > 0 ? (
+                            r.tags.map((t: any) => (
+                              <span
+                                key={t.tag.id}
+                                className="px-2 py-0.5 rounded-full text-[10px] font-bold text-white"
+                                style={{ backgroundColor: t.tag.color || '#ef4444' }}
+                              >
+                                {t.tag.name}
+                              </span>
+                            ))
+                          ) : (
+                            <span className="text-gray-400 text-[10px]">—</span>
+                          )}
+                        </div>
+                      </td>
+                      <td className="px-4 py-3 text-gray-500 text-[11px]">
+                        {new Date(r.updatedAt).toLocaleDateString('fr-FR')}
+                      </td>
+                      <td className="px-4 py-3 text-right">
+                        <button
+                          onClick={() => handleDeleteRecord(r.id)}
+                          className="text-gray-400 hover:text-red-500 p-1.5 rounded-lg transition-colors"
+                        >
+                          <Trash2 className="w-4 h-4" />
+                        </button>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )
       ) : (
         <div className="airbnb-card p-12 bg-white text-center flex flex-col items-center justify-center space-y-3">
           <div className="w-12 h-12 rounded-2xl bg-rose-50 text-[#ff385c] flex items-center justify-center">
@@ -267,75 +352,112 @@ export default function RecordsPage() {
                     Champs requis ({activeForm.name})
                   </p>
 
-                  {activeForm.fields.map((field: any) => (
-                    <div key={field.id}>
-                      <label className="block text-xs font-semibold text-gray-700 mb-1">
-                        {field.label} {field.required && <span className="text-red-500">*</span>}
-                      </label>
+                  {activeForm.fields.map((field: any) => {
+                    const isPasswordField = field.type === 'PASSWORD' || field.label.toLowerCase().includes('password') || field.label.toLowerCase().includes('mot de passe');
+                    // Find an email from form values if entered (e.g. Host email, user email)
+                    const contextualEmail = Object.entries(formValues).find(([k, v]) => 
+                      typeof v === 'string' && v.includes('@')
+                    )?.[1] as string | undefined;
 
-                      {field.type === 'SELECT' ? (
-                        <select
-                          value={formValues[field.label] || ''}
-                          onChange={(e) =>
-                            setFormValues((prev) => ({
-                              ...prev,
-                              [field.label]: e.target.value,
-                            }))
-                          }
-                          className="w-full p-2.5 border border-gray-200 rounded-xl text-xs text-[#222222]"
-                          required={field.required}
-                        >
-                          <option value="">Choisir une option...</option>
-                          {field.options?.map((opt: any) => (
-                            <option key={opt.value} value={opt.value}>
-                              {opt.label}
-                            </option>
-                          ))}
-                        </select>
-                      ) : field.type === 'TEXTAREA' || field.type === 'MARKDOWN' ? (
-                        <textarea
-                          rows={3}
-                          value={formValues[field.label] || ''}
-                          onChange={(e) =>
-                            setFormValues((prev) => ({
-                              ...prev,
-                              [field.label]: e.target.value,
-                            }))
-                          }
-                          placeholder={field.placeholder}
-                          className="w-full p-2.5 border border-gray-200 rounded-xl text-xs text-[#222222]"
-                          required={field.required}
-                        />
-                      ) : (
-                        <input
-                          type={
-                            field.type === 'PASSWORD'
-                              ? 'password'
-                              : field.type === 'NUMBER'
-                              ? 'number'
-                              : field.type === 'EMAIL'
-                              ? 'email'
-                              : 'text'
-                          }
-                          value={formValues[field.label] ?? ''}
-                          onChange={(e) =>
-                            setFormValues((prev) => ({
-                              ...prev,
-                              [field.label]:
-                                field.type === 'NUMBER'
-                                  ? Number(e.target.value)
-                                  : e.target.value,
-                            }))
-                          }
-                          placeholder={field.placeholder}
-                          className="w-full p-2.5 border border-gray-200 rounded-xl text-xs text-[#222222]"
-                          required={field.required}
-                        />
-                      )}
-                    </div>
-                  ))}
+                    return (
+                      <div key={field.id}>
+                        <div className="flex items-center justify-between mb-1">
+                          <label className="block text-xs font-semibold text-gray-700">
+                            {field.label} {field.required && <span className="text-red-500">*</span>}
+                          </label>
+
+                          {isPasswordField && (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setActivePasswordField(field.label);
+                                setIsPasswordGenOpen(true);
+                              }}
+                              className="text-[10px] font-bold text-[#ff385c] hover:underline flex items-center gap-1"
+                            >
+                              <Sparkles className="w-3 h-3" />
+                              <span>Générer ({contextualEmail ? 'depuis email' : 'sécurisé'})</span>
+                            </button>
+                          )}
+                        </div>
+
+                        {field.type === 'SELECT' ? (
+                          <select
+                            value={formValues[field.label] || ''}
+                            onChange={(e) =>
+                              setFormValues((prev) => ({
+                                ...prev,
+                                [field.label]: e.target.value,
+                              }))
+                            }
+                            className="w-full p-2.5 border border-gray-200 rounded-xl text-xs text-[#222222]"
+                            required={field.required}
+                          >
+                            <option value="">Choisir une option...</option>
+                            {field.options?.map((opt: any) => (
+                              <option key={opt.value} value={opt.value}>
+                                {opt.label}
+                              </option>
+                            ))}
+                          </select>
+                        ) : field.type === 'TEXTAREA' || field.type === 'MARKDOWN' ? (
+                          <textarea
+                            rows={3}
+                            value={formValues[field.label] || ''}
+                            onChange={(e) =>
+                              setFormValues((prev) => ({
+                                ...prev,
+                                [field.label]: e.target.value,
+                              }))
+                            }
+                            placeholder={field.placeholder}
+                            className="w-full p-2.5 border border-gray-200 rounded-xl text-xs text-[#222222]"
+                            required={field.required}
+                          />
+                        ) : (
+                          <input
+                            type={
+                              field.type === 'PASSWORD'
+                                ? 'text'
+                                : field.type === 'NUMBER'
+                                ? 'number'
+                                : field.type === 'EMAIL'
+                                ? 'email'
+                                : 'text'
+                            }
+                            value={formValues[field.label] ?? ''}
+                            onChange={(e) =>
+                              setFormValues((prev) => ({
+                                ...prev,
+                                [field.label]:
+                                  field.type === 'NUMBER'
+                                    ? Number(e.target.value)
+                                    : e.target.value,
+                              }))
+                            }
+                            placeholder={field.placeholder}
+                            className={`w-full p-2.5 border border-gray-200 rounded-xl text-xs text-[#222222] ${
+                              field.type === 'PASSWORD' ? 'font-mono bg-gray-50/50' : ''
+                            }`}
+                            required={field.required}
+                          />
+                        )}
+                      </div>
+                    );
+                  })}
                 </div>
               )}
+
+              <PasswordGeneratorModal
+                email={Object.entries(formValues).find(([k, v]) => typeof v === 'string' && v.includes('@'))?.[1] as string | undefined}
+                isOpen={isPasswordGenOpen}
+                onClose={() => setIsPasswordGenOpen(false)}
+                onApply={(pwd) => {
+                  if (activePasswordField) {
+                    setFormValues((prev) => ({ ...prev, [activePasswordField]: pwd }));
+                  }
+                }}
+              />
 
               {/* Submit Buttons */}
               <div className="pt-4 flex items-center justify-end gap-3 border-t border-gray-100">

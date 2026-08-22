@@ -28,7 +28,7 @@ async function bootstrap() {
     origin: origins,
     credentials: true,
     methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Authorization', 'X-Company-Id'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'X-Company-Id', 'X-CSRF-Token', 'X-Requested-With'],
   });
 
   // Global Validation Pipe

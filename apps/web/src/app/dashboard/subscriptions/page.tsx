@@ -84,23 +84,40 @@ export default function SubscriptionsPage() {
           return (
             <div
               key={plan.id}
-              className={`airbnb-card p-6 bg-white flex flex-col justify-between relative ${
+              className={`airbnb-card !overflow-visible p-6 bg-white flex flex-col justify-between relative mt-3 ${
                 isProOrBusiness ? 'border-2 border-[#ff385c] shadow-lg' : ''
               }`}
             >
               {isProOrBusiness && (
-                <span className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-[#ff385c] text-white shadow-sm">
-                  Populaire
+                <span className="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-[#ff385c] text-white shadow-md z-20 whitespace-nowrap">
+                  {plan.tier === 'PRO' ? 'Recommandé' : 'Populaire'}
                 </span>
               )}
 
               <div>
                 <h3 className="text-lg font-black text-[#222222]">{plan.name}</h3>
                 <div className="my-3">
-                  <span className="text-3xl font-black text-[#222222]">
-                    {plan.price === 0 ? '0€' : `${plan.price}€`}
-                  </span>
-                  <span className="text-xs text-gray-400 font-medium"> / mois</span>
+                  {plan.tier === 'PRO' ? (
+                    <div className="flex items-baseline gap-2 flex-wrap">
+                      <span className="text-3xl font-black text-[#222222]">
+                        {Math.round(plan.price * 0.8)}€
+                      </span>
+                      <span className="text-sm font-bold text-gray-400 line-through">
+                        {plan.price}€
+                      </span>
+                      <span className="text-xs font-black text-white bg-emerald-500 px-2 py-0.5 rounded-full">
+                        -20%
+                      </span>
+                      <span className="text-xs text-gray-400 font-medium">/ mois</span>
+                    </div>
+                  ) : (
+                    <>
+                      <span className="text-3xl font-black text-[#222222]">
+                        {plan.price === 0 ? '0€' : `${plan.price}€`}
+                      </span>
+                      <span className="text-xs text-gray-400 font-medium"> / mois</span>
+                    </>
+                  )}
                 </div>
 
                 <div className="space-y-2.5 pt-4 border-t border-gray-100 text-xs text-gray-600">

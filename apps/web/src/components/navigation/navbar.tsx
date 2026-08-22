@@ -10,22 +10,19 @@ export function Navbar() {
   const [dropdownOpen, setDropdownOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-gray-100 px-6 py-3 transition-all">
-      <div className="flex items-center justify-between max-w-7xl mx-auto">
-        {/* Brand Logo */}
-        <Link href="/dashboard" className="flex items-center gap-2.5 group">
-          <div className="w-10 h-10 rounded-2xl bg-gradient-to-tr from-[#ff385c] to-[#e00b41] flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
-            <Shield className="w-6 h-6 fill-current stroke-none" />
-          </div>
-          <div>
-            <span className="text-xl font-black tracking-tight text-[#222222]">
-              AXIA<span className="text-[#ff385c]">Vault</span>
-            </span>
-            <span className="hidden sm:inline-block text-[10px] uppercase tracking-wider text-gray-400 font-bold ml-1.5 px-1.5 py-0.5 rounded bg-gray-100">
-              SaaS Vault
+    <header className="sticky top-0 z-30 bg-[#f8f9fc]/80 backdrop-blur-md border-b border-slate-200/80 px-6 py-3.5 transition-all">
+      <div className="flex items-center justify-between w-full">
+        {/* Workspace Breadcrumb & Tenant Indicator */}
+        <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2">
+            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+            <span className="text-xs font-bold text-slate-700">
+              {user?.name ? `Espace ${user.name}` : 'Espace Sécurisé'}
             </span>
           </div>
-        </Link>
+          <span className="text-gray-300 text-xs">/</span>
+          <span className="text-[11px] text-gray-500 font-medium">Chiffrement Zéro-Connaissance</span>
+        </div>
 
         {/* Right Action Icons & User Dropdown */}
         <div className="flex items-center gap-4">

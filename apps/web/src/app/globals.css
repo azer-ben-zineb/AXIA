@@ -2,14 +2,27 @@
 
 @layer base {
   :root {
-    --background: #ffffff;
-    --foreground: #222222;
+    --background: #f8f9fc;
+    --foreground: #1e293b;
     --primary: #ff385c;
     --primary-hover: #e00b41;
-    --surface: #f7f7f7;
+    --surface: #ffffff;
+    --surface-glass: rgba(255, 255, 255, 0.75);
     --card: #ffffff;
-    --border: #ebebeb;
-    --text-muted: #717171;
+    --border: rgba(226, 232, 240, 0.8);
+    --text-muted: #64748b;
+
+    /* ── Liquid Glass Design Tokens ── */
+    --glass-bg: rgba(255, 255, 255, 0.72);
+    --glass-bg-hover: rgba(255, 255, 255, 0.85);
+    --glass-bg-dark: rgba(15, 23, 42, 0.75);
+    --glass-border: rgba(255, 255, 255, 0.45);
+    --glass-border-subtle: rgba(255, 255, 255, 0.25);
+    --glass-border-colored: rgba(255, 56, 92, 0.35);
+    --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.08);
+    --glass-shadow-lg: 0 16px 48px 0 rgba(31, 38, 135, 0.12);
+    --glass-glow: 0 0 24px rgba(255, 56, 92, 0.2);
+    --blur-glass: blur(16px);
   }
 }
 
@@ -18,6 +31,7 @@ body {
   color: var(--foreground);
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
 }
 
 /* Custom Scrollbars */
@@ -31,24 +45,54 @@ body {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #dddddd;
+  background: rgba(148, 163, 184, 0.4);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #b0b0b0;
+  background: rgba(100, 116, 139, 0.6);
 }
 
-/* Airbnb Component Utility Classes */
-.airbnb-card {
-  background-color: #ffffff;
-  border: 1px solid #ebebeb;
-  border-radius: 1rem;
-  transition: all 0.2s cubic-bezier(0.2, 0, 0, 1);
+/* ==========================================================================
+   LIQUID GLASS UI KIT — Airbnb Infused
+   ========================================================================== */
+
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: var(--blur-glass);
+  -webkit-backdrop-filter: var(--blur-glass);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  border-radius: 1.25rem;
 }
 
-.airbnb-card:hover {
-  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+.glass-card, .airbnb-card {
+  background: var(--glass-bg);
+  backdrop-filter: var(--blur-glass);
+  -webkit-backdrop-filter: var(--blur-glass);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  border-radius: 1.25rem;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-card::before, .airbnb-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.8), transparent);
+  pointer-events: none;
+}
+
+.glass-card:hover, .airbnb-card:hover {
+  background: var(--glass-bg-hover);
+  border-color: rgba(255, 255, 255, 0.7);
+  box-shadow: var(--glass-shadow-lg);
   transform: translateY(-2px);
 }
 
@@ -58,28 +102,45 @@ body {
   font-weight: 600;
   border-radius: 9999px;
   padding: 0.625rem 1.5rem;
-  transition: all 0.2s ease;
-  box-shadow: 0 2px 8px rgba(255, 56, 92, 0.25);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 14px rgba(255, 56, 92, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
 }
 
 .airbnb-btn-primary:hover {
-  opacity: 0.95;
-  box-shadow: 0 4px 14px rgba(255, 56, 92, 0.4);
-  transform: scale(1.02);
+  opacity: 0.96;
+  box-shadow: 0 6px 20px rgba(255, 56, 92, 0.45);
+  transform: translateY(-1px) scale(1.02);
+}
+
+.airbnb-btn-primary:active {
+  transform: translateY(0) scale(0.98);
 }
 
 .airbnb-btn-secondary {
-  background-color: #ffffff;
-  color: #222222;
-  border: 1px solid #222222;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #1e293b;
+  border: 1px solid rgba(226, 232, 240, 0.9);
   font-weight: 600;
   border-radius: 9999px;
   padding: 0.625rem 1.5rem;
   transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .airbnb-btn-secondary:hover {
-  background-color: #f7f7f7;
+  background: #ffffff;
+  border-color: #cbd5e1;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
 }
 
 .airbnb-chip {
@@ -89,17 +150,19 @@ body {
   padding: 0.5rem 1rem;
   border-radius: 9999px;
   font-size: 0.875rem;
-  font-weight: 500;
-  border: 1px solid #ebebeb;
-  background-color: #ffffff;
-  color: #222222;
+  font-weight: 600;
+  border: 1px solid rgba(226, 232, 240, 0.8);
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(8px);
+  color: #334155;
   transition: all 0.2s ease;
   cursor: pointer;
 }
 
 .airbnb-chip:hover, .airbnb-chip.active {
-  border-color: #222222;
-  background-color: #f7f7f7;
+  border-color: #0f172a;
+  background-color: #ffffff;
+  color: #0f172a;
 }
 
 .airbnb-chip.active-primary {

@@ -4,10 +4,12 @@ import React, { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { apiClient } from '@/lib/api-client';
 import { FileSpreadsheet, Plus, Trash2, Layers, Check, Shield, AlertCircle } from 'lucide-react';
+import { ViewToggle } from '@/components/ui/view-toggle';
 
 export default function FormsPage() {
   const queryClient = useQueryClient();
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
 
   // Form Builder State
   const [name, setName] = useState('');
@@ -88,55 +90,108 @@ export default function FormsPage() {
           </p>
         </div>
 
-        <button
-          onClick={() => setIsModalOpen(true)}
-          className="airbnb-btn-primary flex items-center gap-2 text-xs shadow-md"
-        >
-          <Plus className="w-4 h-4" />
-          <span>Nouveau Formulaire</span>
-        </button>
+        <div className="flex items-center gap-3">
+          <ViewToggle viewMode={viewMode} onViewChange={setViewMode} />
+          <button
+            onClick={() => setIsModalOpen(true)}
+            className="airbnb-btn-primary flex items-center gap-2 text-xs shadow-md"
+          >
+            <Plus className="w-4 h-4" />
+            <span>Nouveau Formulaire</span>
+          </button>
+        </div>
       </div>
 
-      {/* Forms List Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        {forms.map((f: any) => (
-          <div key={f.id} className="airbnb-card p-5 bg-white flex flex-col justify-between">
-            <div>
-              <div className="flex items-center justify-between mb-2">
-                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-rose-50 text-[#ff385c]">
-                  {f.category?.name || 'Général'}
-                </span>
-                <span className="text-[10px] font-semibold text-gray-400">
-                  v{f.version} • {f.fields?.length || 0} champs
-                </span>
+      {/* Forms Display */}
+      {viewMode === 'grid' ? (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          {forms.map((f: any) => (
+            <div key={f.id} className="airbnb-card p-5 bg-white flex flex-col justify-between">
+              <div>
+                <div className="flex items-center justify-between mb-2">
+                  <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-rose-50 text-[#ff385c]">
+                    {f.category?.name || 'Général'}
+                  </span>
+                  <span className="text-[10px] font-semibold text-gray-400">
+                    v{f.version} • {f.fields?.length || 0} champs
+                  </span>
+                </div>
+
+                <h3 className="text-base font-bold text-[#222222] mb-1">{f.name}</h3>
+                <p className="text-xs text-gray-500 line-clamp-2 mb-4">
+                  {f.description || 'Aucune description'}
+                </p>
+
+                <div className="space-y-1 bg-gray-50 p-3 rounded-xl border border-gray-100 text-[11px]">
+                  {f.fields?.slice(0, 3).map((field: any) => (
+                    <div key={field.id} className="flex justify-between text-gray-600">
+                      <span>{field.label}</span>
+                      <span className="font-mono text-gray-400">{field.type}</span>
+                    </div>
+                  ))}
+                </div>
               </div>
 
-              <h3 className="text-base font-bold text-[#222222] mb-1">{f.name}</h3>
-              <p className="text-xs text-gray-500 line-clamp-2 mb-4">
-                {f.description || 'Aucune description'}
-              </p>
-
-              <div className="space-y-1 bg-gray-50 p-3 rounded-xl border border-gray-100 text-[11px]">
-                {f.fields?.slice(0, 3).map((field: any) => (
-                  <div key={field.id} className="flex justify-between text-gray-600">
-                    <span>{field.label}</span>
-                    <span className="font-mono text-gray-400">{field.type}</span>
-                  </div>
+              <div className="pt-4 mt-4 border-t border-gray-100 flex justify-end">
+                <button
+                  onClick={() => handleDeleteForm(f.id)}
+                  className="text-xs font-bold text-red-500 hover:text-red-700"
+                >
+                  Supprimer
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      ) : (
+        /* List View */
+        <div className="airbnb-card bg-white overflow-hidden">
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs">
+              <thead className="bg-gray-50 border-b border-gray-100 text-gray-400 font-bold uppercase tracking-wider">
+                <tr>
+                  <th className="px-4 py-3">Formulaire</th>
+                  <th className="px-4 py-3">Catégorie</th>
+                  <th className="px-4 py-3">Version</th>
+                  <th className="px-4 py-3">Nombre de champs</th>
+                  <th className="px-4 py-3 text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-gray-100 font-medium">
+                {forms.map((f: any) => (
+                  <tr key={f.id} className="hover:bg-rose-50/30 transition-colors">
+                    <td className="px-4 py-3">
+                      <div>
+                        <p className="font-bold text-[#222222]">{f.name}</p>
+                        <p className="text-[10px] text-gray-400">{f.description || '—'}</p>
+                      </div>
+                    </td>
+                    <td className="px-4 py-3">
+                      <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-rose-50 text-[#ff385c]">
+                        {f.category?.name || 'Général'}
+                      </span>
+                    </td>
+                    <td className="px-4 py-3 text-gray-500 font-mono text-[11px]">
+                      v{f.version}
+                    </td>
+                    <td className="px-4 py-3 text-gray-500">
+                      {f.fields?.length || 0} champs
+                    </td>
+                    <td className="px-4 py-3 text-right">
+                      <button
+                        onClick={() => handleDeleteForm(f.id)}
+                        className="text-gray-400 hover:text-red-500 p-1.5 rounded-lg transition-colors"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </td>
+                  </tr>
                 ))}
-              </div>
-            </div>
-
-            <div className="pt-4 mt-4 border-t border-gray-100 flex justify-end">
-              <button
-                onClick={() => handleDeleteForm(f.id)}
-                className="text-xs font-bold text-red-500 hover:text-red-700"
-              >
-                Supprimer
-              </button>
-            </div>
+              </tbody>
+            </table>
           </div>
-        ))}
-      </div>
+        </div>
+      )}
 
       {/* Create Form Modal */}
       {isModalOpen && (

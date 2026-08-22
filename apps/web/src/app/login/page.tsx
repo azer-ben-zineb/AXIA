@@ -44,8 +44,11 @@ export default function LoginPage() {
       await login(demoEmail, demoPass);
       router.push('/dashboard');
     } catch (err: any) {
-      setError(err.response?.data?.message || 'Erreur lors de la connexion démo');
-    } finally {
+      setError(
+        err.response?.data?.error?.[0] ||
+          err.response?.data?.message ||
+          'Erreur lors de la connexion démo',
+      );
       setLoading(false);
     }
   };
@@ -54,11 +57,11 @@ export default function LoginPage() {
     <div className="min-h-screen bg-[#f7f7f7] flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
       <div className="sm:mx-auto sm:w-full sm:max-w-md text-center">
         {/* Brand Logo */}
-        <div className="inline-flex items-center justify-center w-16 h-16 rounded-3xl bg-gradient-to-tr from-[#ff385c] to-[#e00b41] text-white shadow-lg mb-4">
+        <div className="inline-flex items-center justify-center w-16 h-16 rounded-3xl bg-gradient-to-tr from-[#92174D] to-[#ff385c] text-white shadow-lg mb-4">
           <Shield className="w-9 h-9 fill-current stroke-none" />
         </div>
         <h2 className="text-3xl font-black text-[#222222] tracking-tight">
-          AXIA<span className="text-[#ff385c]">Vault</span>
+          AXIA<span className="text-[#92174D]">Vault</span>
         </h2>
         <p className="mt-2 text-sm text-gray-500 font-medium">
           Plateforme SaaS de Gestion Sécurisée des Informations Sensibles
@@ -89,7 +92,7 @@ export default function LoginPage() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="nom@entreprise.com"
-                  className="block w-full pl-11 pr-4 py-3 border border-gray-200 rounded-full text-xs text-[#222222] placeholder-gray-400 focus:outline-none focus:border-[#ff385c] focus:ring-1 focus:ring-[#ff385c] transition-all"
+                  className="block w-full pl-11 pr-4 py-3 border border-gray-200 rounded-full text-xs text-[#222222] placeholder-gray-400 focus:outline-none focus:border-[#92174D] focus:ring-1 focus:ring-[#92174D] transition-all"
                 />
               </div>
             </div>
@@ -108,89 +111,79 @@ export default function LoginPage() {
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
-                  className="block w-full pl-11 pr-4 py-3 border border-gray-200 rounded-full text-xs text-[#222222] placeholder-gray-400 focus:outline-none focus:border-[#ff385c] focus:ring-1 focus:ring-[#ff385c] transition-all"
+                  className="block w-full pl-11 pr-4 py-3 border border-gray-200 rounded-full text-xs text-[#222222] placeholder-gray-400 focus:outline-none focus:border-[#92174D] focus:ring-1 focus:ring-[#92174D] transition-all"
                 />
               </div>
             </div>
 
-            <button
-              type="submit"
-              disabled={loading}
-              className="w-full airbnb-btn-primary py-3 flex items-center justify-center gap-2 text-xs uppercase tracking-wider"
-            >
-              {loading ? (
-                'Connexion en cours...'
-              ) : (
-                <>
-                  <span>Se Connecter</span>
-                  <ArrowRight className="w-4 h-4" />
-                </>
-              )}
-            </button>
+            <div className="flex items-center justify-between text-xs">
+              <div className="flex items-center">
+                <input
+                  id="remember-me"
+                  name="remember-me"
+                  type="checkbox"
+                  className="h-4 w-4 text-[#92174D] focus:ring-[#92174D] border-gray-300 rounded"
+                />
+                <label htmlFor="remember-me" className="ml-2 block text-gray-600 font-medium">
+                  Se souvenir de moi
+                </label>
+              </div>
+
+              <div className="text-xs">
+                <a href="#" className="font-bold text-[#92174D] hover:underline">
+                  Mot de passe oublié ?
+                </a>
+              </div>
+            </div>
+
+            <div>
+              <button
+                type="submit"
+                disabled={loading}
+                className="w-full flex justify-center py-3.5 px-4 border border-transparent rounded-full shadow-sm text-xs font-bold text-white bg-gradient-to-r from-[#92174D] to-[#ff385c] hover:opacity-95 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#92174D] transition-all"
+              >
+                {loading ? 'Connexion en cours...' : 'Se connecter'}
+              </button>
+            </div>
           </form>
 
-          {/* Quick Demo Shortcuts */}
-          <div className="mt-8 pt-6 border-t border-gray-100">
-            <p className="text-[11px] font-bold uppercase tracking-wider text-gray-400 text-center mb-3">
-              Comptes Démo (1-Click Login)
+          {/* Quick Demo Logins */}
+          <div className="mt-6 pt-6 border-t border-gray-100">
+            <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wider text-center mb-3">
+              Comptes Démo Rapides
             </p>
-            <div className="grid grid-cols-2 gap-2">
+            <div className="grid grid-cols-3 gap-2">
               <button
                 type="button"
-                onClick={() =>
-                  handleQuickLogin('superadmin@axiavault.com', 'SuperAdmin@123')
-                }
-                className="p-2 text-left bg-rose-50 hover:bg-rose-100 border border-rose-100 rounded-xl transition-colors"
+                onClick={() => handleQuickLogin('superadmin@axiavault.com', 'SuperAdmin@123')}
+                className="p-2 border border-gray-200 rounded-xl text-[10px] font-bold text-gray-700 hover:bg-pink-50 hover:text-[#92174D] hover:border-[#92174D] transition-all"
               >
-                <p className="text-xs font-bold text-rose-700">👑 Super Admin</p>
-                <p className="text-[10px] text-rose-500 truncate">Global SaaS</p>
+                Super Admin
               </button>
-
               <button
                 type="button"
-                onClick={() =>
-                  handleQuickLogin('alice@techcorp.com', 'Password@123')
-                }
-                className="p-2 text-left bg-blue-50 hover:bg-blue-100 border border-blue-100 rounded-xl transition-colors"
+                onClick={() => handleQuickLogin('alice@techcorp.com', 'Password@123')}
+                className="p-2 border border-gray-200 rounded-xl text-[10px] font-bold text-gray-700 hover:bg-pink-50 hover:text-[#92174D] hover:border-[#92174D] transition-all"
               >
-                <p className="text-xs font-bold text-blue-700">🏢 TechCorp Admin</p>
-                <p className="text-[10px] text-blue-500 truncate">Business Plan</p>
+                Admin
               </button>
-
               <button
                 type="button"
-                onClick={() =>
-                  handleQuickLogin('francois@financegroup.com', 'Password@123')
-                }
-                className="p-2 text-left bg-emerald-50 hover:bg-emerald-100 border border-emerald-100 rounded-xl transition-colors"
+                onClick={() => handleQuickLogin('charlie@techcorp.com', 'Password@123')}
+                className="p-2 border border-gray-200 rounded-xl text-[10px] font-bold text-gray-700 hover:bg-pink-50 hover:text-[#92174D] hover:border-[#92174D] transition-all"
               >
-                <p className="text-xs font-bold text-emerald-700">🏦 Finance Admin</p>
-                <p className="text-[10px] text-emerald-500 truncate">Pro Plan</p>
-              </button>
-
-              <button
-                type="button"
-                onClick={() =>
-                  handleQuickLogin('isabelle@startupio.com', 'Password@123')
-                }
-                className="p-2 text-left bg-amber-50 hover:bg-amber-100 border border-amber-100 rounded-xl transition-colors"
-              >
-                <p className="text-xs font-bold text-amber-700">🚀 Startup Admin</p>
-                <p className="text-[10px] text-amber-500 truncate">Free Plan</p>
+                User
               </button>
             </div>
           </div>
-        </div>
 
-        <p className="mt-6 text-center text-xs text-gray-500">
-          Pas encore de compte ?{' '}
-          <Link
-            href="/register"
-            className="font-bold text-[#ff385c] hover:underline"
-          >
-            Créer un coffre-fort d'entreprise
-          </Link>
-        </p>
+          <div className="mt-6 text-center text-xs text-gray-500 font-medium">
+            Vous n'avez pas encore de compte ?{' '}
+            <Link href="/register" className="font-bold text-[#92174D] hover:underline">
+              Créer une entreprise
+            </Link>
+          </div>
+        </div>
       </div>
     </div>
   );

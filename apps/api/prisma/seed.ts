@@ -20,6 +20,23 @@ async function hashPassword(password: string): Promise<string> {
 async function main() {
   console.log('🌱 Starting AXIAVault seed...\n');
 
+  // ─── 0. Cleanup — delete all existing data (FK-safe order) ──
+  console.log('🧹 Cleaning existing data...');
+  await prisma.auditLog.deleteMany();
+  await prisma.recordTag.deleteMany();
+  await prisma.recordEntry.deleteMany();
+  await prisma.tag.deleteMany();
+  await prisma.folder.deleteMany();
+  await prisma.formField.deleteMany();
+  await prisma.dynamicForm.deleteMany();
+  await prisma.category.deleteMany();
+  await prisma.notification.deleteMany();
+  await prisma.subscription.deleteMany();
+  await prisma.user.deleteMany();
+  await prisma.company.deleteMany();
+  await prisma.subscriptionPlan.deleteMany();
+  console.log('  ✅ Cleaned all tables\n');
+
   // ─── 1. Subscription Plans ───────────────────────────────────
 
   console.log('📋 Creating subscription plans...');
@@ -103,14 +120,14 @@ async function main() {
 
   // ─── 2. Super Admin ──────────────────────────────────────────
 
-  console.log('👑 Creating Super Admin...');
+  const superAdminPasswordHash = await hashPassword('SuperAdmin@123');
   const superAdmin = await prisma.user.upsert({
     where: { email: 'superadmin@axiavault.com' },
-    update: {},
+    update: { password: superAdminPasswordHash },
     create: {
       name: 'Super Admin',
       email: 'superadmin@axiavault.com',
-      password: await hashPassword('SuperAdmin@123'),
+      password: superAdminPasswordHash,
       role: Role.SUPER_ADMIN,
       status: Status.ACTIVE,
       companyId: null,

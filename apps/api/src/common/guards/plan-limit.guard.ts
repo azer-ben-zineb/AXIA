@@ -21,7 +21,7 @@ export class PlanLimitGuard implements CanActivate {
   constructor(
     private readonly reflector: Reflector,
     private readonly prisma: PrismaService,
-  ) {}
+  ) { }
 
   async canActivate(context: ExecutionContext): Promise<boolean> {
     const resource = this.reflector.getAllAndOverride<PlanLimitResource>(
