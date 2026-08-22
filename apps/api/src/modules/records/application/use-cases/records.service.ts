@@ -4,6 +4,7 @@ import {
 } from '../../domain/repositories/record.repository.interface';
 import type { IRecordRepository } from '../../domain/repositories/record.repository.interface';
 import { DynamicFormsService } from '../../../dynamic-forms/application/use-cases/dynamic-forms.service';
+import { EncryptionService } from '../../../../common/services/encryption.service';
 import type { CreateRecordInput, UpdateRecordInput } from '@axiavault/shared';
 
 @Injectable()
@@ -12,6 +13,7 @@ export class RecordsService {
     @Inject(IRECORD_REPOSITORY)
     private readonly recordRepository: IRecordRepository,
     private readonly dynamicFormsService: DynamicFormsService,
+    private readonly encryptionService: EncryptionService,
   ) {}
 
   async findAll(params: {
@@ -26,8 +28,13 @@ export class RecordsService {
   }) {
     const { records, total } = await this.recordRepository.findAll(params);
 
+    const decryptedRecords = records.map((r: any) => ({
+      ...r,
+      values: this.encryptionService.decryptRecordValues(r.values),
+    }));
+
     return {
-      records,
+      records: decryptedRecords,
       meta: {
         total,
         page: params.page,
@@ -42,7 +49,10 @@ export class RecordsService {
     if (!record) {
       throw new NotFoundException('Record entry not found');
     }
-    return record;
+    return {
+      ...record,
+      values: this.encryptionService.decryptRecordValues(record.values as any),
+    };
   }
 
   async create(dto: CreateRecordInput & { companyId: string; userId: string }) {
@@ -55,16 +65,24 @@ export class RecordsService {
       dto.values,
     );
 
-    // 3. Persist validated record
-    return this.recordRepository.create({
+    // 3. Encrypt sensitive values using AES-256-GCM before saving to database
+    const encryptedValues = this.encryptionService.encryptRecordValues(validatedValues);
+
+    // 4. Persist encrypted record
+    const created = await this.recordRepository.create({
       title: dto.title,
       formId: dto.formId,
       companyId: dto.companyId,
       userId: dto.userId,
-      values: validatedValues,
+      values: encryptedValues,
       folderId: dto.folderId,
       tagIds: dto.tagIds,
     });
+
+    return {
+      ...created,
+      values: validatedValues,
+    };
   }
 
   async update(id: string, companyId: string, dto: UpdateRecordInput) {
@@ -80,12 +98,19 @@ export class RecordsService {
       ) as any;
     }
 
-    return this.recordRepository.update(id, companyId, {
+    const encryptedValues = this.encryptionService.encryptRecordValues(validatedValues);
+
+    const updated = await this.recordRepository.update(id, companyId, {
       title: dto.title,
-      values: validatedValues,
+      values: encryptedValues,
       folderId: dto.folderId,
       tagIds: dto.tagIds,
     });
+
+    return {
+      ...updated,
+      values: validatedValues,
+    };
   }
 
   async remove(id: string, companyId: string) {

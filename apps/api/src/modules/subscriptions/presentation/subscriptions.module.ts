@@ -88,15 +88,25 @@ export class SubscriptionsController {
   @RequirePermissions('subscriptions:read')
   @ApiOperation({ summary: 'Get active subscription for tenant' })
   async getCurrent(@CurrentUser() user: UserPayload) {
-    return this.subscriptionsService.getCurrentSubscription(user.companyId!);
+    if (!user.companyId) {
+      return null;
+    }
+    return this.subscriptionsService.getCurrentSubscription(user.companyId);
   }
 
   @Post('subscribe')
   @RequirePermissions('subscriptions:update')
   @ApiOperation({ summary: 'Simulate payment and upgrade subscription plan' })
-  async subscribe(@CurrentUser() user: UserPayload, @Body() dto: { planId: string; paymentMethod: string }) {
+  async subscribe(
+    @CurrentUser() user: UserPayload,
+    @Body() dto: { planId: string; paymentMethod: string; companyId?: string },
+  ) {
+    const targetCompanyId = dto.companyId || user.companyId;
+    if (!targetCompanyId) {
+      throw new NotFoundException('Identifiant entreprise manquant pour la souscription');
+    }
     return this.subscriptionsService.simulatePaymentAndSubscribe(
-      user.companyId!,
+      targetCompanyId,
       dto.planId,
       dto.paymentMethod || 'CREDIT_CARD',
     );
