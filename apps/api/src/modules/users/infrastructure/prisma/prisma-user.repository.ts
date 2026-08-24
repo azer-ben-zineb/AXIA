@@ -91,6 +91,7 @@ export class PrismaUserRepository implements IUserRepository {
     if (data.email) updateData.email = data.email.toLowerCase();
     if (data.role) updateData.role = data.role;
     if (data.status) updateData.status = data.status;
+    if (data.password) updateData.password = data.password;
     if (data.phone !== undefined) updateData.phone = data.phone;
     if (data.avatar !== undefined) updateData.avatar = data.avatar;
 

@@ -3,6 +3,7 @@ import {
   Inject,
   NotFoundException,
   ForbiddenException,
+  BadRequestException,
 } from '@nestjs/common';
 import * as argon2 from 'argon2';
 import {
@@ -65,8 +66,29 @@ export class UsersService {
     return user.toJSON();
   }
 
-  async update(id: string, dto: UpdateUserInput, companyId?: string | null) {
-    await this.findOne(id, companyId);
+  async update(id: string, dto: UpdateUserInput & { currentPassword?: string; password?: string }, companyId?: string | null) {
+    const existingUser = await this.userRepository.findById(id, companyId);
+    if (!existingUser) {
+      throw new NotFoundException('User not found');
+    }
+
+    let passwordHash: string | undefined = undefined;
+
+    if (dto.password) {
+      if (dto.currentPassword) {
+        const isValid = await argon2.verify(existingUser.password, dto.currentPassword);
+        if (!isValid) {
+          throw new BadRequestException('Mot de passe actuel incorrect');
+        }
+      }
+
+      passwordHash = await argon2.hash(dto.password, {
+        type: argon2.argon2id,
+        memoryCost: 65536,
+        timeCost: 3,
+        parallelism: 4,
+      });
+    }
 
     const user = await this.userRepository.update(id, {
       name: dto.name,
@@ -74,6 +96,7 @@ export class UsersService {
       role: dto.role as Role,
       status: dto.status as any,
       phone: dto.phone,
+      password: passwordHash,
     });
 
     return user.toJSON();
@@ -85,14 +108,10 @@ export class UsersService {
       throw new NotFoundException('User not found');
     }
 
-    if (currentUser.role === Role.SUPER_ADMIN) {
-      await this.userRepository.hardDelete(id);
-    } else {
-      if (user.companyId !== currentUser.companyId) {
-        throw new ForbiddenException('Cannot delete user from another company');
-      }
-      await this.userRepository.softDelete(id);
+    if (user.companyId !== currentUser.companyId) {
+      throw new ForbiddenException('Cannot delete user from another company');
     }
+    await this.userRepository.softDelete(id);
 
     return { message: 'User deleted successfully' };
   }

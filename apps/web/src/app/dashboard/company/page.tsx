@@ -23,6 +23,9 @@ export default function CompanyPage() {
   const [phone, setPhone] = useState('');
   const [website, setWebsite] = useState('');
   const [address, setAddress] = useState('');
+  const [country, setCountry] = useState('France');
+  const [currency, setCurrency] = useState('EUR');
+  const [language, setLanguage] = useState('fr');
 
   // Prefill form when data loads
   React.useEffect(() => {
@@ -32,12 +35,24 @@ export default function CompanyPage() {
       setPhone(company.phone || '');
       setWebsite(company.website || '');
       setAddress(company.address || '');
+      setCountry(company.country || 'France');
+      setCurrency(company.currency || 'EUR');
+      setLanguage(company.language || 'fr');
     }
   }, [company]);
 
   const updateMutation = useMutation({
     mutationFn: async () => {
-      return apiClient.put('/companies/current', { name, email, phone, website, address });
+      return apiClient.put('/companies/current', {
+        name,
+        email,
+        phone,
+        website,
+        address,
+        country,
+        currency,
+        language,
+      });
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['company'] });
@@ -162,6 +177,54 @@ export default function CompanyPage() {
                 className="w-full px-4 py-2.5 border border-gray-200 rounded-2xl text-sm text-[#222222] focus:outline-none focus:border-[#ff385c] transition-colors resize-none"
                 placeholder="12 Rue de la Paix, 75001 Paris, France"
               />
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label className="block text-xs font-bold text-gray-700 mb-1.5">
+                  Pays
+                </label>
+                <input
+                  type="text"
+                  value={country}
+                  onChange={(e) => setCountry(e.target.value)}
+                  className="w-full px-4 py-2.5 border border-gray-200 rounded-2xl text-sm text-[#222222] focus:outline-none focus:border-[#ff385c] transition-colors"
+                  placeholder="France"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-gray-700 mb-1.5">
+                  Devise
+                </label>
+                <select
+                  value={currency}
+                  onChange={(e) => setCurrency(e.target.value)}
+                  className="w-full px-4 py-2.5 border border-gray-200 rounded-2xl text-sm text-[#222222] focus:outline-none focus:border-[#ff385c] transition-colors"
+                >
+                  <option value="EUR">EUR (€)</option>
+                  <option value="USD">USD ($)</option>
+                  <option value="GBP">GBP (£)</option>
+                  <option value="CAD">CAD ($)</option>
+                  <option value="CHF">CHF (CHF)</option>
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-gray-700 mb-1.5">
+                  Langue
+                </label>
+                <select
+                  value={language}
+                  onChange={(e) => setLanguage(e.target.value)}
+                  className="w-full px-4 py-2.5 border border-gray-200 rounded-2xl text-sm text-[#222222] focus:outline-none focus:border-[#ff385c] transition-colors"
+                >
+                  <option value="fr">Français</option>
+                  <option value="en">English</option>
+                  <option value="es">Español</option>
+                  <option value="de">Deutsch</option>
+                </select>
+              </div>
             </div>
 
             <div className="pt-2 border-t border-gray-100 flex justify-end">

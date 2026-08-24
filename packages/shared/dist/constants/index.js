@@ -12,56 +12,56 @@ const enums_1 = require("../types/enums");
  */
 exports.PERMISSIONS = {
     // Users
-    'users:create': [enums_1.Role.SUPER_ADMIN, enums_1.Role.ADMIN],
-    'users:read': [enums_1.Role.SUPER_ADMIN, enums_1.Role.ADMIN, enums_1.Role.MANAGER, enums_1.Role.USER],
-    'users:update': [enums_1.Role.SUPER_ADMIN, enums_1.Role.ADMIN, enums_1.Role.MANAGER],
-    'users:delete': [enums_1.Role.SUPER_ADMIN, enums_1.Role.ADMIN],
+    'users:create': [enums_1.Role.ADMIN],
+    'users:read': [enums_1.Role.ADMIN, enums_1.Role.MANAGER, enums_1.Role.USER],
+    'users:update': [enums_1.Role.ADMIN, enums_1.Role.MANAGER],
+    'users:delete': [enums_1.Role.ADMIN],
     // Companies
-    'companies:create': [enums_1.Role.SUPER_ADMIN],
-    'companies:read': [enums_1.Role.SUPER_ADMIN, enums_1.Role.ADMIN, enums_1.Role.MANAGER, enums_1.Role.USER],
-    'companies:update': [enums_1.Role.SUPER_ADMIN, enums_1.Role.ADMIN],
-    'companies:delete': [enums_1.Role.SUPER_ADMIN],
+    'companies:create': [enums_1.Role.ADMIN],
+    'companies:read': [enums_1.Role.ADMIN, enums_1.Role.MANAGER, enums_1.Role.USER],
+    'companies:update': [enums_1.Role.ADMIN],
+    'companies:delete': [enums_1.Role.ADMIN],
     // Categories
-    'categories:create': [enums_1.Role.SUPER_ADMIN, enums_1.Role.ADMIN, enums_1.Role.MANAGER],
-    'categories:read': [enums_1.Role.SUPER_ADMIN, enums_1.Role.ADMIN, enums_1.Role.MANAGER, enums_1.Role.USER],
-    'categories:update': [enums_1.Role.SUPER_ADMIN, enums_1.Role.ADMIN, enums_1.Role.MANAGER],
-    'categories:delete': [enums_1.Role.SUPER_ADMIN, enums_1.Role.ADMIN],
+    'categories:create': [enums_1.Role.ADMIN, enums_1.Role.MANAGER],
+    'categories:read': [enums_1.Role.ADMIN, enums_1.Role.MANAGER, enums_1.Role.USER],
+    'categories:update': [enums_1.Role.ADMIN, enums_1.Role.MANAGER],
+    'categories:delete': [enums_1.Role.ADMIN],
     // Dynamic Forms
-    'forms:create': [enums_1.Role.SUPER_ADMIN, enums_1.Role.ADMIN],
-    'forms:read': [enums_1.Role.SUPER_ADMIN, enums_1.Role.ADMIN, enums_1.Role.MANAGER, enums_1.Role.USER],
-    'forms:update': [enums_1.Role.SUPER_ADMIN, enums_1.Role.ADMIN],
-    'forms:delete': [enums_1.Role.SUPER_ADMIN, enums_1.Role.ADMIN],
+    'forms:create': [enums_1.Role.ADMIN],
+    'forms:read': [enums_1.Role.ADMIN, enums_1.Role.MANAGER, enums_1.Role.USER],
+    'forms:update': [enums_1.Role.ADMIN],
+    'forms:delete': [enums_1.Role.ADMIN],
     // Records
-    'records:create': [enums_1.Role.SUPER_ADMIN, enums_1.Role.ADMIN, enums_1.Role.MANAGER, enums_1.Role.USER],
-    'records:read': [enums_1.Role.SUPER_ADMIN, enums_1.Role.ADMIN, enums_1.Role.MANAGER, enums_1.Role.USER],
-    'records:update': [enums_1.Role.SUPER_ADMIN, enums_1.Role.ADMIN, enums_1.Role.MANAGER, enums_1.Role.USER],
-    'records:delete': [enums_1.Role.SUPER_ADMIN, enums_1.Role.ADMIN, enums_1.Role.MANAGER],
+    'records:create': [enums_1.Role.ADMIN, enums_1.Role.MANAGER, enums_1.Role.USER],
+    'records:read': [enums_1.Role.ADMIN, enums_1.Role.MANAGER, enums_1.Role.USER],
+    'records:update': [enums_1.Role.ADMIN, enums_1.Role.MANAGER, enums_1.Role.USER],
+    'records:delete': [enums_1.Role.ADMIN, enums_1.Role.MANAGER],
     // Tags
-    'tags:create': [enums_1.Role.SUPER_ADMIN, enums_1.Role.ADMIN, enums_1.Role.MANAGER],
-    'tags:read': [enums_1.Role.SUPER_ADMIN, enums_1.Role.ADMIN, enums_1.Role.MANAGER, enums_1.Role.USER],
-    'tags:update': [enums_1.Role.SUPER_ADMIN, enums_1.Role.ADMIN, enums_1.Role.MANAGER],
-    'tags:delete': [enums_1.Role.SUPER_ADMIN, enums_1.Role.ADMIN],
+    'tags:create': [enums_1.Role.ADMIN, enums_1.Role.MANAGER],
+    'tags:read': [enums_1.Role.ADMIN, enums_1.Role.MANAGER, enums_1.Role.USER],
+    'tags:update': [enums_1.Role.ADMIN, enums_1.Role.MANAGER],
+    'tags:delete': [enums_1.Role.ADMIN],
     // Folders
-    'folders:create': [enums_1.Role.SUPER_ADMIN, enums_1.Role.ADMIN, enums_1.Role.MANAGER, enums_1.Role.USER],
-    'folders:read': [enums_1.Role.SUPER_ADMIN, enums_1.Role.ADMIN, enums_1.Role.MANAGER, enums_1.Role.USER],
-    'folders:update': [enums_1.Role.SUPER_ADMIN, enums_1.Role.ADMIN, enums_1.Role.MANAGER, enums_1.Role.USER],
-    'folders:delete': [enums_1.Role.SUPER_ADMIN, enums_1.Role.ADMIN, enums_1.Role.MANAGER],
+    'folders:create': [enums_1.Role.ADMIN, enums_1.Role.MANAGER, enums_1.Role.USER],
+    'folders:read': [enums_1.Role.ADMIN, enums_1.Role.MANAGER, enums_1.Role.USER],
+    'folders:update': [enums_1.Role.ADMIN, enums_1.Role.MANAGER, enums_1.Role.USER],
+    'folders:delete': [enums_1.Role.ADMIN, enums_1.Role.MANAGER],
     // Attachments
-    'attachments:create': [enums_1.Role.SUPER_ADMIN, enums_1.Role.ADMIN, enums_1.Role.MANAGER, enums_1.Role.USER],
-    'attachments:read': [enums_1.Role.SUPER_ADMIN, enums_1.Role.ADMIN, enums_1.Role.MANAGER, enums_1.Role.USER],
-    'attachments:delete': [enums_1.Role.SUPER_ADMIN, enums_1.Role.ADMIN, enums_1.Role.MANAGER],
+    'attachments:create': [enums_1.Role.ADMIN, enums_1.Role.MANAGER, enums_1.Role.USER],
+    'attachments:read': [enums_1.Role.ADMIN, enums_1.Role.MANAGER, enums_1.Role.USER],
+    'attachments:delete': [enums_1.Role.ADMIN, enums_1.Role.MANAGER],
     // History / Audit Logs
-    'history:read': [enums_1.Role.SUPER_ADMIN, enums_1.Role.ADMIN],
-    'audit:read': [enums_1.Role.SUPER_ADMIN, enums_1.Role.ADMIN],
+    'history:read': [enums_1.Role.ADMIN],
+    'audit:read': [enums_1.Role.ADMIN],
     // Dashboard
-    'dashboard:read': [enums_1.Role.SUPER_ADMIN, enums_1.Role.ADMIN, enums_1.Role.MANAGER, enums_1.Role.USER],
+    'dashboard:read': [enums_1.Role.ADMIN, enums_1.Role.MANAGER, enums_1.Role.USER],
     // Subscriptions
-    'subscriptions:read': [enums_1.Role.SUPER_ADMIN, enums_1.Role.ADMIN],
-    'subscriptions:update': [enums_1.Role.SUPER_ADMIN, enums_1.Role.ADMIN],
+    'subscriptions:read': [enums_1.Role.ADMIN, enums_1.Role.MANAGER, enums_1.Role.USER],
+    'subscriptions:update': [enums_1.Role.ADMIN],
     // Notifications
-    'notifications:read': [enums_1.Role.SUPER_ADMIN, enums_1.Role.ADMIN, enums_1.Role.MANAGER, enums_1.Role.USER],
+    'notifications:read': [enums_1.Role.ADMIN, enums_1.Role.MANAGER, enums_1.Role.USER],
     // Admin
-    'admin:access': [enums_1.Role.SUPER_ADMIN],
+    'admin:access': [enums_1.Role.ADMIN],
 };
 /**
  * Plan limits for each subscription tier.

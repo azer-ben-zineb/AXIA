@@ -64,7 +64,7 @@ export default function LoginPage() {
           AXIA<span className="text-[#92174D]">Vault</span>
         </h2>
         <p className="mt-2 text-sm text-gray-500 font-medium">
-          Plateforme SaaS de Gestion Sécurisée des Informations Sensibles
+          Plateforme de Gestion Sécurisée des Informations Sensibles
         </p>
       </div>
 
@@ -155,13 +155,6 @@ export default function LoginPage() {
             <div className="grid grid-cols-3 gap-2">
               <button
                 type="button"
-                onClick={() => handleQuickLogin('superadmin@axiavault.com', 'SuperAdmin@123')}
-                className="p-2 border border-gray-200 rounded-xl text-[10px] font-bold text-gray-700 hover:bg-pink-50 hover:text-[#92174D] hover:border-[#92174D] transition-all"
-              >
-                Super Admin
-              </button>
-              <button
-                type="button"
                 onClick={() => handleQuickLogin('alice@techcorp.com', 'Password@123')}
                 className="p-2 border border-gray-200 rounded-xl text-[10px] font-bold text-gray-700 hover:bg-pink-50 hover:text-[#92174D] hover:border-[#92174D] transition-all"
               >
@@ -169,10 +162,17 @@ export default function LoginPage() {
               </button>
               <button
                 type="button"
+                onClick={() => handleQuickLogin('bob@techcorp.com', 'Password@123')}
+                className="p-2 border border-gray-200 rounded-xl text-[10px] font-bold text-gray-700 hover:bg-pink-50 hover:text-[#92174D] hover:border-[#92174D] transition-all"
+              >
+                Manager
+              </button>
+              <button
+                type="button"
                 onClick={() => handleQuickLogin('charlie@techcorp.com', 'Password@123')}
                 className="p-2 border border-gray-200 rounded-xl text-[10px] font-bold text-gray-700 hover:bg-pink-50 hover:text-[#92174D] hover:border-[#92174D] transition-all"
               >
-                User
+                Utilisateur
               </button>
             </div>
           </div>

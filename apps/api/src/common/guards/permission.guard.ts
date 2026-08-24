@@ -30,10 +30,6 @@ export class PermissionGuard implements CanActivate {
       throw new ForbiddenException('User context missing');
     }
 
-    // Super Admin bypasses all company-level permission checks
-    if (user.role === Role.SUPER_ADMIN) {
-      return true;
-    }
 
     const userRole = user.role as Role;
 

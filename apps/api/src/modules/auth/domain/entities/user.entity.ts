@@ -17,12 +17,8 @@ export class UserEntity {
     public readonly updatedAt?: Date,
   ) {}
 
-  public isSuperAdmin(): boolean {
-    return this.role === Role.SUPER_ADMIN;
-  }
-
   public isAdmin(): boolean {
-    return this.role === Role.ADMIN || this.isSuperAdmin();
+    return this.role === Role.ADMIN;
   }
 
   public isActive(): boolean {

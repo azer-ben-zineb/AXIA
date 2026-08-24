@@ -14,62 +14,44 @@ export class DashboardService {
     private readonly redisService: RedisService,
   ) {}
 
-  async getStats(companyId: string | null, isSuperAdmin: boolean) {
-    const cacheKey = isSuperAdmin ? 'superadmin' : companyId || 'unknown';
+  async getStats(companyId: string) {
+    const cacheKey = companyId || 'unknown';
     const cachedStats = await this.redisService.getCache('dashboard', cacheKey);
     if (cachedStats) return cachedStats;
 
-    let stats: any;
+    const tenantWhere = { companyId };
 
-    if (isSuperAdmin) {
-      const [companiesCount, usersCount, recordsCount, activeSubscriptionsCount] = await Promise.all([
-        this.prisma.company.count({ where: { status: 'ACTIVE' } }),
-        this.prisma.user.count({ where: { deletedAt: null } }),
-        this.prisma.recordEntry.count(),
-        this.prisma.subscription.count({ where: { status: 'ACTIVE' } }),
+    const [usersCount, categoriesCount, formsCount, recordsCount, tagsCount, foldersCount] =
+      await Promise.all([
+        this.prisma.user.count({ where: { companyId, deletedAt: null } }),
+        this.prisma.category.count({ where: tenantWhere }),
+        this.prisma.dynamicForm.count({ where: tenantWhere }),
+        this.prisma.recordEntry.count({ where: tenantWhere }),
+        this.prisma.tag.count({ where: tenantWhere }),
+        this.prisma.folder.count({ where: tenantWhere }),
       ]);
 
-      stats = {
-        companiesCount,
-        usersCount,
-        recordsCount,
-        activeSubscriptionsCount,
-      };
-    } else {
-      const tenantWhere = { companyId: companyId! };
+    const activeSubscription = await this.prisma.subscription.findFirst({
+      where: { companyId, status: 'ACTIVE' },
+      include: { plan: true },
+    });
 
-      const [usersCount, categoriesCount, formsCount, recordsCount, tagsCount, foldersCount] =
-        await Promise.all([
-          this.prisma.user.count({ where: { companyId: companyId!, deletedAt: null } }),
-          this.prisma.category.count({ where: tenantWhere }),
-          this.prisma.dynamicForm.count({ where: tenantWhere }),
-          this.prisma.recordEntry.count({ where: tenantWhere }),
-          this.prisma.tag.count({ where: tenantWhere }),
-          this.prisma.folder.count({ where: tenantWhere }),
-        ]);
-
-      const activeSubscription = await this.prisma.subscription.findFirst({
-        where: { companyId: companyId!, status: 'ACTIVE' },
-        include: { plan: true },
-      });
-
-      stats = {
-        usersCount,
-        categoriesCount,
-        formsCount,
-        recordsCount,
-        tagsCount,
-        foldersCount,
-        subscription: activeSubscription
-          ? {
-              planName: activeSubscription.plan.name,
-              tier: activeSubscription.plan.tier,
-              status: activeSubscription.status,
-              limits: activeSubscription.plan.limits,
-            }
-          : null,
-      };
-    }
+    const stats = {
+      usersCount,
+      categoriesCount,
+      formsCount,
+      recordsCount,
+      tagsCount,
+      foldersCount,
+      subscription: activeSubscription
+        ? {
+            planName: activeSubscription.plan.name,
+            tier: activeSubscription.plan.tier,
+            status: activeSubscription.status,
+            limits: activeSubscription.plan.limits,
+          }
+        : null,
+    };
 
     await this.redisService.setCache('dashboard', cacheKey, stats, 60);
     return stats;
@@ -87,10 +69,7 @@ export class DashboardController {
   @RequirePermissions('dashboard:read')
   @ApiOperation({ summary: 'Get aggregated statistics for tenant dashboard' })
   async getStats(@CurrentUser() user: UserPayload) {
-    return this.dashboardService.getStats(
-      user.companyId,
-      user.role === 'SUPER_ADMIN',
-    );
+    return this.dashboardService.getStats(user.companyId!);
   }
 }
 

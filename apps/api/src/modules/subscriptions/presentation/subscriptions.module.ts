@@ -6,9 +6,14 @@ import type { UserPayload } from '../../../common/decorators/current-user.decora
 import { RequirePermissions } from '../../../common/decorators/permissions.decorator';
 import { PermissionGuard } from '../../../common/guards/permission.guard';
 
+import { RedisService } from '../../../redis/redis.service';
+
 @Injectable()
 export class SubscriptionsService {
-  constructor(private readonly prisma: PrismaService) {}
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly redisService: RedisService,
+  ) {}
 
   async getPlans() {
     return this.prisma.subscriptionPlan.findMany({
@@ -30,7 +35,7 @@ export class SubscriptionsService {
     const plan = await this.prisma.subscriptionPlan.findUnique({ where: { id: planId } });
     if (!plan) throw new NotFoundException('Plan not found');
 
-    return this.prisma.$transaction(async (tx) => {
+    const result = await this.prisma.$transaction(async (tx) => {
       // 1. Deactivate current active subscription
       await tx.subscription.updateMany({
         where: { companyId, status: 'ACTIVE' },
@@ -67,6 +72,12 @@ export class SubscriptionsService {
         include: { plan: true, payments: true },
       });
     });
+
+    // Invalidate dashboard stats cache for company so limits update immediately
+    await this.redisService.invalidateCache('dashboard', companyId);
+    await this.redisService.invalidateCache('dashboard', 'superadmin');
+
+    return result;
   }
 }
 

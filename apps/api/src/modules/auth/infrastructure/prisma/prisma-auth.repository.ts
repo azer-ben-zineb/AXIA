@@ -66,6 +66,8 @@ export class PrismaAuthRepository implements IAuthRepository {
       const company = await tx.company.create({
         data: {
           name: data.companyName,
+          email: data.email.toLowerCase(),
+          phone: data.phone,
           status: Status.ACTIVE,
         },
       });

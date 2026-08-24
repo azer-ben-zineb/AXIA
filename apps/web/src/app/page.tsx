@@ -43,7 +43,7 @@ export default function RootPage() {
       <section className="py-20 px-6 max-w-5xl mx-auto text-center">
         <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs font-bold bg-rose-50 text-[#ff385c] border border-rose-100 mb-6">
           <Shield className="w-4 h-4" />
-          Coffre-Fort Numérique SaaS Universel
+          Coffre-Fort Numérique Universel
         </span>
         <h1 className="text-4xl sm:text-6xl font-black tracking-tight text-[#222222] leading-tight mb-6">
           La gestion ultra-sécurisée de toutes vos informations sensibles.

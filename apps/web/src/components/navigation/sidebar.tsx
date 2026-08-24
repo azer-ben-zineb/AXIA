@@ -30,6 +30,7 @@ const NAV_ITEMS = [
   { href: '/dashboard/history', label: 'Journal d\'Audit', icon: History },
   { href: '/dashboard/subscriptions', label: 'Abonnement', icon: CreditCard },
   { href: '/dashboard/users', label: 'Équipe & Accès', icon: Users },
+  { href: '/dashboard/company', label: 'Entreprise', icon: Building },
 ];
 
 export function Sidebar() {
@@ -50,7 +51,7 @@ export function Sidebar() {
               AXIA<span className="text-pink-200">Vault</span>
             </h1>
             <p className="text-[10px] text-pink-200/70 font-mono tracking-wider uppercase">
-              Coffre-fort SaaS
+              Coffre-fort Enterprise
             </p>
           </div>
         </Link>
@@ -100,34 +101,6 @@ export function Sidebar() {
             );
           })}
         </nav>
-
-        {/* Super Admin section if applicable */}
-        {user?.role === 'SUPER_ADMIN' && (
-          <div className="pt-4 mt-4 border-t border-white/10">
-            <p className="text-[10px] uppercase font-bold text-pink-200/70 tracking-wider mb-2 px-6">
-              Administration
-            </p>
-            <div className="relative block ml-[14px]">
-              {pathname === '/dashboard/admin' && (
-                <>
-                  <span className="absolute -top-[16px] right-0 h-[16px] w-full bg-[#f8f9fc] pointer-events-none before:content-[''] before:absolute before:top-0 before:left-0 before:w-full before:h-full before:rounded-br-[22px] before:bg-[#92174D]" />
-                  <span className="absolute -bottom-[16px] right-0 h-[16px] w-full bg-[#f8f9fc] pointer-events-none before:content-[''] before:absolute before:top-0 before:left-0 before:w-full before:h-full before:rounded-tr-[22px] before:bg-[#92174D]" />
-                </>
-              )}
-              <Link
-                href="/dashboard/admin"
-                className={`relative flex items-center gap-3 text-[13px] font-semibold py-3 px-[18px] rounded-l-[22px] transition-all duration-200 ${
-                  pathname === '/dashboard/admin'
-                    ? 'text-[#92174D] bg-[#f8f9fc] font-bold shadow-[-4px_0_12px_rgba(0,0,0,0.05)]'
-                    : 'text-pink-100 hover:text-white hover:bg-white/10'
-                }`}
-              >
-                <ShieldAlert className="w-4 h-4 shrink-0" />
-                <span>Super Admin</span>
-              </Link>
-            </div>
-          </div>
-        )}
       </div>
 
       {/* Tenant info & Logout */}

@@ -6,9 +6,9 @@ import { Providers } from '@/components/providers';
 const inter = Inter({ subsets: ['latin'], variable: '--font-sans' });
 
 export const metadata: Metadata = {
-  title: 'AXIAVault — Universal Digital Vault SaaS',
+  title: 'AXIAVault — Universal Digital Vault Platform',
   description:
-    'Secure multi-tenant digital vault SaaS platform with dynamic custom form engine, Argon2 encryption, and RBAC governance.',
+    'Secure multi-tenant digital vault platform with dynamic custom form engine, Argon2 encryption, and RBAC governance.',
 };
 
 export default function RootLayout({

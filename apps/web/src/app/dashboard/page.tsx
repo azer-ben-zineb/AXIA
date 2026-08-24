@@ -43,7 +43,7 @@ export default function DashboardHomePage() {
               <span>Multi-Tenant Vault • Isolation Active</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-black tracking-tight">
-              Bienvenue, {user?.name} 👋
+              Bienvenue, {user?.name}
             </h1>
             <p className="text-xs sm:text-sm text-white/80 mt-1 font-medium">
               Gérez et protégez les identifiants et secrets de votre entreprise en toute sérénité.

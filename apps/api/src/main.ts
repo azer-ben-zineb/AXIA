@@ -40,7 +40,7 @@ async function bootstrap() {
 
   const config = new DocumentBuilder()
     .setTitle('AXIAVault API')
-    .setDescription('Secure universal digital vault SaaS platform API with multi-tenant isolation, dynamic form engine, and Argon2 authentication.')
+    .setDescription('Secure universal digital vault platform API with multi-tenant isolation, dynamic form engine, and Argon2 authentication.')
     .setVersion('1.0')
     .addBearerAuth()
     .addTag('Auth')
@@ -55,7 +55,7 @@ async function bootstrap() {
     .addTag('Subscriptions')
     .addTag('Audit & History')
     .addTag('Notifications')
-    .addTag('Admin (Super Admin Only)')
+    .addTag('Admin')
     .build();
 
   const document = SwaggerModule.createDocument(app, config);

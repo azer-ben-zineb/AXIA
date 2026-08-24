@@ -34,7 +34,7 @@ export class UsersController {
     @Query('search') search?: string,
   ) {
     return this.usersService.findAll({
-      companyId: user.role === 'SUPER_ADMIN' ? null : user.companyId,
+      companyId: user.companyId!,
       page: Number(page),
       limit: Number(limit),
       search,
@@ -45,10 +45,7 @@ export class UsersController {
   @RequirePermissions('users:read')
   @ApiOperation({ summary: 'Get user details by ID' })
   async findOne(@Param('id') id: string, @CurrentUser() user: UserPayload) {
-    return this.usersService.findOne(
-      id,
-      user.role === 'SUPER_ADMIN' ? null : user.companyId,
-    );
+    return this.usersService.findOne(id, user.companyId!);
   }
 
   @Post()
@@ -70,16 +67,12 @@ export class UsersController {
     @Body() dto: any,
     @CurrentUser() user: UserPayload,
   ) {
-    return this.usersService.update(
-      id,
-      dto,
-      user.role === 'SUPER_ADMIN' ? null : user.companyId,
-    );
+    return this.usersService.update(id, dto, user.companyId!);
   }
 
   @Delete(':id')
   @RequirePermissions('users:delete')
-  @ApiOperation({ summary: 'Delete user (soft delete for Admin, hard delete for Super Admin)' })
+  @ApiOperation({ summary: 'Delete user' })
   async remove(@Param('id') id: string, @CurrentUser() user: UserPayload) {
     return this.usersService.remove(id, user);
   }

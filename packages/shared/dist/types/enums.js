@@ -8,7 +8,6 @@ exports.EntityType = exports.AuditResult = exports.AuditAction = exports.Notific
 /** User roles within the system */
 var Role;
 (function (Role) {
-    Role["SUPER_ADMIN"] = "SUPER_ADMIN";
     Role["ADMIN"] = "ADMIN";
     Role["MANAGER"] = "MANAGER";
     Role["USER"] = "USER";

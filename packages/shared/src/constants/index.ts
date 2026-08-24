@@ -11,68 +11,68 @@ import { Role, PlanTier } from '../types/enums';
  */
 export const PERMISSIONS = {
   // Users
-  'users:create': [Role.SUPER_ADMIN, Role.ADMIN],
-  'users:read': [Role.SUPER_ADMIN, Role.ADMIN, Role.MANAGER, Role.USER],
-  'users:update': [Role.SUPER_ADMIN, Role.ADMIN, Role.MANAGER],
-  'users:delete': [Role.SUPER_ADMIN, Role.ADMIN],
+  'users:create': [Role.ADMIN],
+  'users:read': [Role.ADMIN, Role.MANAGER, Role.USER],
+  'users:update': [Role.ADMIN, Role.MANAGER],
+  'users:delete': [Role.ADMIN],
 
   // Companies
-  'companies:create': [Role.SUPER_ADMIN],
-  'companies:read': [Role.SUPER_ADMIN, Role.ADMIN, Role.MANAGER, Role.USER],
-  'companies:update': [Role.SUPER_ADMIN, Role.ADMIN],
-  'companies:delete': [Role.SUPER_ADMIN],
+  'companies:create': [Role.ADMIN],
+  'companies:read': [Role.ADMIN, Role.MANAGER, Role.USER],
+  'companies:update': [Role.ADMIN],
+  'companies:delete': [Role.ADMIN],
 
   // Categories
-  'categories:create': [Role.SUPER_ADMIN, Role.ADMIN, Role.MANAGER],
-  'categories:read': [Role.SUPER_ADMIN, Role.ADMIN, Role.MANAGER, Role.USER],
-  'categories:update': [Role.SUPER_ADMIN, Role.ADMIN, Role.MANAGER],
-  'categories:delete': [Role.SUPER_ADMIN, Role.ADMIN],
+  'categories:create': [Role.ADMIN, Role.MANAGER],
+  'categories:read': [Role.ADMIN, Role.MANAGER, Role.USER],
+  'categories:update': [Role.ADMIN, Role.MANAGER],
+  'categories:delete': [Role.ADMIN],
 
   // Dynamic Forms
-  'forms:create': [Role.SUPER_ADMIN, Role.ADMIN],
-  'forms:read': [Role.SUPER_ADMIN, Role.ADMIN, Role.MANAGER, Role.USER],
-  'forms:update': [Role.SUPER_ADMIN, Role.ADMIN],
-  'forms:delete': [Role.SUPER_ADMIN, Role.ADMIN],
+  'forms:create': [Role.ADMIN],
+  'forms:read': [Role.ADMIN, Role.MANAGER, Role.USER],
+  'forms:update': [Role.ADMIN],
+  'forms:delete': [Role.ADMIN],
 
   // Records
-  'records:create': [Role.SUPER_ADMIN, Role.ADMIN, Role.MANAGER, Role.USER],
-  'records:read': [Role.SUPER_ADMIN, Role.ADMIN, Role.MANAGER, Role.USER],
-  'records:update': [Role.SUPER_ADMIN, Role.ADMIN, Role.MANAGER, Role.USER],
-  'records:delete': [Role.SUPER_ADMIN, Role.ADMIN, Role.MANAGER],
+  'records:create': [Role.ADMIN, Role.MANAGER, Role.USER],
+  'records:read': [Role.ADMIN, Role.MANAGER, Role.USER],
+  'records:update': [Role.ADMIN, Role.MANAGER, Role.USER],
+  'records:delete': [Role.ADMIN, Role.MANAGER],
 
   // Tags
-  'tags:create': [Role.SUPER_ADMIN, Role.ADMIN, Role.MANAGER],
-  'tags:read': [Role.SUPER_ADMIN, Role.ADMIN, Role.MANAGER, Role.USER],
-  'tags:update': [Role.SUPER_ADMIN, Role.ADMIN, Role.MANAGER],
-  'tags:delete': [Role.SUPER_ADMIN, Role.ADMIN],
+  'tags:create': [Role.ADMIN, Role.MANAGER],
+  'tags:read': [Role.ADMIN, Role.MANAGER, Role.USER],
+  'tags:update': [Role.ADMIN, Role.MANAGER],
+  'tags:delete': [Role.ADMIN],
 
   // Folders
-  'folders:create': [Role.SUPER_ADMIN, Role.ADMIN, Role.MANAGER, Role.USER],
-  'folders:read': [Role.SUPER_ADMIN, Role.ADMIN, Role.MANAGER, Role.USER],
-  'folders:update': [Role.SUPER_ADMIN, Role.ADMIN, Role.MANAGER, Role.USER],
-  'folders:delete': [Role.SUPER_ADMIN, Role.ADMIN, Role.MANAGER],
+  'folders:create': [Role.ADMIN, Role.MANAGER, Role.USER],
+  'folders:read': [Role.ADMIN, Role.MANAGER, Role.USER],
+  'folders:update': [Role.ADMIN, Role.MANAGER, Role.USER],
+  'folders:delete': [Role.ADMIN, Role.MANAGER],
 
   // Attachments
-  'attachments:create': [Role.SUPER_ADMIN, Role.ADMIN, Role.MANAGER, Role.USER],
-  'attachments:read': [Role.SUPER_ADMIN, Role.ADMIN, Role.MANAGER, Role.USER],
-  'attachments:delete': [Role.SUPER_ADMIN, Role.ADMIN, Role.MANAGER],
+  'attachments:create': [Role.ADMIN, Role.MANAGER, Role.USER],
+  'attachments:read': [Role.ADMIN, Role.MANAGER, Role.USER],
+  'attachments:delete': [Role.ADMIN, Role.MANAGER],
 
   // History / Audit Logs
-  'history:read': [Role.SUPER_ADMIN, Role.ADMIN],
-  'audit:read': [Role.SUPER_ADMIN, Role.ADMIN],
+  'history:read': [Role.ADMIN],
+  'audit:read': [Role.ADMIN],
 
   // Dashboard
-  'dashboard:read': [Role.SUPER_ADMIN, Role.ADMIN, Role.MANAGER, Role.USER],
+  'dashboard:read': [Role.ADMIN, Role.MANAGER, Role.USER],
 
   // Subscriptions
-  'subscriptions:read': [Role.SUPER_ADMIN, Role.ADMIN],
-  'subscriptions:update': [Role.SUPER_ADMIN, Role.ADMIN],
+  'subscriptions:read': [Role.ADMIN, Role.MANAGER, Role.USER],
+  'subscriptions:update': [Role.ADMIN],
 
   // Notifications
-  'notifications:read': [Role.SUPER_ADMIN, Role.ADMIN, Role.MANAGER, Role.USER],
+  'notifications:read': [Role.ADMIN, Role.MANAGER, Role.USER],
 
   // Admin
-  'admin:access': [Role.SUPER_ADMIN],
+  'admin:access': [Role.ADMIN],
 } as const;
 
 export type Permission = keyof typeof PERMISSIONS;

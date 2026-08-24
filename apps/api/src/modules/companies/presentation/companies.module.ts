@@ -27,6 +27,9 @@ export class CompaniesService {
       where: { id },
       data: {
         name: data.name,
+        email: data.email,
+        phone: data.phone,
+        website: data.website,
         address: data.address,
         logo: data.logo,
         country: data.country,

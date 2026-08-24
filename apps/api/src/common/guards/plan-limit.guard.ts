@@ -33,7 +33,6 @@ export class PlanLimitGuard implements CanActivate {
 
     const user = context.switchToHttp().getRequest().user as UserPayload | undefined;
     if (!user?.companyId) return true;
-    if (user.role === Role.SUPER_ADMIN) return true;
 
     const activeSub = await this.prisma.subscription.findFirst({
       where: { companyId: user.companyId, status: 'ACTIVE' },

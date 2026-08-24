@@ -37,6 +37,8 @@ export default function SubscriptionsPage() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['current-subscription'] });
       queryClient.invalidateQueries({ queryKey: ['dashboard-stats'] });
+      queryClient.invalidateQueries({ queryKey: ['records'] });
+      queryClient.invalidateQueries({ queryKey: ['company'] });
       setIsPaymentModalOpen(false);
       setSelectedPlan(null);
     },
@@ -46,7 +48,7 @@ export default function SubscriptionsPage() {
     <div className="space-y-8 max-w-6xl">
       <div>
         <h1 className="text-2xl font-black text-[#222222] tracking-tight">
-          Abonnements & Tarification SaaS
+          Abonnements & Tarification
         </h1>
         <p className="text-xs text-gray-500 font-medium mt-1">
           Faites évoluer votre coffre-fort selon la taille et les exigences de votre organisation.

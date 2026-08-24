@@ -231,7 +231,7 @@ export default function UsersPage() {
                 onChange={(e) => setRole(e.target.value)}
                 className="w-full p-2.5 border border-gray-200 rounded-xl text-xs font-bold text-gray-800"
               >
-                <option value="USER">USER (Accès lecture/écriture limité)</option>
+                <option value="USER">UTILISATEUR (Accès lecture/écriture limité)</option>
                 <option value="MANAGER">MANAGER (Gestion des coffres & formulaires)</option>
                 <option value="ADMIN">ADMIN (Accès administrateur complet)</option>
               </select>

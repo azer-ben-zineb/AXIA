@@ -118,22 +118,7 @@ async function main() {
   const [freePlan, proPlan, businessPlan] = plans;
   console.log(`  ✅ Created ${plans.length} plans\n`);
 
-  // ─── 2. Super Admin ──────────────────────────────────────────
 
-  const superAdminPasswordHash = await hashPassword('SuperAdmin@123');
-  const superAdmin = await prisma.user.upsert({
-    where: { email: 'superadmin@axiavault.com' },
-    update: { password: superAdminPasswordHash },
-    create: {
-      name: 'Super Admin',
-      email: 'superadmin@axiavault.com',
-      password: superAdminPasswordHash,
-      role: Role.SUPER_ADMIN,
-      status: Status.ACTIVE,
-      companyId: null,
-    },
-  });
-  console.log(`  ✅ Super Admin: ${superAdmin.email}\n`);
 
   // ─── 3. Demo Companies ──────────────────────────────────────
 
@@ -142,6 +127,9 @@ async function main() {
   const techCorp = await prisma.company.create({
     data: {
       name: 'TechCorp Solutions',
+      email: 'contact@techcorp.com',
+      phone: '+33 1 42 68 55 00',
+      website: 'https://techcorp.com',
       address: '42 Avenue des Champs-Élysées, 75008 Paris',
       country: 'France',
       currency: 'EUR',
@@ -153,6 +141,9 @@ async function main() {
   const financeGroup = await prisma.company.create({
     data: {
       name: 'FinanceGroup International',
+      email: 'contact@financegroup.com',
+      phone: '+33 1 53 00 12 00',
+      website: 'https://financegroup.com',
       address: '100 Boulevard Haussmann, 75009 Paris',
       country: 'France',
       currency: 'EUR',
@@ -164,6 +155,9 @@ async function main() {
   const startupIO = await prisma.company.create({
     data: {
       name: 'StartupIO',
+      email: 'hello@startupio.com',
+      phone: '+33 6 12 34 56 78',
+      website: 'https://startupio.com',
       address: '15 Rue de Rivoli, 75001 Paris',
       country: 'France',
       currency: 'EUR',
@@ -545,6 +539,27 @@ async function main() {
     },
   });
 
+  const record4 = await prisma.recordEntry.create({
+    data: {
+      title: 'srv-db-prod — Base de données PostgreSQL',
+      formId: serverForm.id,
+      companyId: techCorp.id,
+      userId: tcAdmin.id,
+      folderId: prodFolder?.id,
+      values: {
+        'Nom du serveur': 'srv-db-prod',
+        'Adresse IP': '10.0.0.50',
+        'Nom d\'utilisateur': 'postgres',
+        'Mot de passe': '***ENCRYPTED***',
+        'Port SSH': 22,
+        'Système d\'exploitation': 'ubuntu-24.04',
+        'RAM (Go)': 64,
+        'CPU (vCores)': 16,
+        'Commentaires': 'Cluster PostgreSQL 16 Haute Disponibilité',
+      },
+    },
+  });
+
   // Tag the records
   await prisma.recordTag.createMany({
     data: [
@@ -552,12 +567,35 @@ async function main() {
       { recordId: record1.id, tagId: tags[5].id }, // Cloud
       { recordId: record2.id, tagId: tags[3].id }, // Client
       { recordId: record3.id, tagId: tags[0].id }, // Production
+      { recordId: record4.id, tagId: tags[0].id }, // Production
     ],
   });
 
-  console.log(`  ✅ Created 3 sample records with tags\n`);
+  console.log(`  ✅ Created sample records with tags\n`);
 
-  // ─── 11. Audit Log Entries ───────────────────────────────────
+  // ─── 11. Notifications ───────────────────────────────────────
+
+  console.log('🔔 Creating notifications...');
+  await prisma.notification.createMany({
+    data: [
+      {
+        recipientId: tcAdmin.id,
+        companyId: techCorp.id,
+        title: 'Bienvenue sur AXIAVault',
+        content: 'Votre coffre-fort d\'entreprise a été initialisé avec succès.',
+        type: NotificationType.IN_APP,
+      },
+      {
+        recipientId: tcAdmin.id,
+        companyId: techCorp.id,
+        title: 'Plan Business Actif',
+        content: 'Votre entreprise bénéficie du Plan Business jusqu\'à 50 utilisateurs.',
+        type: NotificationType.IN_APP,
+      },
+    ],
+  });
+
+  // ─── 12. Audit Log Entries ───────────────────────────────────
 
   console.log('📋 Creating sample audit log entries...');
   await prisma.auditLog.createMany({
@@ -581,13 +619,20 @@ async function main() {
         newValue: { title: record1.title },
         result: AuditResult.SUCCESS,
       },
+      {
+        action: AuditAction.SUBSCRIPTION_CHANGE,
+        entity: EntityType.SUBSCRIPTION,
+        companyId: techCorp.id,
+        userId: tcAdmin.id,
+        newValue: { plan: 'Business' },
+        result: AuditResult.SUCCESS,
+      },
     ],
   });
   console.log(`  ✅ Created audit log entries\n`);
 
   console.log('🎉 Seed completed successfully!');
-  console.log('\n📌 Demo credentials:');
-  console.log('   Super Admin:  superadmin@axiavault.com / SuperAdmin@123');
+  console.log('📌 Demo credentials:');
   console.log('   TechCorp Admin:  alice@techcorp.com / Password@123');
   console.log('   FinanceGroup Admin:  francois@financegroup.com / Password@123');
   console.log('   StartupIO Admin:  isabelle@startupio.com / Password@123');

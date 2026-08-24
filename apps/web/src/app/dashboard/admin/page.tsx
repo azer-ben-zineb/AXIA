@@ -40,10 +40,10 @@ export default function SuperAdminPage() {
         </div>
         <div>
           <h1 className="text-2xl font-black text-[#222222] tracking-tight">
-            Administration Super Admin (Multi-Tenant)
+            Administration des Entreprises (Multi-Tenant)
           </h1>
           <p className="text-xs text-gray-500 font-medium">
-            Supervision globale de l'ensemble des entreprises et des abonnements de la plateforme SaaS.
+            Supervision globale de l'ensemble des entreprises et des abonnements de la plateforme.
           </p>
         </div>
       </div>
