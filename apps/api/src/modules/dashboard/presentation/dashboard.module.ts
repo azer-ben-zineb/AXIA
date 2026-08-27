@@ -21,14 +21,12 @@ export class DashboardService {
 
     const tenantWhere = { companyId };
 
-    const [usersCount, categoriesCount, formsCount, recordsCount, tagsCount, foldersCount] =
+    const [usersCount, categoriesCount, formsCount, recordsCount] =
       await Promise.all([
         this.prisma.user.count({ where: { companyId, deletedAt: null } }),
         this.prisma.category.count({ where: tenantWhere }),
         this.prisma.dynamicForm.count({ where: tenantWhere }),
         this.prisma.recordEntry.count({ where: tenantWhere }),
-        this.prisma.tag.count({ where: tenantWhere }),
-        this.prisma.folder.count({ where: tenantWhere }),
       ]);
 
     const activeSubscription = await this.prisma.subscription.findFirst({
@@ -41,8 +39,6 @@ export class DashboardService {
       categoriesCount,
       formsCount,
       recordsCount,
-      tagsCount,
-      foldersCount,
       subscription: activeSubscription
         ? {
             planName: activeSubscription.plan.name,

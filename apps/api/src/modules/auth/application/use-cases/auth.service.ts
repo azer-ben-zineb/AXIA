@@ -14,13 +14,15 @@ import {
 } from '../../domain/repositories/auth.repository.interface';
 import type { IAuthRepository } from '../../domain/repositories/auth.repository.interface';
 import { RedisService } from '../../../../redis/redis.service';
+import { PrismaService } from '../../../../prisma/prisma.service';
 import {
   LoginDto,
-  RegisterDto,
+  ActivateAccountDto,
   ForgotPasswordDto,
   ResetPasswordDto,
 } from '../dto/auth.dto';
 import { UserEntity } from '../../domain/entities/user.entity';
+import { Role, Status, AuditAction, EntityType, AuditResult } from '@axiavault/shared';
 
 export interface AuthTokens {
   accessToken: string;
@@ -39,6 +41,7 @@ export class AuthService {
   constructor(
     @Inject(IAUTH_REPOSITORY)
     private readonly authRepository: IAuthRepository,
+    private readonly prisma: PrismaService,
     private readonly jwtService: JwtService,
     private readonly redisService: RedisService,
     private readonly configService: ConfigService,
@@ -102,34 +105,147 @@ export class AuthService {
 
   async login(dto: LoginDto): Promise<AuthTokens> {
     const user = await this.authRepository.findByEmail(dto.email);
-    if (!user) throw new UnauthorizedException('Invalid email or password');
-    if (!user.isActive()) throw new UnauthorizedException('Account is inactive or suspended');
+    if (!user) throw new UnauthorizedException('Identifiants de connexion invalides');
+    if (!user.isActive()) throw new UnauthorizedException('Compte inactif ou suspendu');
+
+    // If company user, check company status
+    if (user.companyId) {
+      const company = await this.prisma.company.findUnique({ where: { id: user.companyId } });
+      if (company && company.status !== Status.ACTIVE) {
+        throw new UnauthorizedException('L\'entreprise associée à ce compte est inactive ou en attente d\'approbation.');
+      }
+    }
 
     const isValid = await this.verifyPassword(user.password, dto.password);
-    if (!isValid) throw new UnauthorizedException('Invalid email or password');
+    if (!isValid) throw new UnauthorizedException('Identifiants de connexion invalides');
+
+    // Audit log
+    await this.prisma.auditLog.create({
+      data: {
+        action: AuditAction.LOGIN,
+        entity: EntityType.USER,
+        entityId: user.id,
+        userId: user.id,
+        companyId: user.companyId,
+        result: AuditResult.SUCCESS,
+      },
+    });
 
     return this.generateTokens(user);
   }
 
-  async register(dto: RegisterDto): Promise<AuthTokens> {
-    if (dto.password !== dto.confirmPassword) {
-      throw new BadRequestException('Passwords do not match');
+  async validateActivationToken(token: string): Promise<{
+    email: string;
+    name: string;
+    role: string;
+    companyName?: string;
+  }> {
+    const record = await this.prisma.activationToken.findUnique({
+      where: { token },
+    });
+
+    if (!record) {
+      throw new BadRequestException('Lien d\'activation introuvable ou invalide.');
     }
 
-    const existing = await this.authRepository.findByEmail(dto.email);
-    if (existing) throw new BadRequestException('Email already registered');
+    if (record.usedAt) {
+      throw new BadRequestException('Ce lien d\'activation a déjà été utilisé.');
+    }
+
+    if (record.expiresAt < new Date()) {
+      throw new BadRequestException('Ce lien d\'activation a expiré (durée de validité : 1 heure). Veuillez demander un nouveau lien.');
+    }
+
+    let companyName: string | undefined;
+    if (record.companyId) {
+      const company = await this.prisma.company.findUnique({ where: { id: record.companyId } });
+      companyName = company?.name;
+    }
+
+    return {
+      email: record.email,
+      name: record.name,
+      role: record.role,
+      companyName,
+    };
+  }
+
+  async activateAccount(dto: ActivateAccountDto): Promise<{ message: string }> {
+    if (dto.password !== dto.confirmPassword) {
+      throw new BadRequestException('Les mots de passe ne correspondent pas');
+    }
+
+    const tokenRecord = await this.prisma.activationToken.findUnique({
+      where: { token: dto.token },
+    });
+
+    if (!tokenRecord || tokenRecord.usedAt || tokenRecord.expiresAt < new Date()) {
+      throw new BadRequestException('Lien d\'activation invalide ou expiré (durée de 1 heure).');
+    }
 
     const passwordHash = await this.hashPassword(dto.password);
 
-    const { user } = await this.authRepository.createCompanyWithAdmin({
-      companyName: dto.companyName,
-      userName: dto.name,
-      email: dto.email,
-      passwordHash,
-      phone: dto.phone,
+    await this.prisma.$transaction(async (tx) => {
+      // 1. Check if user already exists
+      let user = await tx.user.findFirst({
+        where: { email: tokenRecord.email.toLowerCase(), deletedAt: null },
+      });
+
+      if (user) {
+        // Update user
+        user = await tx.user.update({
+          where: { id: user.id },
+          data: {
+            password: passwordHash,
+            status: Status.ACTIVE,
+            name: tokenRecord.name || user.name,
+            role: tokenRecord.role || user.role,
+          },
+        });
+      } else {
+        // Create user
+        user = await tx.user.create({
+          data: {
+            name: tokenRecord.name,
+            email: tokenRecord.email.toLowerCase(),
+            password: passwordHash,
+            role: tokenRecord.role,
+            status: Status.ACTIVE,
+            companyId: tokenRecord.companyId,
+          },
+        });
+      }
+
+      // 2. If company attached, ensure company is ACTIVE
+      if (tokenRecord.companyId) {
+        await tx.company.update({
+          where: { id: tokenRecord.companyId },
+          data: { status: Status.ACTIVE },
+        });
+      }
+
+      // 3. Mark token as used
+      await tx.activationToken.update({
+        where: { id: tokenRecord.id },
+        data: { usedAt: new Date() },
+      });
+
+      // 4. Audit Log
+      await tx.auditLog.create({
+        data: {
+          action: AuditAction.ACTIVATION,
+          entity: EntityType.USER,
+          entityId: user.id,
+          userId: user.id,
+          companyId: user.companyId,
+          result: AuditResult.SUCCESS,
+        },
+      });
     });
 
-    return this.generateTokens(user);
+    return {
+      message: 'Votre compte a été activé avec succès. Vous pouvez maintenant vous connecter.',
+    };
   }
 
   async refreshToken(refreshToken: string): Promise<{ accessToken: string; refreshToken: string }> {
@@ -180,7 +296,7 @@ export class AuthService {
 
   async forgotPassword(dto: ForgotPasswordDto): Promise<{ message: string }> {
     const genericResponse = {
-      message: 'If an account exists with that email, a password reset token has been sent.',
+      message: 'Si un compte existe avec cet email, un lien de réinitialisation a été envoyé.',
     };
 
     const user = await this.authRepository.findByEmail(dto.email);
@@ -189,15 +305,14 @@ export class AuthService {
     const otp = uuidv4();
     await this.redisService.setOtp(user.email, otp, 900);
 
-    // TODO: replace with real email service
-    console.log(`[DEV] Password reset OTP for ${user.email}: ${otp}`);
+    console.log(`[EMAIL SIMULATION] Password reset OTP for ${user.email}: ${otp}`);
 
     return genericResponse;
   }
 
   async resetPassword(dto: ResetPasswordDto): Promise<{ message: string }> {
     if (dto.password !== dto.confirmPassword) {
-      throw new BadRequestException('Passwords do not match');
+      throw new BadRequestException('Les mots de passe ne correspondent pas');
     }
 
     const redis = this.redisService.getClient();
@@ -212,15 +327,15 @@ export class AuthService {
       }
     }
 
-    if (!matchedEmail) throw new BadRequestException('Invalid or expired reset token');
+    if (!matchedEmail) throw new BadRequestException('Jeton de réinitialisation invalide ou expiré');
 
     const user = await this.authRepository.findByEmail(matchedEmail);
-    if (!user) throw new NotFoundException('User not found');
+    if (!user) throw new NotFoundException('Utilisateur introuvable');
 
     const passwordHash = await this.hashPassword(dto.password);
     await this.authRepository.updateUserPassword(user.id, passwordHash);
     await this.redisService.deleteOtp(matchedEmail);
 
-    return { message: 'Password reset successfully' };
+    return { message: 'Mot de passe réinitialisé avec succès' };
   }
 }

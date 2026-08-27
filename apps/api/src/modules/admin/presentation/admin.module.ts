@@ -1,22 +1,217 @@
-import { Injectable, Controller, Get, Put, Delete, Body, Param, UseGuards, NotFoundException } from '@nestjs/common';
+import {
+  Injectable,
+  Controller,
+  Get,
+  Put,
+  Delete,
+  Body,
+  Param,
+  Query,
+  UseGuards,
+  NotFoundException,
+} from '@nestjs/common';
 import { ApiTags, ApiOperation, ApiBearerAuth } from '@nestjs/swagger';
 import { PrismaService } from '../../../prisma/prisma.service';
-import { CurrentUser, UserPayload } from '../../../common/decorators/current-user.decorator';
 import { RequirePermissions } from '../../../common/decorators/permissions.decorator';
 import { PermissionGuard } from '../../../common/guards/permission.guard';
+import { Status, Role } from '@axiavault/shared';
 
 @Injectable()
 export class AdminService {
   constructor(private readonly prisma: PrismaService) {}
 
-  async getAllCompanies() {
-    return this.prisma.company.findMany({
+  async getDashboardStats() {
+    const [
+      totalCompanies,
+      activeCompanies,
+      pendingSubscriptionRequests,
+      pendingEmployeeRequests,
+      totalUsers,
+      totalRecords,
+    ] = await Promise.all([
+      this.prisma.company.count(),
+      this.prisma.company.count({ where: { status: Status.ACTIVE } }),
+      this.prisma.subscriptionRequest.count({ where: { status: Status.PENDING } }),
+      this.prisma.employeeRequest.count({ where: { status: Status.PENDING } }),
+      this.prisma.user.count({ where: { deletedAt: null } }),
+      this.prisma.recordEntry.count(),
+    ]);
+
+    return {
+      totalCompanies,
+      activeCompanies,
+      pendingSubscriptionRequests,
+      pendingEmployeeRequests,
+      totalUsers,
+      totalRecords,
+    };
+  }
+
+  async getCompanies(params: {
+    page?: number;
+    limit?: number;
+    search?: string;
+    status?: Status;
+    sortBy?: string;
+    sortOrder?: 'asc' | 'desc';
+  }) {
+    const page = Math.max(1, Number(params.page) || 1);
+    const limit = Math.min(100, Math.max(1, Number(params.limit) || 10));
+    const skip = (page - 1) * limit;
+
+    const where: any = {};
+    if (params.status) {
+      where.status = params.status;
+    }
+    if (params.search) {
+      where.OR = [
+        { name: { contains: params.search, mode: 'insensitive' } },
+        { email: { contains: params.search, mode: 'insensitive' } },
+        { phone: { contains: params.search, mode: 'insensitive' } },
+      ];
+    }
+
+    const orderBy: any = {};
+    const sortField = params.sortBy || 'createdAt';
+    orderBy[sortField] = params.sortOrder === 'asc' ? 'asc' : 'desc';
+
+    const [total, data] = await Promise.all([
+      this.prisma.company.count({ where }),
+      this.prisma.company.findMany({
+        where,
+        include: {
+          subscriptions: { include: { plan: true }, where: { status: 'ACTIVE' } },
+          _count: { select: { users: true, recordEntries: true, categories: true } },
+        },
+        skip,
+        take: limit,
+        orderBy,
+      }),
+    ]);
+
+    return {
+      data,
+      meta: {
+        total,
+        page,
+        limit,
+        totalPages: Math.ceil(total / limit),
+      },
+    };
+  }
+
+  async getAllUsers(params: {
+    page?: number;
+    limit?: number;
+    search?: string;
+    role?: Role;
+    status?: Status;
+    companyId?: string;
+    sortBy?: string;
+    sortOrder?: 'asc' | 'desc';
+  }) {
+    const page = Math.max(1, Number(params.page) || 1);
+    const limit = Math.min(100, Math.max(1, Number(params.limit) || 10));
+    const skip = (page - 1) * limit;
+
+    const where: any = { deletedAt: null };
+    if (params.role) where.role = params.role;
+    if (params.status) where.status = params.status;
+    if (params.companyId) where.companyId = params.companyId;
+
+    if (params.search) {
+      where.OR = [
+        { name: { contains: params.search, mode: 'insensitive' } },
+        { email: { contains: params.search, mode: 'insensitive' } },
+        { company: { name: { contains: params.search, mode: 'insensitive' } } },
+      ];
+    }
+
+    const orderBy: any = {};
+    const sortField = params.sortBy || 'createdAt';
+    orderBy[sortField] = params.sortOrder === 'asc' ? 'asc' : 'desc';
+
+    const [total, data] = await Promise.all([
+      this.prisma.user.count({ where }),
+      this.prisma.user.findMany({
+        where,
+        select: {
+          id: true,
+          name: true,
+          email: true,
+          phone: true,
+          role: true,
+          status: true,
+          companyId: true,
+          company: { select: { id: true, name: true } },
+          createdAt: true,
+          updatedAt: true,
+        },
+        skip,
+        take: limit,
+        orderBy,
+      }),
+    ]);
+
+    return {
+      data,
+      meta: {
+        total,
+        page,
+        limit,
+        totalPages: Math.ceil(total / limit),
+      },
+    };
+  }
+
+  async getAllSubscriptions() {
+    return this.prisma.subscription.findMany({
       include: {
-        subscriptions: { include: { plan: true }, where: { status: 'ACTIVE' } },
-        _count: { select: { users: true, recordEntries: true, categories: true } },
+        company: { select: { id: true, name: true, email: true, status: true } },
+        plan: true,
       },
       orderBy: { createdAt: 'desc' },
     });
+  }
+
+  async getAuditLogs(params: {
+    page?: number;
+    limit?: number;
+    search?: string;
+    action?: any;
+    entity?: any;
+  }) {
+    const page = Math.max(1, Number(params.page) || 1);
+    const limit = Math.min(100, Math.max(1, Number(params.limit) || 10));
+    const skip = (page - 1) * limit;
+
+    const where: any = {};
+    if (params.action) where.action = params.action;
+    if (params.entity) where.entity = params.entity;
+
+    const [total, data] = await Promise.all([
+      this.prisma.auditLog.count({ where }),
+      this.prisma.auditLog.findMany({
+        where,
+        include: {
+          user: { select: { id: true, name: true, email: true } },
+          company: { select: { id: true, name: true } },
+        },
+        skip,
+        take: limit,
+        orderBy: { timestamp: 'desc' },
+      }),
+    ]);
+
+    return {
+      data,
+      meta: {
+        total,
+        page,
+        limit,
+        totalPages: Math.ceil(total / limit),
+      },
+    };
   }
 
   async updateCompanyStatus(companyId: string, status: any) {
@@ -25,11 +220,15 @@ export class AdminService {
       data: { status },
     });
 
-    // If company is suspended or inactive, update company's users
-    if (status === 'SUSPENDED' || status === 'INACTIVE') {
+    if (status === 'SUSPENDED' || status === 'INACTIVE' || status === 'DELETED') {
       await this.prisma.user.updateMany({
         where: { companyId },
         data: { status },
+      });
+    } else if (status === 'ACTIVE') {
+      await this.prisma.user.updateMany({
+        where: { companyId, status: 'SUSPENDED' },
+        data: { status: 'ACTIVE' },
       });
     }
 
@@ -70,11 +269,83 @@ export class AdminService {
 export class AdminController {
   constructor(private readonly adminService: AdminService) {}
 
+  @Get('stats')
+  @RequirePermissions('admin:access')
+  @ApiOperation({ summary: 'Super Admin: Get platform wide overview metrics' })
+  async getStats() {
+    return this.adminService.getDashboardStats();
+  }
+
   @Get('companies')
   @RequirePermissions('admin:access')
-  @ApiOperation({ summary: 'Super Admin: List all registered companies across all tenants' })
-  async getCompanies() {
-    return this.adminService.getAllCompanies();
+  @ApiOperation({ summary: 'Super Admin: List all registered companies with pagination, filter, and sorting' })
+  async getCompanies(
+    @Query('page') page?: number,
+    @Query('limit') limit?: number,
+    @Query('search') search?: string,
+    @Query('status') status?: Status,
+    @Query('sortBy') sortBy?: string,
+    @Query('sortOrder') sortOrder?: 'asc' | 'desc',
+  ) {
+    return this.adminService.getCompanies({
+      page,
+      limit,
+      search,
+      status,
+      sortBy,
+      sortOrder,
+    });
+  }
+
+  @Get('users')
+  @RequirePermissions('admin:access')
+  @ApiOperation({ summary: 'Super Admin: List all users across all tenants' })
+  async getUsers(
+    @Query('page') page?: number,
+    @Query('limit') limit?: number,
+    @Query('search') search?: string,
+    @Query('role') role?: Role,
+    @Query('status') status?: Status,
+    @Query('companyId') companyId?: string,
+    @Query('sortBy') sortBy?: string,
+    @Query('sortOrder') sortOrder?: 'asc' | 'desc',
+  ) {
+    return this.adminService.getAllUsers({
+      page,
+      limit,
+      search,
+      role,
+      status,
+      companyId,
+      sortBy,
+      sortOrder,
+    });
+  }
+
+  @Get('subscriptions')
+  @RequirePermissions('admin:access')
+  @ApiOperation({ summary: 'Super Admin: List all company subscriptions' })
+  async getSubscriptions() {
+    return this.adminService.getAllSubscriptions();
+  }
+
+  @Get('audit')
+  @RequirePermissions('admin:access')
+  @ApiOperation({ summary: 'Super Admin: Global audit logs' })
+  async getAuditLogs(
+    @Query('page') page?: number,
+    @Query('limit') limit?: number,
+    @Query('search') search?: string,
+    @Query('action') action?: any,
+    @Query('entity') entity?: any,
+  ) {
+    return this.adminService.getAuditLogs({
+      page,
+      limit,
+      search,
+      action,
+      entity,
+    });
   }
 
   @Put('companies/:id/status')

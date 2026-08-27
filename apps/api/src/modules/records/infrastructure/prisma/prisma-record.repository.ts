@@ -16,10 +16,10 @@ export class PrismaRecordRepository implements IRecordRepository {
     search?: string;
     categoryId?: string;
     formId?: string;
-    folderId?: string;
-    tagIds?: string[];
+    sortBy?: string;
+    sortOrder?: 'asc' | 'desc';
   }): Promise<{ records: RecordEntryWithDetails[]; total: number }> {
-    const { companyId, page, limit, search, categoryId, formId, folderId, tagIds } = params;
+    const { companyId, page, limit, search, categoryId, formId, sortBy, sortOrder } = params;
     const skip = (page - 1) * limit;
 
     const where: any = { companyId };
@@ -27,26 +27,19 @@ export class PrismaRecordRepository implements IRecordRepository {
     if (formId) {
       where.formId = formId;
     }
-    if (folderId) {
-      where.folderId = folderId;
-    }
     if (categoryId) {
       where.form = { categoryId };
-    }
-    if (tagIds && tagIds.length > 0) {
-      where.tags = {
-        some: {
-          tagId: { in: tagIds },
-        },
-      };
     }
     if (search) {
       where.OR = [
         { title: { contains: search, mode: 'insensitive' } },
-        // Full-text search on values JSON
         { values: { path: [], string_contains: search } },
       ];
     }
+
+    const orderBy: any = {};
+    const sortField = sortBy || 'createdAt';
+    orderBy[sortField] = sortOrder === 'asc' ? 'asc' : 'desc';
 
     const [records, total] = await Promise.all([
       this.prisma.recordEntry.findMany({
@@ -56,11 +49,9 @@ export class PrismaRecordRepository implements IRecordRepository {
         include: {
           form: { include: { fields: true, category: true } },
           user: { select: { id: true, name: true, email: true } },
-          folder: true,
-          tags: { include: { tag: true } },
           attachments: true,
         },
-        orderBy: { createdAt: 'desc' },
+        orderBy,
       }),
       this.prisma.recordEntry.count({ where }),
     ]);
@@ -74,8 +65,6 @@ export class PrismaRecordRepository implements IRecordRepository {
       include: {
         form: { include: { fields: true, category: true } },
         user: { select: { id: true, name: true, email: true } },
-        folder: true,
-        tags: { include: { tag: true } },
         attachments: true,
       },
     });
@@ -87,8 +76,6 @@ export class PrismaRecordRepository implements IRecordRepository {
     companyId: string;
     userId: string;
     values: any;
-    folderId?: string | null;
-    tagIds?: string[];
   }): Promise<RecordEntryWithDetails> {
     const record = await this.prisma.recordEntry.create({
       data: {
@@ -97,18 +84,8 @@ export class PrismaRecordRepository implements IRecordRepository {
         companyId: data.companyId,
         userId: data.userId,
         values: data.values,
-        folderId: data.folderId,
       },
     });
-
-    if (data.tagIds && data.tagIds.length > 0) {
-      await this.prisma.recordTag.createMany({
-        data: data.tagIds.map((tagId) => ({
-          recordId: record.id,
-          tagId,
-        })),
-      });
-    }
 
     return this.findById(record.id, data.companyId) as Promise<RecordEntryWithDetails>;
   }
@@ -119,8 +96,6 @@ export class PrismaRecordRepository implements IRecordRepository {
     data: {
       title?: string;
       values?: any;
-      folderId?: string | null;
-      tagIds?: string[];
     },
   ): Promise<RecordEntryWithDetails> {
     await this.prisma.recordEntry.update({
@@ -128,21 +103,8 @@ export class PrismaRecordRepository implements IRecordRepository {
       data: {
         title: data.title,
         values: data.values,
-        folderId: data.folderId,
       },
     });
-
-    if (data.tagIds !== undefined) {
-      await this.prisma.recordTag.deleteMany({ where: { recordId: id } });
-      if (data.tagIds.length > 0) {
-        await this.prisma.recordTag.createMany({
-          data: data.tagIds.map((tagId) => ({
-            recordId: id,
-            tagId,
-          })),
-        });
-      }
-    }
 
     return this.findById(id, companyId) as Promise<RecordEntryWithDetails>;
   }

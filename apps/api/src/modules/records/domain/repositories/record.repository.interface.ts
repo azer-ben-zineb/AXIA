@@ -3,8 +3,6 @@ import { RecordEntry } from '@prisma/client';
 export type RecordEntryWithDetails = RecordEntry & {
   form?: any;
   user?: any;
-  folder?: any;
-  tags?: any[];
   attachments?: any[];
 };
 
@@ -16,8 +14,8 @@ export interface IRecordRepository {
     search?: string;
     categoryId?: string;
     formId?: string;
-    folderId?: string;
-    tagIds?: string[];
+    sortBy?: string;
+    sortOrder?: 'asc' | 'desc';
   }): Promise<{ records: RecordEntryWithDetails[]; total: number }>;
   findById(id: string, companyId: string): Promise<RecordEntryWithDetails | null>;
   create(data: {
@@ -26,8 +24,6 @@ export interface IRecordRepository {
     companyId: string;
     userId: string;
     values: any;
-    folderId?: string | null;
-    tagIds?: string[];
   }): Promise<RecordEntryWithDetails>;
   update(
     id: string,
@@ -35,8 +31,6 @@ export interface IRecordRepository {
     data: {
       title?: string;
       values?: any;
-      folderId?: string | null;
-      tagIds?: string[];
     },
   ): Promise<RecordEntryWithDetails>;
   delete(id: string, companyId: string): Promise<void>;

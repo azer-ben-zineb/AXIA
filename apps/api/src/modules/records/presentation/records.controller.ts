@@ -26,27 +26,27 @@ export class RecordsController {
 
   @Get()
   @RequirePermissions('records:read')
-  @ApiOperation({ summary: 'Search and filter vault records for tenant' })
+  @ApiOperation({ summary: 'Search, filter, and sort vault records with server-side pagination' })
   async findAll(
     @CurrentUser() user: UserPayload,
     @Query('page') page = 1,
-    @Query('limit') limit = 20,
-    @Query('q') search?: string,
+    @Query('limit') limit = 10,
+    @Query('search') search?: string,
+    @Query('q') q?: string,
     @Query('categoryId') categoryId?: string,
     @Query('formId') formId?: string,
-    @Query('folderId') folderId?: string,
-    @Query('tagIds') tagIds?: string,
+    @Query('sortBy') sortBy?: string,
+    @Query('sortOrder') sortOrder?: 'asc' | 'desc',
   ) {
-    const parsedTagIds = tagIds ? tagIds.split(',') : undefined;
     return this.recordsService.findAll({
       companyId: user.companyId!,
-      page: Number(page),
-      limit: Number(limit),
-      search,
+      page: Number(page) || 1,
+      limit: Number(limit) || 10,
+      search: search || q,
       categoryId,
       formId,
-      folderId,
-      tagIds: parsedTagIds,
+      sortBy,
+      sortOrder,
     });
   }
 

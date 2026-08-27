@@ -12,13 +12,13 @@ import { CompaniesModule } from './modules/companies/presentation/companies.modu
 import { CategoriesModule } from './modules/categories/presentation/categories.module';
 import { DynamicFormsModule } from './modules/dynamic-forms/presentation/dynamic-forms.module';
 import { RecordsModule } from './modules/records/presentation/records.module';
-import { TagsModule } from './modules/tags/presentation/tags.module';
-import { FoldersModule } from './modules/folders/presentation/folders.module';
 import { DashboardModule } from './modules/dashboard/presentation/dashboard.module';
 import { SubscriptionsModule } from './modules/subscriptions/presentation/subscriptions.module';
 import { HistoryModule } from './modules/history/presentation/history.module';
 import { NotificationsModule } from './modules/notifications/presentation/notifications.module';
 import { AdminModule } from './modules/admin/presentation/admin.module';
+import { SubscriptionRequestsModule } from './modules/subscription-requests/subscription-requests.module';
+import { EmployeeRequestsModule } from './modules/employee-requests/employee-requests.module';
 
 import { JwtAuthGuard } from './common/guards/jwt-auth.guard';
 import { PermissionGuard } from './common/guards/permission.guard';
@@ -54,13 +54,13 @@ import { PlanLimitGuard } from './common/guards/plan-limit.guard';
     CategoriesModule,
     DynamicFormsModule,
     RecordsModule,
-    TagsModule,
-    FoldersModule,
     DashboardModule,
     SubscriptionsModule,
     HistoryModule,
     NotificationsModule,
     AdminModule,
+    SubscriptionRequestsModule,
+    EmployeeRequestsModule,
   ],
   providers: [
     {

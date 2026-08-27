@@ -16,15 +16,21 @@ export class TenantInterceptor implements NestInterceptor {
     const user = request.user as UserPayload | undefined;
 
     if (user) {
-      // Inject tenant companyId into request context
-      request.companyId = user.companyId;
-
-      // Header override check: users cannot spoof X-Company-Id
       const headerCompanyId = request.headers['x-company-id'];
-      if (headerCompanyId && headerCompanyId !== user.companyId) {
-        throw new ForbiddenException(
-          'Tenant mismatch: Cannot access data outside your company scope',
-        );
+
+      // SUPER_ADMIN can query global or target specific company
+      if (user.role === Role.SUPER_ADMIN) {
+        request.companyId = headerCompanyId || user.companyId || null;
+      } else {
+        // Inject tenant companyId into request context
+        request.companyId = user.companyId;
+
+        // Non-superadmin users cannot spoof X-Company-Id to access another tenant
+        if (headerCompanyId && headerCompanyId !== user.companyId) {
+          throw new ForbiddenException(
+            'Tenant mismatch: Cannot access data outside your company scope',
+          );
+        }
       }
     }
 

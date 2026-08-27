@@ -27,22 +27,21 @@ model Company {
   country      String?
   currency     String   @default("EUR")
   language     String   @default("fr")
-  status       Status   @default(ACTIVE)
+  status       Status   @default(PENDING)
   storageUsed  Int      @default(0) // in bytes
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
 
-  users         User[]
-  categories    Category[]
-  dynamicForms  DynamicForm[]
-  recordEntries RecordEntry[]
-  tags          Tag[]
-  folders       Folder[]
-  auditLogs     AuditLog[]
-  subscriptions Subscription[]
-  notifications Notification[]
-  shareLinks    ShareLink[]
-  webhooks      Webhook[]
+  users             User[]
+  categories        Category[]
+  dynamicForms      DynamicForm[]
+  recordEntries     RecordEntry[]
+  auditLogs         AuditLog[]
+  subscriptions     Subscription[]
+  notifications     Notification[]
+  shareLinks        ShareLink[]
+  webhooks          Webhook[]
+  employeeRequests  EmployeeRequest[]
 
   @@index([status])
   @@map("companies")
@@ -101,6 +100,70 @@ model RefreshToken {
   @@map("refresh_tokens")
 }
 
+// ─── Subscription Request (Public Onboarding) ────────────────────
+
+model SubscriptionRequest {
+  id              String    @id @default(uuid())
+  companyName     String
+  subscriberName  String
+  email           String
+  phone           String?
+  planTier        PlanTier  @default(FREE)
+  billingInfo     Json?     // { cardLast4, address, paymentMethod, vatNumber, etc. }
+  status          Status    @default(PENDING) // PENDING, ACTIVE/APPROVED, REJECTED
+  reviewedBy      String?   // User ID (Super Admin)
+  reviewedAt      DateTime?
+  rejectionReason String?
+  companyId       String?   // Populated once company is generated
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@index([email])
+  @@index([status])
+  @@map("subscription_requests")
+}
+
+// ─── Employee Request (Company Admin Submits) ─────────────────────
+
+model EmployeeRequest {
+  id              String    @id @default(uuid())
+  companyId       String
+  company         Company   @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  requestedBy     String    // User ID of the Company Admin
+  name            String
+  email           String
+  role            Role      @default(USER)
+  status          Status    @default(PENDING) // PENDING, ACTIVE/APPROVED, REJECTED
+  reviewedBy      String?   // User ID (Super Admin)
+  reviewedAt      DateTime?
+  rejectionReason String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  @@index([companyId])
+  @@index([email])
+  @@index([status])
+  @@map("employee_requests")
+}
+
+// ─── Activation Token (1-hour single-use) ─────────────────────────
+
+model ActivationToken {
+  id        String    @id @default(uuid())
+  token     String    @unique
+  email     String
+  name      String
+  role      Role      @default(USER)
+  companyId String?
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([token])
+  @@index([email])
+  @@map("activation_tokens")
+}
+
 // ─── Category ────────────────────────────────────────────────────
 
 model Category {
@@ -135,12 +198,12 @@ model DynamicForm {
   category    Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
   companyId   String
   company     Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
-  version     Int      @default(1) // for future versioning
+  version     Int      @default(1)
   status      Status   @default(ACTIVE)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
-  fields       FormField[]
+  fields        FormField[]
   recordEntries RecordEntry[]
 
   @@index([companyId])
@@ -183,8 +246,6 @@ model RecordEntry {
   userId         String
   user           User      @relation(fields: [userId], references: [id], onDelete: Cascade)
   values         Json      // structured JSON matching FormField definitions
-  folderId       String?
-  folder         Folder?   @relation(fields: [folderId], references: [id], onDelete: SetNull)
   status         Status    @default(ACTIVE)
   
   // Future-ready fields
@@ -194,69 +255,14 @@ model RecordEntry {
   createdAt      DateTime  @default(now())
   updatedAt      DateTime  @updatedAt
 
-  tags         RecordTag[]
   attachments  Attachment[]
 
   @@index([companyId])
   @@index([formId])
   @@index([userId])
-  @@index([folderId])
   @@index([status])
   @@index([title])
   @@map("record_entries")
-}
-
-// ─── Tag ─────────────────────────────────────────────────────────
-
-model Tag {
-  id        String   @id @default(uuid())
-  name      String
-  color     String   // hex color code
-  companyId String
-  company   Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  records RecordTag[]
-
-  @@unique([name, companyId])
-  @@index([companyId])
-  @@map("tags")
-}
-
-// ─── Record ↔ Tag (junction) ─────────────────────────────────────
-
-model RecordTag {
-  id       String      @id @default(uuid())
-  recordId String
-  record   RecordEntry @relation(fields: [recordId], references: [id], onDelete: Cascade)
-  tagId    String
-  tag      Tag         @relation(fields: [tagId], references: [id], onDelete: Cascade)
-
-  @@unique([recordId, tagId])
-  @@index([recordId])
-  @@index([tagId])
-  @@map("record_tags")
-}
-
-// ─── Folder ──────────────────────────────────────────────────────
-
-model Folder {
-  id        String   @id @default(uuid())
-  name      String
-  companyId String
-  company   Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
-  parentId  String?
-  parent    Folder?  @relation("FolderTree", fields: [parentId], references: [id], onDelete: SetNull)
-  children  Folder[] @relation("FolderTree")
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  recordEntries RecordEntry[]
-
-  @@index([companyId])
-  @@index([parentId])
-  @@map("folders")
 }
 
 // ─── Attachment ──────────────────────────────────────────────────
@@ -427,15 +433,18 @@ model Webhook {
 // ─── Enums ───────────────────────────────────────────────────────
 
 enum Role {
+  SUPER_ADMIN
   ADMIN
   MANAGER
   USER
 }
 
 enum Status {
+  PENDING
   ACTIVE
   INACTIVE
   SUSPENDED
+  REJECTED
   DELETED
 }
 
@@ -511,6 +520,13 @@ enum AuditAction {
   SUBSCRIPTION_CHANGE
   COMPANY_DISABLED
   COMPANY_ENABLED
+  SUBSCRIPTION_REQUEST
+  COMPANY_APPROVED
+  COMPANY_REJECTED
+  EMPLOYEE_REQUEST
+  EMPLOYEE_APPROVED
+  EMPLOYEE_REJECTED
+  ACTIVATION
 }
 
 enum AuditResult {
@@ -525,10 +541,11 @@ enum EntityType {
   DYNAMIC_FORM
   FORM_FIELD
   RECORD_ENTRY
-  TAG
-  FOLDER
   ATTACHMENT
   SUBSCRIPTION
+  SUBSCRIPTION_REQUEST
+  EMPLOYEE_REQUEST
+  ACTIVATION_TOKEN
   PAYMENT
   NOTIFICATION
 }

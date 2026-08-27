@@ -2,7 +2,7 @@ import { ApiProperty } from '@nestjs/swagger';
 import { IsEmail, IsNotEmpty, IsString, MinLength } from 'class-validator';
 
 export class LoginDto {
-  @ApiProperty({ example: 'alice@techcorp.com', description: 'User email address' })
+  @ApiProperty({ example: 'admin@techcorp.com', description: 'User email address' })
   @IsEmail({}, { message: 'Invalid email address' })
   @IsNotEmpty()
   email!: string;
@@ -14,40 +14,26 @@ export class LoginDto {
   password!: string;
 }
 
-export class RegisterDto {
-  @ApiProperty({ example: 'Alice Martin', description: 'Full name' })
+export class ActivateAccountDto {
+  @ApiProperty({ example: 'activation-token-uuid', description: 'One-time 1-hour activation token' })
   @IsString()
   @IsNotEmpty()
-  name!: string;
+  token!: string;
 
-  @ApiProperty({ example: 'alice@newcompany.com', description: 'Email address' })
-  @IsEmail()
-  @IsNotEmpty()
-  email!: string;
-
-  @ApiProperty({ example: 'Password@123', description: 'Password' })
+  @ApiProperty({ example: 'Password@123', description: 'New password' })
   @IsString()
-  @MinLength(8)
+  @MinLength(8, { message: 'Password must be at least 8 characters' })
   @IsNotEmpty()
   password!: string;
 
-  @ApiProperty({ example: 'Password@123', description: 'Confirm password' })
+  @ApiProperty({ example: 'Password@123', description: 'Confirm new password' })
   @IsString()
   @IsNotEmpty()
   confirmPassword!: string;
-
-  @ApiProperty({ example: 'NewCompany Inc', description: 'Company name' })
-  @IsString()
-  @IsNotEmpty()
-  companyName!: string;
-
-  @ApiProperty({ example: '+33612345678', required: false })
-  @IsString()
-  phone?: string;
 }
 
 export class ForgotPasswordDto {
-  @ApiProperty({ example: 'alice@techcorp.com' })
+  @ApiProperty({ example: 'admin@techcorp.com' })
   @IsEmail()
   @IsNotEmpty()
   email!: string;

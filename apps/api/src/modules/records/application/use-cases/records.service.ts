@@ -21,13 +21,13 @@ export class RecordsService {
     search?: string;
     categoryId?: string;
     formId?: string;
-    folderId?: string;
-    tagIds?: string[];
+    sortBy?: string;
+    sortOrder?: 'asc' | 'desc';
   }) {
     const { records, total } = await this.recordRepository.findAll(params);
 
     return {
-      records: records.map((r: any) => ({
+      data: records.map((r: any) => ({
         ...r,
         values: this.encryptionService.decryptRecordValues(r.values),
       })),
@@ -42,7 +42,7 @@ export class RecordsService {
 
   async findOne(id: string, companyId: string) {
     const record = await this.recordRepository.findById(id, companyId);
-    if (!record) throw new NotFoundException('Record entry not found');
+    if (!record) throw new NotFoundException('Enregistrement introuvable');
     return {
       ...record,
       values: this.encryptionService.decryptRecordValues(record.values as any),
@@ -60,8 +60,6 @@ export class RecordsService {
       companyId: dto.companyId,
       userId: dto.userId,
       values: encryptedValues,
-      folderId: dto.folderId,
-      tagIds: dto.tagIds,
     });
 
     return { ...created, values: validatedValues };
@@ -84,8 +82,6 @@ export class RecordsService {
     const updated = await this.recordRepository.update(id, companyId, {
       title: dto.title,
       values: encryptedValues,
-      folderId: dto.folderId,
-      tagIds: dto.tagIds,
     });
 
     return { ...updated, values: validatedValues };
@@ -94,20 +90,19 @@ export class RecordsService {
   async remove(id: string, companyId: string) {
     await this.findOne(id, companyId);
     await this.recordRepository.delete(id, companyId);
-    return { message: 'Record deleted successfully' };
+    return { message: 'Enregistrement supprimé avec succès' };
   }
 
   async exportRecords(companyId: string, format: 'json' | 'csv' = 'json') {
     const { records } = await this.recordRepository.findAll({ companyId, page: 1, limit: 1000 });
 
     if (format === 'csv') {
-      const headers = ['ID', 'Titre', 'Formulaire', 'Catégorie', 'Dossier', 'Date de création'];
+      const headers = ['ID', 'Titre', 'Formulaire', 'Catégorie', 'Date de création'];
       const rows = records.map((r) => [
         r.id,
         `"${r.title.replace(/"/g, '""')}"`,
         `"${(r.form?.name || '').replace(/"/g, '""')}"`,
         `"${(r.form?.category?.name || '').replace(/"/g, '""')}"`,
-        `"${(r.folder?.name || '').replace(/"/g, '""')}"`,
         r.createdAt.toISOString(),
       ]);
       return [headers.join(','), ...rows.map((row) => row.join(','))].join('\n');
@@ -118,7 +113,6 @@ export class RecordsService {
       title: r.title,
       formName: r.form?.name,
       categoryName: r.form?.category?.name,
-      folderName: r.folder?.name,
       values: r.values,
       createdAt: r.createdAt,
     }));

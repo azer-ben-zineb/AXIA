@@ -3,11 +3,11 @@ import {
   Post,
   Get,
   Body,
+  Param,
   HttpCode,
   HttpStatus,
   Req,
   Res,
-  UseGuards,
 } from '@nestjs/common';
 import {
   ApiTags,
@@ -20,7 +20,7 @@ import { Throttle } from '@nestjs/throttler';
 import { AuthService } from '../application/use-cases/auth.service';
 import {
   LoginDto,
-  RegisterDto,
+  ActivateAccountDto,
   ForgotPasswordDto,
   ResetPasswordDto,
   RefreshTokenDto,
@@ -37,7 +37,7 @@ export class AuthController {
   @Throttle({ default: { limit: 5, ttl: 60000 } })
   @Post('login')
   @HttpCode(HttpStatus.OK)
-  @ApiOperation({ summary: 'Authenticate user with email and password' })
+  @ApiOperation({ summary: 'Authenticate user with email and password (all roles: SUPER_ADMIN, ADMIN, MANAGER, USER)' })
   @ApiResponse({ status: 200, description: 'Login successful' })
   @ApiResponse({ status: 401, description: 'Invalid credentials' })
   async login(
@@ -66,25 +66,23 @@ export class AuthController {
   }
 
   @Public()
-  @Throttle({ default: { limit: 3, ttl: 60000 } })
-  @Post('register')
-  @ApiOperation({ summary: 'Register a new company and admin user' })
-  @ApiResponse({ status: 201, description: 'Registration successful' })
-  @ApiResponse({ status: 400, description: 'Validation error' })
-  async register(
-    @Body() dto: RegisterDto,
-    @Res({ passthrough: true }) res: Response,
-  ) {
-    const tokens = await this.authService.register(dto);
+  @Get('activation-info/:token')
+  @ApiOperation({ summary: 'Get details for an activation token (1-hour validity)' })
+  @ApiResponse({ status: 200, description: 'Token is valid' })
+  @ApiResponse({ status: 400, description: 'Token invalid or expired' })
+  async getActivationInfo(@Param('token') token: string) {
+    return this.authService.validateActivationToken(token);
+  }
 
-    res.cookie('refresh_token', tokens.refreshToken, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      sameSite: 'lax',
-      maxAge: 7 * 24 * 60 * 60 * 1000,
-    });
-
-    return tokens;
+  @Public()
+  @Throttle({ default: { limit: 5, ttl: 60000 } })
+  @Post('activate')
+  @HttpCode(HttpStatus.OK)
+  @ApiOperation({ summary: 'Activate an account with one-time activation token and password' })
+  @ApiResponse({ status: 200, description: 'Account activated successfully' })
+  @ApiResponse({ status: 400, description: 'Invalid or expired token' })
+  async activate(@Body() dto: ActivateAccountDto) {
+    return this.authService.activateAccount(dto);
   }
 
   @Public()
