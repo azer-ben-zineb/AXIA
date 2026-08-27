@@ -10,69 +10,66 @@ import { Role, PlanTier } from '../types/enums';
  * Format: 'resource:action'
  */
 export const PERMISSIONS = {
-  // Users
-  'users:create': [Role.ADMIN],
-  'users:read': [Role.ADMIN, Role.MANAGER, Role.USER],
-  'users:update': [Role.ADMIN, Role.MANAGER],
-  'users:delete': [Role.ADMIN],
+  // Users / Team
+  'users:create': [Role.SUPER_ADMIN, Role.ADMIN],
+  'users:read': [Role.SUPER_ADMIN, Role.ADMIN, Role.MANAGER],
+  'users:update': [Role.SUPER_ADMIN, Role.ADMIN],
+  'users:delete': [Role.SUPER_ADMIN, Role.ADMIN],
 
-  // Companies
-  'companies:create': [Role.ADMIN],
-  'companies:read': [Role.ADMIN, Role.MANAGER, Role.USER],
-  'companies:update': [Role.ADMIN],
-  'companies:delete': [Role.ADMIN],
+  // Employee Requests
+  'employee_requests:create': [Role.ADMIN],
+  'employee_requests:read': [Role.SUPER_ADMIN, Role.ADMIN],
+  'employee_requests:manage': [Role.SUPER_ADMIN],
+
+  // Companies / Enterprise
+  'companies:create': [Role.SUPER_ADMIN],
+  'companies:read': [Role.SUPER_ADMIN, Role.ADMIN],
+  'companies:update': [Role.SUPER_ADMIN, Role.ADMIN],
+  'companies:delete': [Role.SUPER_ADMIN],
+
+  // Subscription Requests
+  'subscription_requests:read': [Role.SUPER_ADMIN],
+  'subscription_requests:manage': [Role.SUPER_ADMIN],
 
   // Categories
-  'categories:create': [Role.ADMIN, Role.MANAGER],
-  'categories:read': [Role.ADMIN, Role.MANAGER, Role.USER],
-  'categories:update': [Role.ADMIN, Role.MANAGER],
-  'categories:delete': [Role.ADMIN],
+  'categories:create': [Role.SUPER_ADMIN, Role.ADMIN, Role.MANAGER],
+  'categories:read': [Role.SUPER_ADMIN, Role.ADMIN, Role.MANAGER],
+  'categories:update': [Role.SUPER_ADMIN, Role.ADMIN, Role.MANAGER],
+  'categories:delete': [Role.SUPER_ADMIN, Role.ADMIN],
 
   // Dynamic Forms
-  'forms:create': [Role.ADMIN],
-  'forms:read': [Role.ADMIN, Role.MANAGER, Role.USER],
-  'forms:update': [Role.ADMIN],
-  'forms:delete': [Role.ADMIN],
+  'forms:create': [Role.SUPER_ADMIN, Role.ADMIN, Role.MANAGER],
+  'forms:read': [Role.SUPER_ADMIN, Role.ADMIN, Role.MANAGER],
+  'forms:update': [Role.SUPER_ADMIN, Role.ADMIN, Role.MANAGER],
+  'forms:delete': [Role.SUPER_ADMIN, Role.ADMIN],
 
-  // Records
-  'records:create': [Role.ADMIN, Role.MANAGER, Role.USER],
-  'records:read': [Role.ADMIN, Role.MANAGER, Role.USER],
-  'records:update': [Role.ADMIN, Role.MANAGER, Role.USER],
-  'records:delete': [Role.ADMIN, Role.MANAGER],
-
-  // Tags
-  'tags:create': [Role.ADMIN, Role.MANAGER],
-  'tags:read': [Role.ADMIN, Role.MANAGER, Role.USER],
-  'tags:update': [Role.ADMIN, Role.MANAGER],
-  'tags:delete': [Role.ADMIN],
-
-  // Folders
-  'folders:create': [Role.ADMIN, Role.MANAGER, Role.USER],
-  'folders:read': [Role.ADMIN, Role.MANAGER, Role.USER],
-  'folders:update': [Role.ADMIN, Role.MANAGER, Role.USER],
-  'folders:delete': [Role.ADMIN, Role.MANAGER],
+  // Records (Coffre-fort)
+  'records:create': [Role.SUPER_ADMIN, Role.ADMIN, Role.MANAGER, Role.USER],
+  'records:read': [Role.SUPER_ADMIN, Role.ADMIN, Role.MANAGER, Role.USER],
+  'records:update': [Role.SUPER_ADMIN, Role.ADMIN, Role.MANAGER, Role.USER],
+  'records:delete': [Role.SUPER_ADMIN, Role.ADMIN, Role.MANAGER],
 
   // Attachments
-  'attachments:create': [Role.ADMIN, Role.MANAGER, Role.USER],
-  'attachments:read': [Role.ADMIN, Role.MANAGER, Role.USER],
-  'attachments:delete': [Role.ADMIN, Role.MANAGER],
+  'attachments:create': [Role.SUPER_ADMIN, Role.ADMIN, Role.MANAGER, Role.USER],
+  'attachments:read': [Role.SUPER_ADMIN, Role.ADMIN, Role.MANAGER, Role.USER],
+  'attachments:delete': [Role.SUPER_ADMIN, Role.ADMIN, Role.MANAGER],
 
   // History / Audit Logs
-  'history:read': [Role.ADMIN],
-  'audit:read': [Role.ADMIN],
+  'history:read': [Role.SUPER_ADMIN, Role.ADMIN],
+  'audit:read': [Role.SUPER_ADMIN, Role.ADMIN],
 
   // Dashboard
-  'dashboard:read': [Role.ADMIN, Role.MANAGER, Role.USER],
+  'dashboard:read': [Role.SUPER_ADMIN, Role.ADMIN, Role.MANAGER, Role.USER],
 
   // Subscriptions
-  'subscriptions:read': [Role.ADMIN, Role.MANAGER, Role.USER],
-  'subscriptions:update': [Role.ADMIN],
+  'subscriptions:read': [Role.SUPER_ADMIN, Role.ADMIN],
+  'subscriptions:update': [Role.SUPER_ADMIN],
 
   // Notifications
-  'notifications:read': [Role.ADMIN, Role.MANAGER, Role.USER],
+  'notifications:read': [Role.SUPER_ADMIN, Role.ADMIN, Role.MANAGER, Role.USER],
 
-  // Admin
-  'admin:access': [Role.ADMIN],
+  // Global Admin Access
+  'admin:access': [Role.SUPER_ADMIN],
 } as const;
 
 export type Permission = keyof typeof PERMISSIONS;
@@ -97,7 +94,7 @@ export const PLAN_LIMITS: Record<PlanTier, PlanLimits> = {
     maxRecords: 500,
     maxStorageMB: 1024,
     maxAttachments: 200,
-    features: ['basic_vault', 'search', 'tags', 'folders', 'export', 'history'],
+    features: ['basic_vault', 'search', 'export', 'history'],
   },
   [PlanTier.BUSINESS]: {
     maxUsers: 50,
@@ -106,7 +103,7 @@ export const PLAN_LIMITS: Record<PlanTier, PlanLimits> = {
     maxRecords: 5000,
     maxStorageMB: 10240,
     maxAttachments: 1000,
-    features: ['basic_vault', 'search', 'tags', 'folders', 'export', 'history', 'audit_logs', 'api_access', 'priority_support'],
+    features: ['basic_vault', 'search', 'export', 'history', 'audit_logs', 'api_access', 'priority_support'],
   },
   [PlanTier.ENTERPRISE]: {
     maxUsers: -1, // unlimited
@@ -115,7 +112,7 @@ export const PLAN_LIMITS: Record<PlanTier, PlanLimits> = {
     maxRecords: -1,
     maxStorageMB: -1,
     maxAttachments: -1,
-    features: ['basic_vault', 'search', 'tags', 'folders', 'export', 'history', 'audit_logs', 'api_access', 'priority_support', 'sso', 'custom_roles', 'dedicated_support'],
+    features: ['basic_vault', 'search', 'export', 'history', 'audit_logs', 'api_access', 'priority_support', 'sso', 'custom_roles', 'dedicated_support'],
   },
 };
 
@@ -134,8 +131,9 @@ export interface PlanLimits {
  */
 export const PAGINATION = {
   DEFAULT_PAGE: 1,
-  DEFAULT_LIMIT: 20,
+  DEFAULT_LIMIT: 10,
   MAX_LIMIT: 100,
+  ALLOWED_LIMITS: [10, 50, 100],
 } as const;
 
 /**
@@ -144,8 +142,8 @@ export const PAGINATION = {
 export const RATE_LIMITS = {
   GLOBAL: { limit: 100, ttl: 60 },
   AUTH_LOGIN: { limit: 5, ttl: 60 },
-  AUTH_REGISTER: { limit: 3, ttl: 60 },
   AUTH_FORGOT_PASSWORD: { limit: 3, ttl: 60 },
+  AUTH_ACTIVATE: { limit: 5, ttl: 60 },
 } as const;
 
 /**

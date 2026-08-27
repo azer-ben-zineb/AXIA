@@ -8,44 +8,41 @@ import { Role, PlanTier } from '../types/enums';
  * Format: 'resource:action'
  */
 export declare const PERMISSIONS: {
-    readonly 'users:create': readonly [Role.ADMIN];
-    readonly 'users:read': readonly [Role.ADMIN, Role.MANAGER, Role.USER];
-    readonly 'users:update': readonly [Role.ADMIN, Role.MANAGER];
-    readonly 'users:delete': readonly [Role.ADMIN];
-    readonly 'companies:create': readonly [Role.ADMIN];
-    readonly 'companies:read': readonly [Role.ADMIN, Role.MANAGER, Role.USER];
-    readonly 'companies:update': readonly [Role.ADMIN];
-    readonly 'companies:delete': readonly [Role.ADMIN];
-    readonly 'categories:create': readonly [Role.ADMIN, Role.MANAGER];
-    readonly 'categories:read': readonly [Role.ADMIN, Role.MANAGER, Role.USER];
-    readonly 'categories:update': readonly [Role.ADMIN, Role.MANAGER];
-    readonly 'categories:delete': readonly [Role.ADMIN];
-    readonly 'forms:create': readonly [Role.ADMIN];
-    readonly 'forms:read': readonly [Role.ADMIN, Role.MANAGER, Role.USER];
-    readonly 'forms:update': readonly [Role.ADMIN];
-    readonly 'forms:delete': readonly [Role.ADMIN];
-    readonly 'records:create': readonly [Role.ADMIN, Role.MANAGER, Role.USER];
-    readonly 'records:read': readonly [Role.ADMIN, Role.MANAGER, Role.USER];
-    readonly 'records:update': readonly [Role.ADMIN, Role.MANAGER, Role.USER];
-    readonly 'records:delete': readonly [Role.ADMIN, Role.MANAGER];
-    readonly 'tags:create': readonly [Role.ADMIN, Role.MANAGER];
-    readonly 'tags:read': readonly [Role.ADMIN, Role.MANAGER, Role.USER];
-    readonly 'tags:update': readonly [Role.ADMIN, Role.MANAGER];
-    readonly 'tags:delete': readonly [Role.ADMIN];
-    readonly 'folders:create': readonly [Role.ADMIN, Role.MANAGER, Role.USER];
-    readonly 'folders:read': readonly [Role.ADMIN, Role.MANAGER, Role.USER];
-    readonly 'folders:update': readonly [Role.ADMIN, Role.MANAGER, Role.USER];
-    readonly 'folders:delete': readonly [Role.ADMIN, Role.MANAGER];
-    readonly 'attachments:create': readonly [Role.ADMIN, Role.MANAGER, Role.USER];
-    readonly 'attachments:read': readonly [Role.ADMIN, Role.MANAGER, Role.USER];
-    readonly 'attachments:delete': readonly [Role.ADMIN, Role.MANAGER];
-    readonly 'history:read': readonly [Role.ADMIN];
-    readonly 'audit:read': readonly [Role.ADMIN];
-    readonly 'dashboard:read': readonly [Role.ADMIN, Role.MANAGER, Role.USER];
-    readonly 'subscriptions:read': readonly [Role.ADMIN, Role.MANAGER, Role.USER];
-    readonly 'subscriptions:update': readonly [Role.ADMIN];
-    readonly 'notifications:read': readonly [Role.ADMIN, Role.MANAGER, Role.USER];
-    readonly 'admin:access': readonly [Role.ADMIN];
+    readonly 'users:create': readonly [Role.SUPER_ADMIN, Role.ADMIN];
+    readonly 'users:read': readonly [Role.SUPER_ADMIN, Role.ADMIN, Role.MANAGER];
+    readonly 'users:update': readonly [Role.SUPER_ADMIN, Role.ADMIN];
+    readonly 'users:delete': readonly [Role.SUPER_ADMIN, Role.ADMIN];
+    readonly 'employee_requests:create': readonly [Role.ADMIN];
+    readonly 'employee_requests:read': readonly [Role.SUPER_ADMIN, Role.ADMIN];
+    readonly 'employee_requests:manage': readonly [Role.SUPER_ADMIN];
+    readonly 'companies:create': readonly [Role.SUPER_ADMIN];
+    readonly 'companies:read': readonly [Role.SUPER_ADMIN, Role.ADMIN];
+    readonly 'companies:update': readonly [Role.SUPER_ADMIN, Role.ADMIN];
+    readonly 'companies:delete': readonly [Role.SUPER_ADMIN];
+    readonly 'subscription_requests:read': readonly [Role.SUPER_ADMIN];
+    readonly 'subscription_requests:manage': readonly [Role.SUPER_ADMIN];
+    readonly 'categories:create': readonly [Role.SUPER_ADMIN, Role.ADMIN, Role.MANAGER];
+    readonly 'categories:read': readonly [Role.SUPER_ADMIN, Role.ADMIN, Role.MANAGER];
+    readonly 'categories:update': readonly [Role.SUPER_ADMIN, Role.ADMIN, Role.MANAGER];
+    readonly 'categories:delete': readonly [Role.SUPER_ADMIN, Role.ADMIN];
+    readonly 'forms:create': readonly [Role.SUPER_ADMIN, Role.ADMIN, Role.MANAGER];
+    readonly 'forms:read': readonly [Role.SUPER_ADMIN, Role.ADMIN, Role.MANAGER];
+    readonly 'forms:update': readonly [Role.SUPER_ADMIN, Role.ADMIN, Role.MANAGER];
+    readonly 'forms:delete': readonly [Role.SUPER_ADMIN, Role.ADMIN];
+    readonly 'records:create': readonly [Role.SUPER_ADMIN, Role.ADMIN, Role.MANAGER, Role.USER];
+    readonly 'records:read': readonly [Role.SUPER_ADMIN, Role.ADMIN, Role.MANAGER, Role.USER];
+    readonly 'records:update': readonly [Role.SUPER_ADMIN, Role.ADMIN, Role.MANAGER, Role.USER];
+    readonly 'records:delete': readonly [Role.SUPER_ADMIN, Role.ADMIN, Role.MANAGER];
+    readonly 'attachments:create': readonly [Role.SUPER_ADMIN, Role.ADMIN, Role.MANAGER, Role.USER];
+    readonly 'attachments:read': readonly [Role.SUPER_ADMIN, Role.ADMIN, Role.MANAGER, Role.USER];
+    readonly 'attachments:delete': readonly [Role.SUPER_ADMIN, Role.ADMIN, Role.MANAGER];
+    readonly 'history:read': readonly [Role.SUPER_ADMIN, Role.ADMIN];
+    readonly 'audit:read': readonly [Role.SUPER_ADMIN, Role.ADMIN];
+    readonly 'dashboard:read': readonly [Role.SUPER_ADMIN, Role.ADMIN, Role.MANAGER, Role.USER];
+    readonly 'subscriptions:read': readonly [Role.SUPER_ADMIN, Role.ADMIN];
+    readonly 'subscriptions:update': readonly [Role.SUPER_ADMIN];
+    readonly 'notifications:read': readonly [Role.SUPER_ADMIN, Role.ADMIN, Role.MANAGER, Role.USER];
+    readonly 'admin:access': readonly [Role.SUPER_ADMIN];
 };
 export type Permission = keyof typeof PERMISSIONS;
 /**
@@ -66,8 +63,9 @@ export interface PlanLimits {
  */
 export declare const PAGINATION: {
     readonly DEFAULT_PAGE: 1;
-    readonly DEFAULT_LIMIT: 20;
+    readonly DEFAULT_LIMIT: 10;
     readonly MAX_LIMIT: 100;
+    readonly ALLOWED_LIMITS: readonly [10, 50, 100];
 };
 /**
  * Rate limiting defaults
@@ -81,12 +79,12 @@ export declare const RATE_LIMITS: {
         readonly limit: 5;
         readonly ttl: 60;
     };
-    readonly AUTH_REGISTER: {
+    readonly AUTH_FORGOT_PASSWORD: {
         readonly limit: 3;
         readonly ttl: 60;
     };
-    readonly AUTH_FORGOT_PASSWORD: {
-        readonly limit: 3;
+    readonly AUTH_ACTIVATE: {
+        readonly limit: 5;
         readonly ttl: 60;
     };
 };

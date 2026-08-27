@@ -1,93 +1,139 @@
-# AXIAVault — Documentation Référence de l'API REST (Swagger / OpenAPI)
+# AXIAVault — Documentation Technique de l'API REST
 
-L'API d'AXIAVault est construite avec **NestJS v11** selon les principes de la **Clean Architecture** (Domain, Application, Infrastructure, Presentation). 
-Chaque point de terminaison est protégé par l'authentification JWT, le contrôle d'accès basé sur les rôles (RBAC) et l'isolation hermétique multi-tenant.
-
-Swagger UI interactif : `http://localhost:3001/api/docs`
+Documentation des points de terminaison de l'API AXIAVault.
 
 ---
 
-## 🔐 Authentication & Session Management (`/api/auth`)
+## 🔐 1. Authentification & Onboarding
 
-| Méthode | Endpoint | Authentification | Description |
-| :--- | :--- | :--- | :--- |
-| `POST` | `/api/auth/register` | Publique | Inscription d'une nouvelle entreprise et de son compte Admin. |
-| `POST` | `/api/auth/login` | Publique | Authentification par email/mot de passe (Vérification Argon2id). |
-| `POST` | `/api/auth/refresh` | Publique | Renouvellement du token d'accès JWT via token de rafraîchissement. |
-| `POST` | `/api/auth/logout` | Bearer Token | Déconnexion, révocation du refresh token et mise en liste noire du token JWT dans Redis. |
-| `POST` | `/api/auth/forgot-password` | Publique | Demande de réinitialisation de mot de passe (génère un OTP Redis). |
-| `POST` | `/api/auth/reset-password` | Publique | Validation du jeton OTP et mise à jour du mot de passe. |
-| `GET` | `/api/auth/me` | Bearer Token | Récupération des informations de l'utilisateur connecté. |
+### `POST /api/subscription-requests`
+Soumission publique d'une demande d'abonnement pour la création d'une nouvelle entreprise.
+- **Body :**
+  ```json
+  {
+    "companyName": "Acme Corp",
+    "subscriberName": "Alice Martin",
+    "email": "alice@acme.com",
+    "phone": "+33612345678",
+    "planTier": "PRO",
+    "billingInfo": {
+      "paymentMethod": "CREDIT_CARD",
+      "cardLast4": "4242"
+    }
+  }
+  ```
 
----
+### `GET /api/auth/activation-info/:token`
+Vérifie la validité d'un jeton d'activation à usage unique (durée de validité : 1 heure).
+- **Réponse :**
+  ```json
+  {
+    "email": "alice@acme.com",
+    "name": "Alice Martin",
+    "role": "ADMIN",
+    "companyName": "Acme Corp"
+  }
+  ```
 
-## 📋 Dynamic Forms Engine (`/api/forms`)
+### `POST /api/auth/activate`
+Définit le mot de passe initial et active le compte et l'entreprise.
+- **Body :**
+  ```json
+  {
+    "token": "act_01h8...",
+    "password": "Password@123",
+    "confirmPassword": "Password@123"
+  }
+  ```
 
-| Méthode | Endpoint | Permission requise | Description |
-| :--- | :--- | :--- | :--- |
-| `GET` | `/api/forms` | `forms:read` | Liste des modèles de formulaires dynamiques du tenant. |
-| `GET` | `/api/forms/:id` | `forms:read` | Détails d'un modèle de formulaire et de ses champs définis. |
-| `POST` | `/api/forms` | `forms:create` | Création d'un nouveau modèle de formulaire avec champs personnalisés. |
-| `PUT` | `/api/forms/:id` | `forms:update` | Modification d'un modèle de formulaire (incrémente la version). |
-| `DELETE` | `/api/forms/:id` | `forms:delete` | Suppression d'un modèle de formulaire dynamique. |
-
----
-
-## 🔑 Coffre-Fort Numérique / Vault Records (`/api/records`)
-
-| Méthode | Endpoint | Permission requise | Description |
-| :--- | :--- | :--- | :--- |
-| `GET` | `/api/records` | `records:read` | Recherche et filtrage multi-critères des secrets (mots de passe, clés, IP). |
-| `GET` | `/api/records/:id` | `records:read` | Consultation d'un secret du coffre-fort. |
-| `POST` | `/api/records` | `records:create` | Création d'un secret (Validation dynamique Zod automatique). |
-| `PUT` | `/api/records/:id` | `records:update` | Mise à jour d'un secret existant. |
-| `DELETE` | `/api/records/:id` | `records:delete` | Suppression d'un secret du coffre-fort. |
-
----
-
-## 📁 Catégories & Arborescence (`/api/categories`)
-
-| Méthode | Endpoint | Permission requise | Description |
-| :--- | :--- | :--- | :--- |
-| `GET` | `/api/categories` | `categories:read` | Liste des catégories et sous-catégories du tenant. |
-| `GET` | `/api/categories/:id` | `categories:read` | Détails d'une catégorie. |
-| `POST` | `/api/categories` | `categories:create` | Création d'une catégorie ou sous-catégorie. |
-| `PUT` | `/api/categories/:id` | `categories:update` | Modification d'une catégorie. |
-| `DELETE` | `/api/categories/:id` | `categories:delete` | Suppression d'une catégorie. |
-
----
-
-## 📊 Dashboard & Agrégations (`/api/dashboard`)
-
-| Méthode | Endpoint | Permission requise | Description |
-| :--- | :--- | :--- | :--- |
-| `GET` | `/api/dashboard/stats` | `dashboard:read` | Statistiques agrégées (nombre de secrets, membres, utilisation du plan). |
-
----
-
-## 📜 Journal de Sécurité & Audit (`/api/history`)
-
-| Méthode | Endpoint | Permission requise | Description |
-| :--- | :--- | :--- | :--- |
-| `GET` | `/api/history` | `audit:read` | Consultation des journaux d'audit de sécurité avec pagination. |
-
----
-
-## 💳 Abonnements SaaS (`/api/subscriptions`)
-
-| Méthode | Endpoint | Permission requise | Description |
-| :--- | :--- | :--- | :--- |
-| `GET` | `/api/subscriptions/plans` | `subscriptions:read` | Consultation des forfaits d'abonnement disponibles. |
-| `GET` | `/api/subscriptions/current` | `subscriptions:read` | Consultation du forfait actif du tenant. |
-| `POST` | `/api/subscriptions/subscribe` | `subscriptions:update` | Changement de forfait et simulation de paiement en 1-Click. |
+### `POST /api/auth/login`
+Authentification unifiée pour tous les rôles (`SUPER_ADMIN`, `ADMIN`, `MANAGER`, `USER`).
+- **Body :**
+  ```json
+  {
+    "email": "superadmin@axiavault.com",
+    "password": "SuperAdmin@123"
+  }
+  ```
+- **Réponse :**
+  ```json
+  {
+    "accessToken": "eyJhbGci...",
+    "user": {
+      "id": "usr_01...",
+      "email": "superadmin@axiavault.com",
+      "name": "Super Admin",
+      "role": "SUPER_ADMIN",
+      "companyId": null
+    }
+  }
+  ```
 
 ---
 
-## 👑 Administration Super Admin (`/api/admin`)
+## 👑 2. Super Administration (`SUPER_ADMIN` uniquement)
 
-| Méthode | Endpoint | Permission requise | Description |
-| :--- | :--- | :--- | :--- |
-| `GET` | `/api/admin/companies` | `admin:access` | Liste globale de toutes les entreprises multi-tenant. |
-| `PUT` | `/api/admin/companies/:id/status` | `admin:access` | Activation ou suspension d'un tenant d'entreprise. |
-| `PUT` | `/api/admin/companies/:id/subscription` | `admin:access` | Surpassement manuel du forfait d'une entreprise. |
-| `DELETE` | `/api/admin/companies/:id` | `admin:access` | Suppression définitive d'un tenant. |
+### `GET /api/admin/stats`
+Retourne les indicateurs de performance globaux (entreprises actives, demandes en attente, volume d'utilisateurs).
+
+### `GET /api/subscription-requests`
+Liste paginée des demandes de souscription avec filtres `status`, `search`, `page`, `limit`.
+
+### `POST /api/subscription-requests/:id/approve`
+Approuve une souscription, active l'entreprise et émet un jeton d'activation 1 heure.
+
+### `POST /api/subscription-requests/:id/reject`
+Rejette une demande d'abonnement avec motif obligatoire.
+
+### `GET /api/employee-requests`
+Liste paginée des demandes d'ajout d'utilisateurs soumises par les administrateurs d'entreprise.
+
+### `POST /api/employee-requests/:id/approve`
+Valide l'ajout d'un collaborateur et génère son jeton d'activation 1 heure.
+
+### `POST /api/employee-requests/:id/reject`
+Rejette la demande d'employé avec motif.
+
+### `GET /api/admin/companies`
+Liste paginée de l'ensemble des tenants multi-tenant avec comptages d'utilisateurs et de secrets.
+
+### `PUT /api/admin/companies/:id/status`
+Suspend (`SUSPENDED`) ou réactive (`ACTIVE`) un tenant d'entreprise.
+
+### `PUT /api/admin/companies/:id/subscription`
+Remplace immédiatement le forfait d'une entreprise (Forçage Super Admin).
+
+### `GET /api/admin/users`
+Annuaire mondial des comptes de la plateforme avec filtres de rôle et de statut.
+
+### `GET /api/admin/audit`
+Journal d'audit global consolidé multi-tenant.
+
+---
+
+## 🏢 3. Espace Entreprise (`ADMIN`, `MANAGER`, `USER`)
+
+### `POST /api/employee-requests`
+*(Admin uniquement)* Soumet une demande de création de collaborateur. Valide strictement la limite d'utilisateurs (*maxUsers*) autorisée par le forfait actif.
+
+### `GET /api/records`
+Liste paginée des secrets du coffre-fort de l'entreprise.
+- **Query Params :** `page`, `limit` (10, 50, 100), `search`, `categoryId`, `sortBy`, `sortOrder`.
+
+### `POST /api/records`
+Crée une fiche de secret chiffrée selon le schéma de formulaire dynamique sélectionné.
+
+### `PUT /api/records/:id`
+Met à jour les valeurs chiffrées d'un secret.
+
+### `DELETE /api/records/:id`
+Supprime définitivement un secret du coffre-fort.
+
+### `GET /api/categories` & `POST /api/categories`
+Gestion des catégories d'arborescence du tenant.
+
+### `GET /api/forms` & `POST /api/forms`
+Gestion des modèles de formulaires dynamiques (17 types de champs supportés).
+
+### `GET /api/history`
+Journal d'audit propre à l'entreprise avec traçabilité complète des accès aux secrets.

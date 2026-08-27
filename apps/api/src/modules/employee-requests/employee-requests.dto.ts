@@ -1,5 +1,5 @@
 import { ApiProperty } from '@nestjs/swagger';
-import { IsEmail, IsEnum, IsNotEmpty, IsString } from 'class-validator';
+import { IsEmail, IsEnum, IsNotEmpty, IsString, IsOptional } from 'class-validator';
 import { Role } from '@axiavault/shared';
 
 export class CreateEmployeeRequestDto {
@@ -12,6 +12,11 @@ export class CreateEmployeeRequestDto {
   @IsEmail()
   @IsNotEmpty()
   email!: string;
+
+  @ApiProperty({ example: '+33 6 12 34 56 78', required: false })
+  @IsString()
+  @IsOptional()
+  phone?: string;
 
   @ApiProperty({ enum: Role, example: Role.USER, description: 'Requested role (ADMIN, MANAGER, USER)' })
   @IsEnum(Role)

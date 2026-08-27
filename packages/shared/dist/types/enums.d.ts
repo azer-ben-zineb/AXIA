@@ -4,16 +4,31 @@
  */
 /** User roles within the system */
 export declare enum Role {
+    SUPER_ADMIN = "SUPER_ADMIN",
     ADMIN = "ADMIN",
     MANAGER = "MANAGER",
     USER = "USER"
 }
 /** Company/User status */
 export declare enum Status {
+    PENDING = "PENDING",
     ACTIVE = "ACTIVE",
     INACTIVE = "INACTIVE",
     SUSPENDED = "SUSPENDED",
+    REJECTED = "REJECTED",
     DELETED = "DELETED"
+}
+/** Subscription request review status */
+export declare enum SubscriptionRequestStatus {
+    PENDING = "PENDING",
+    APPROVED = "APPROVED",
+    REJECTED = "REJECTED"
+}
+/** Employee request review status */
+export declare enum EmployeeRequestStatus {
+    PENDING = "PENDING",
+    APPROVED = "APPROVED",
+    REJECTED = "REJECTED"
 }
 /** Supported field types for dynamic forms */
 export declare enum FieldType {
@@ -93,7 +108,14 @@ export declare enum AuditAction {
     PERMISSION_CHANGE = "PERMISSION_CHANGE",
     SUBSCRIPTION_CHANGE = "SUBSCRIPTION_CHANGE",
     COMPANY_DISABLED = "COMPANY_DISABLED",
-    COMPANY_ENABLED = "COMPANY_ENABLED"
+    COMPANY_ENABLED = "COMPANY_ENABLED",
+    SUBSCRIPTION_REQUEST = "SUBSCRIPTION_REQUEST",
+    COMPANY_APPROVED = "COMPANY_APPROVED",
+    COMPANY_REJECTED = "COMPANY_REJECTED",
+    EMPLOYEE_REQUEST = "EMPLOYEE_REQUEST",
+    EMPLOYEE_APPROVED = "EMPLOYEE_APPROVED",
+    EMPLOYEE_REJECTED = "EMPLOYEE_REJECTED",
+    ACTIVATION = "ACTIVATION"
 }
 /** Audit log result */
 export declare enum AuditResult {
@@ -108,10 +130,11 @@ export declare enum EntityType {
     DYNAMIC_FORM = "DYNAMIC_FORM",
     FORM_FIELD = "FORM_FIELD",
     RECORD_ENTRY = "RECORD_ENTRY",
-    TAG = "TAG",
-    FOLDER = "FOLDER",
     ATTACHMENT = "ATTACHMENT",
     SUBSCRIPTION = "SUBSCRIPTION",
+    SUBSCRIPTION_REQUEST = "SUBSCRIPTION_REQUEST",
+    EMPLOYEE_REQUEST = "EMPLOYEE_REQUEST",
+    ACTIVATION_TOKEN = "ACTIVATION_TOKEN",
     PAYMENT = "PAYMENT",
     NOTIFICATION = "NOTIFICATION"
 }

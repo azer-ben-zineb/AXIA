@@ -1,0 +1,1221 @@
+================================================================================
+                   AXIAVAULT — COMPTES DE DÉMONSTRATION
+================================================================================
+
+Total des comptes: 141
+Mot de passe par défaut (hors Super Admin): Password@123
+Mot de passe Super Admin:                   SuperAdmin@123
+
+--------------------------------------------------------------------------------
+1. COMPTE SUPER ADMINISTRATEUR (Accès Global)
+--------------------------------------------------------------------------------
+Nom:      Super Administrateur
+Email:    superadmin@axiavault.com
+Password: SuperAdmin@123
+Rôle:     SUPER_ADMIN
+Portail:  /dashboard/admin
+
+--------------------------------------------------------------------------------
+2. COMPTES ENTREPRISES & UTILISATEURS (140+ COMPTES)
+--------------------------------------------------------------------------------
+
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: AeroSpace Dynamics (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Gabriel Petit (Admin)
+    Email:    admin@aerospacedynamics.com
+    Password: Password@123
+    Rôle:     ADMIN
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Aether Telecom (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Olivia Garcia (Admin)
+    Email:    admin@aethertelecom.com
+    Password: Password@123
+    Rôle:     ADMIN
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Apex Media Global (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Jean Moreau (Admin)
+    Email:    admin@apexmediaglobal.com
+    Password: Password@123
+    Rôle:     ADMIN
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Atlas Freight & Cargo (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Alexandre Bonnet (Admin)
+    Email:    admin@atlasfreightcargo.com
+    Password: Password@123
+    Rôle:     ADMIN
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Axiom Data Analytics (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      William Andre (Admin)
+    Email:    admin@axiomdataanalytics.com
+    Password: Password@123
+    Rôle:     ADMIN
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: BioGenix Therapeutics (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Hélène Durand (Admin)
+    Email:    admin@biogenixtherapeutics.com
+    Password: Password@123
+    Rôle:     ADMIN
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: BlueWave Maritime Tech (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Nicolas Michel (Admin)
+    Email:    admin@bluewavemaritimetech.com
+    Password: Password@123
+    Rôle:     ADMIN
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Boreal Forestry Tech (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Charlie Dubois (Admin)
+    Email:    admin@borealforestrytech.com
+    Password: Password@123
+    Rôle:     ADMIN
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Cortex Neural Systems (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Alice Martin (Admin)
+    Email:    admin@cortexneuralsystems.com
+    Password: Password@123
+    Rôle:     ADMIN
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: CyberShield Security (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      François Richard (Admin)
+    Email:    admin@cybershieldsecurity.com
+    Password: Password@123
+    Rôle:     ADMIN
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: FinanceGroup International (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Bob Bernard (Admin)
+    Email:    admin@financegroupinternational.com
+    Password: Password@123
+    Rôle:     ADMIN
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Genesis Genomics (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      François Richard (Admin)
+    Email:    admin@genesisgenomics.com
+    Password: Password@123
+    Rôle:     ADMIN
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Helios Renewable Energy (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Laura Legrand (Admin)
+    Email:    admin@heliosrenewableenergy.com
+    Password: Password@123
+    Rôle:     ADMIN
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Horizon Energy SAS (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Karim Simon (Admin)
+    Email:    admin@horizonenergysas.com
+    Password: Password@123
+    Rôle:     ADMIN
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Hyperion Cloud Infrastructure (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Thomas Fournier (Admin)
+    Email:    admin@hyperioncloudinfrastructure.com
+    Password: Password@123
+    Rôle:     ADMIN
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Ironclad Defense Systems (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Paul David (Admin)
+    Email:    admin@ironcladdefensesystems.com
+    Password: Password@123
+    Rôle:     ADMIN
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Krypton Security Labs (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Yasmine Dupont (Admin)
+    Email:    admin@kryptonsecuritylabs.com
+    Password: Password@123
+    Rôle:     ADMIN
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Meridian Asset Management (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Camille Francois (Admin)
+    Email:    admin@meridianassetmanagement.com
+    Password: Password@123
+    Rôle:     ADMIN
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Nexus Health Cloud (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Charlie Dubois (Admin)
+    Email:    admin@nexushealthcloud.com
+    Password: Password@123
+    Rôle:     ADMIN
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Nordic Retail Systems (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Inès Leroy (Admin)
+    Email:    admin@nordicretailsystems.com
+    Password: Password@123
+    Rôle:     ADMIN
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: OmniChannel Commerce (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Rachel Roux (Admin)
+    Email:    admin@omnichannelcommerce.com
+    Password: Password@123
+    Rôle:     ADMIN
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Optima Pharma Solutions (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Valérie Girard (Admin)
+    Email:    admin@optimapharmasolutions.com
+    Password: Password@123
+    Rôle:     ADMIN
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Orbit Satellite Comms (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Maxime Garnier (Admin)
+    Email:    admin@orbitsatellitecomms.com
+    Password: Password@123
+    Rôle:     ADMIN
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Pinnacle Global Consulting (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Hélène Durand (Admin)
+    Email:    admin@pinnacleglobalconsulting.com
+    Password: Password@123
+    Rôle:     ADMIN
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Polymer Advanced Materials (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Sophie Faure (Admin)
+    Email:    admin@polymeradvancedmaterials.com
+    Password: Password@123
+    Rôle:     ADMIN
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Prism Augmented Reality (Statut: SUSPENDED)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Gabriel Petit (Admin)
+    Email:    admin@prismaugmentedreality.com
+    Password: Password@123
+    Rôle:     ADMIN
+    Statut:   SUSPENDED
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Pulse Digital Health (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Quentin Bertrand (Admin)
+    Email:    admin@pulsedigitalhealth.com
+    Password: Password@123
+    Rôle:     ADMIN
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Quantum AI Labs (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      David Thomas (Admin)
+    Email:    admin@quantumailabs.com
+    Password: Password@123
+    Rôle:     ADMIN
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Solaris CleanTech (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Ulysse Morel (Admin)
+    Email:    admin@solariscleantech.com
+    Password: Password@123
+    Rôle:     ADMIN
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Sovereign Capital Partners (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Lucas Laurent (Admin)
+    Email:    admin@sovereigncapitalpartners.com
+    Password: Password@123
+    Rôle:     ADMIN
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Spectra Photonics (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Emma Robert (Admin)
+    Email:    admin@spectraphotonics.com
+    Password: Password@123
+    Rôle:     ADMIN
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Starlight Logistics (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Emma Robert (Admin)
+    Email:    admin@starlightlogistics.com
+    Password: Password@123
+    Rôle:     ADMIN
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Stratosphere Cloud SAS (Statut: SUSPENDED)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Bob Bernard (Admin)
+    Email:    admin@stratospherecloudsas.com
+    Password: Password@123
+    Rôle:     ADMIN
+    Statut:   SUSPENDED
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Synthetix BioTech (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Julien Martinez (Admin)
+    Email:    admin@synthetixbiotech.com
+    Password: Password@123
+    Rôle:     ADMIN
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: TechCorp Solutions (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Alice Martin (Admin)
+    Email:    admin@techcorp.com
+    Password: Password@123
+    Rôle:     ADMIN
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Titan Heavy Industries (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Xavier Mercier (Admin)
+    Email:    admin@titanheavyindustries.com
+    Password: Password@123
+    Rôle:     ADMIN
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Vanguard Robotics (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Marie Lefebvre (Admin)
+    Email:    admin@vanguardrobotics.com
+    Password: Password@123
+    Rôle:     ADMIN
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Veritas Law & Compliance (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Zoé Lambert (Admin)
+    Email:    admin@veritaslawcompliance.com
+    Password: Password@123
+    Rôle:     ADMIN
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Vortex Autonomous Vehicles (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      David Thomas (Admin)
+    Email:    admin@vortexautonomousvehicles.com
+    Password: Password@123
+    Rôle:     ADMIN
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Zenith Architecture Studio (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Sarah Vincent (Admin)
+    Email:    admin@zenitharchitecturestudio.com
+    Password: Password@123
+    Rôle:     ADMIN
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: AeroSpace Dynamics (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Lucas Laurent (Manager)
+    Email:    manager@aerospacedynamics.com
+    Password: Password@123
+    Rôle:     MANAGER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Aether Telecom (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Thomas Fournier (Manager)
+    Email:    manager@aethertelecom.com
+    Password: Password@123
+    Rôle:     MANAGER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Apex Media Global (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Olivia Garcia (Manager)
+    Email:    manager@apexmediaglobal.com
+    Password: Password@123
+    Rôle:     MANAGER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Atlas Freight & Cargo (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Sophie Faure (Manager)
+    Email:    manager@atlasfreightcargo.com
+    Password: Password@123
+    Rôle:     MANAGER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Axiom Data Analytics (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Camille Francois (Manager)
+    Email:    manager@axiomdataanalytics.com
+    Password: Password@123
+    Rôle:     MANAGER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: BioGenix Therapeutics (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Marie Lefebvre (Manager)
+    Email:    manager@biogenixtherapeutics.com
+    Password: Password@123
+    Rôle:     MANAGER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: BlueWave Maritime Tech (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Sarah Vincent (Manager)
+    Email:    manager@bluewavemaritimetech.com
+    Password: Password@123
+    Rôle:     MANAGER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Boreal Forestry Tech (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Hélène Durand (Manager)
+    Email:    manager@borealforestrytech.com
+    Password: Password@123
+    Rôle:     MANAGER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Cortex Neural Systems (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      François Richard (Manager)
+    Email:    manager@cortexneuralsystems.com
+    Password: Password@123
+    Rôle:     MANAGER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: CyberShield Security (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Karim Simon (Manager)
+    Email:    manager@cybershieldsecurity.com
+    Password: Password@123
+    Rôle:     MANAGER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: FinanceGroup International (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Gabriel Petit (Manager)
+    Email:    manager@financegroupinternational.com
+    Password: Password@123
+    Rôle:     MANAGER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Genesis Genomics (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Karim Simon (Manager)
+    Email:    manager@genesisgenomics.com
+    Password: Password@123
+    Rôle:     MANAGER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Helios Renewable Energy (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Charlie Dubois (Manager)
+    Email:    manager@heliosrenewableenergy.com
+    Password: Password@123
+    Rôle:     MANAGER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Horizon Energy SAS (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Paul David (Manager)
+    Email:    manager@horizonenergysas.com
+    Password: Password@123
+    Rôle:     MANAGER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Hyperion Cloud Infrastructure (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Yasmine Dupont (Manager)
+    Email:    manager@hyperioncloudinfrastructure.com
+    Password: Password@123
+    Rôle:     MANAGER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Ironclad Defense Systems (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Ulysse Morel (Manager)
+    Email:    manager@ironcladdefensesystems.com
+    Password: Password@123
+    Rôle:     MANAGER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Krypton Security Labs (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Laura Legrand (Manager)
+    Email:    manager@kryptonsecuritylabs.com
+    Password: Password@123
+    Rôle:     MANAGER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Meridian Asset Management (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Alice Martin (Manager)
+    Email:    manager@meridianassetmanagement.com
+    Password: Password@123
+    Rôle:     MANAGER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Nexus Health Cloud (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Hélène Durand (Manager)
+    Email:    manager@nexushealthcloud.com
+    Password: Password@123
+    Rôle:     MANAGER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Nordic Retail Systems (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Nicolas Michel (Manager)
+    Email:    manager@nordicretailsystems.com
+    Password: Password@123
+    Rôle:     MANAGER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: OmniChannel Commerce (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      William Andre (Manager)
+    Email:    manager@omnichannelcommerce.com
+    Password: Password@123
+    Rôle:     MANAGER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Optima Pharma Solutions (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Alexandre Bonnet (Manager)
+    Email:    manager@optimapharmasolutions.com
+    Password: Password@123
+    Rôle:     MANAGER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Orbit Satellite Comms (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      David Thomas (Manager)
+    Email:    manager@orbitsatellitecomms.com
+    Password: Password@123
+    Rôle:     MANAGER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Pinnacle Global Consulting (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Marie Lefebvre (Manager)
+    Email:    manager@pinnacleglobalconsulting.com
+    Password: Password@123
+    Rôle:     MANAGER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Polymer Advanced Materials (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Emma Robert (Manager)
+    Email:    manager@polymeradvancedmaterials.com
+    Password: Password@123
+    Rôle:     MANAGER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Prism Augmented Reality (Statut: SUSPENDED)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Lucas Laurent (Manager)
+    Email:    manager@prismaugmentedreality.com
+    Password: Password@123
+    Rôle:     MANAGER
+    Statut:   SUSPENDED
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Pulse Digital Health (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Valérie Girard (Manager)
+    Email:    manager@pulsedigitalhealth.com
+    Password: Password@123
+    Rôle:     MANAGER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Quantum AI Labs (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Inès Leroy (Manager)
+    Email:    manager@quantumailabs.com
+    Password: Password@123
+    Rôle:     MANAGER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Solaris CleanTech (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Zoé Lambert (Manager)
+    Email:    manager@solariscleantech.com
+    Password: Password@123
+    Rôle:     MANAGER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Sovereign Capital Partners (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Quentin Bertrand (Manager)
+    Email:    manager@sovereigncapitalpartners.com
+    Password: Password@123
+    Rôle:     MANAGER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Spectra Photonics (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Jean Moreau (Manager)
+    Email:    manager@spectraphotonics.com
+    Password: Password@123
+    Rôle:     MANAGER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Starlight Logistics (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Jean Moreau (Manager)
+    Email:    manager@starlightlogistics.com
+    Password: Password@123
+    Rôle:     MANAGER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Stratosphere Cloud SAS (Statut: SUSPENDED)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Gabriel Petit (Manager)
+    Email:    manager@stratospherecloudsas.com
+    Password: Password@123
+    Rôle:     MANAGER
+    Statut:   SUSPENDED
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Synthetix BioTech (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Bob Bernard (Manager)
+    Email:    manager@synthetixbiotech.com
+    Password: Password@123
+    Rôle:     MANAGER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: TechCorp Solutions (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      François Richard (Manager)
+    Email:    manager@techcorp.com
+    Password: Password@123
+    Rôle:     MANAGER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Titan Heavy Industries (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Julien Martinez (Manager)
+    Email:    manager@titanheavyindustries.com
+    Password: Password@123
+    Rôle:     MANAGER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Vanguard Robotics (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Rachel Roux (Manager)
+    Email:    manager@vanguardrobotics.com
+    Password: Password@123
+    Rôle:     MANAGER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Veritas Law & Compliance (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Maxime Garnier (Manager)
+    Email:    manager@veritaslawcompliance.com
+    Password: Password@123
+    Rôle:     MANAGER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Vortex Autonomous Vehicles (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Inès Leroy (Manager)
+    Email:    manager@vortexautonomousvehicles.com
+    Password: Password@123
+    Rôle:     MANAGER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Zenith Architecture Studio (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Xavier Mercier (Manager)
+    Email:    manager@zenitharchitecturestudio.com
+    Password: Password@123
+    Rôle:     MANAGER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: AeroSpace Dynamics (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Valérie Girard (DevOps)
+    Email:    dev@aerospacedynamics.com
+    Password: Password@123
+    Rôle:     USER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+  • Nom:      Quentin Bertrand (User)
+    Email:    user@aerospacedynamics.com
+    Password: Password@123
+    Rôle:     USER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Aether Telecom (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Laura Legrand (DevOps)
+    Email:    dev@aethertelecom.com
+    Password: Password@123
+    Rôle:     USER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+  • Nom:      Yasmine Dupont (User)
+    Email:    user@aethertelecom.com
+    Password: Password@123
+    Rôle:     USER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Apex Media Global (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Thomas Fournier (User)
+    Email:    user@apexmediaglobal.com
+    Password: Password@123
+    Rôle:     USER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Atlas Freight & Cargo (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Jean Moreau (DevOps)
+    Email:    dev@atlasfreightcargo.com
+    Password: Password@123
+    Rôle:     USER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+  • Nom:      Emma Robert (User)
+    Email:    user@atlasfreightcargo.com
+    Password: Password@123
+    Rôle:     USER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Axiom Data Analytics (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      François Richard (DevOps)
+    Email:    dev@axiomdataanalytics.com
+    Password: Password@123
+    Rôle:     USER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+  • Nom:      Alice Martin (User)
+    Email:    user@axiomdataanalytics.com
+    Password: Password@123
+    Rôle:     USER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: BioGenix Therapeutics (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      William Andre (DevOps)
+    Email:    dev@biogenixtherapeutics.com
+    Password: Password@123
+    Rôle:     USER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+  • Nom:      Rachel Roux (User)
+    Email:    user@biogenixtherapeutics.com
+    Password: Password@123
+    Rôle:     USER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: BlueWave Maritime Tech (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Xavier Mercier (User)
+    Email:    user@bluewavemaritimetech.com
+    Password: Password@123
+    Rôle:     USER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Boreal Forestry Tech (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Rachel Roux (DevOps)
+    Email:    dev@borealforestrytech.com
+    Password: Password@123
+    Rôle:     USER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+  • Nom:      Marie Lefebvre (User)
+    Email:    user@borealforestrytech.com
+    Password: Password@123
+    Rôle:     USER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Cortex Neural Systems (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Karim Simon (User)
+    Email:    user@cortexneuralsystems.com
+    Password: Password@123
+    Rôle:     USER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: CyberShield Security (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Paul David (User)
+    Email:    user@cybershieldsecurity.com
+    Password: Password@123
+    Rôle:     USER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: FinanceGroup International (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Lucas Laurent (User)
+    Email:    user@financegroupinternational.com
+    Password: Password@123
+    Rôle:     USER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Genesis Genomics (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Paul David (User)
+    Email:    user@genesisgenomics.com
+    Password: Password@123
+    Rôle:     USER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Helios Renewable Energy (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Hélène Durand (User)
+    Email:    user@heliosrenewableenergy.com
+    Password: Password@123
+    Rôle:     USER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Horizon Energy SAS (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Zoé Lambert (DevOps)
+    Email:    dev@horizonenergysas.com
+    Password: Password@123
+    Rôle:     USER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+  • Nom:      Ulysse Morel (User)
+    Email:    user@horizonenergysas.com
+    Password: Password@123
+    Rôle:     USER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Hyperion Cloud Infrastructure (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Charlie Dubois (DevOps)
+    Email:    dev@hyperioncloudinfrastructure.com
+    Password: Password@123
+    Rôle:     USER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+  • Nom:      Laura Legrand (User)
+    Email:    user@hyperioncloudinfrastructure.com
+    Password: Password@123
+    Rôle:     USER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Ironclad Defense Systems (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Maxime Garnier (DevOps)
+    Email:    dev@ironcladdefensesystems.com
+    Password: Password@123
+    Rôle:     USER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+  • Nom:      Zoé Lambert (User)
+    Email:    user@ironcladdefensesystems.com
+    Password: Password@123
+    Rôle:     USER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Krypton Security Labs (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Charlie Dubois (User)
+    Email:    user@kryptonsecuritylabs.com
+    Password: Password@123
+    Rôle:     USER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Meridian Asset Management (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Karim Simon (DevOps)
+    Email:    dev@meridianassetmanagement.com
+    Password: Password@123
+    Rôle:     USER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+  • Nom:      François Richard (User)
+    Email:    user@meridianassetmanagement.com
+    Password: Password@123
+    Rôle:     USER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Nexus Health Cloud (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Rachel Roux (DevOps)
+    Email:    dev@nexushealthcloud.com
+    Password: Password@123
+    Rôle:     USER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+  • Nom:      Marie Lefebvre (User)
+    Email:    user@nexushealthcloud.com
+    Password: Password@123
+    Rôle:     USER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Nordic Retail Systems (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Sarah Vincent (User)
+    Email:    user@nordicretailsystems.com
+    Password: Password@123
+    Rôle:     USER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: OmniChannel Commerce (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Camille Francois (User)
+    Email:    user@omnichannelcommerce.com
+    Password: Password@123
+    Rôle:     USER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Optima Pharma Solutions (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Sophie Faure (User)
+    Email:    user@optimapharmasolutions.com
+    Password: Password@123
+    Rôle:     USER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Orbit Satellite Comms (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Nicolas Michel (DevOps)
+    Email:    dev@orbitsatellitecomms.com
+    Password: Password@123
+    Rôle:     USER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+  • Nom:      Inès Leroy (User)
+    Email:    user@orbitsatellitecomms.com
+    Password: Password@123
+    Rôle:     USER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Pinnacle Global Consulting (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      William Andre (DevOps)
+    Email:    dev@pinnacleglobalconsulting.com
+    Password: Password@123
+    Rôle:     USER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+  • Nom:      Rachel Roux (User)
+    Email:    user@pinnacleglobalconsulting.com
+    Password: Password@123
+    Rôle:     USER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Polymer Advanced Materials (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Olivia Garcia (DevOps)
+    Email:    dev@polymeradvancedmaterials.com
+    Password: Password@123
+    Rôle:     USER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+  • Nom:      Jean Moreau (User)
+    Email:    user@polymeradvancedmaterials.com
+    Password: Password@123
+    Rôle:     USER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Prism Augmented Reality (Statut: SUSPENDED)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Valérie Girard (DevOps)
+    Email:    dev@prismaugmentedreality.com
+    Password: Password@123
+    Rôle:     USER
+    Statut:   SUSPENDED
+    ----------------------------------------------------------------------------
+  • Nom:      Quentin Bertrand (User)
+    Email:    user@prismaugmentedreality.com
+    Password: Password@123
+    Rôle:     USER
+    Statut:   SUSPENDED
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Pulse Digital Health (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Alexandre Bonnet (User)
+    Email:    user@pulsedigitalhealth.com
+    Password: Password@123
+    Rôle:     USER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Quantum AI Labs (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Sarah Vincent (DevOps)
+    Email:    dev@quantumailabs.com
+    Password: Password@123
+    Rôle:     USER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+  • Nom:      Nicolas Michel (User)
+    Email:    user@quantumailabs.com
+    Password: Password@123
+    Rôle:     USER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Solaris CleanTech (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Maxime Garnier (User)
+    Email:    user@solariscleantech.com
+    Password: Password@123
+    Rôle:     USER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Sovereign Capital Partners (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Alexandre Bonnet (DevOps)
+    Email:    dev@sovereigncapitalpartners.com
+    Password: Password@123
+    Rôle:     USER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+  • Nom:      Valérie Girard (User)
+    Email:    user@sovereigncapitalpartners.com
+    Password: Password@123
+    Rôle:     USER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Spectra Photonics (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Olivia Garcia (User)
+    Email:    user@spectraphotonics.com
+    Password: Password@123
+    Rôle:     USER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Starlight Logistics (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Olivia Garcia (User)
+    Email:    user@starlightlogistics.com
+    Password: Password@123
+    Rôle:     USER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Stratosphere Cloud SAS (Statut: SUSPENDED)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Lucas Laurent (User)
+    Email:    user@stratospherecloudsas.com
+    Password: Password@123
+    Rôle:     USER
+    Statut:   SUSPENDED
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Synthetix BioTech (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Gabriel Petit (User)
+    Email:    user@synthetixbiotech.com
+    Password: Password@123
+    Rôle:     USER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: TechCorp Solutions (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Karim Simon (User)
+    Email:    user@techcorp.com
+    Password: Password@123
+    Rôle:     USER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Titan Heavy Industries (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Gabriel Petit (DevOps)
+    Email:    dev@titanheavyindustries.com
+    Password: Password@123
+    Rôle:     USER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+  • Nom:      Bob Bernard (User)
+    Email:    user@titanheavyindustries.com
+    Password: Password@123
+    Rôle:     USER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Vanguard Robotics (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      William Andre (User)
+    Email:    user@vanguardrobotics.com
+    Password: Password@123
+    Rôle:     USER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Veritas Law & Compliance (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      David Thomas (User)
+    Email:    user@veritaslawcompliance.com
+    Password: Password@123
+    Rôle:     USER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Vortex Autonomous Vehicles (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Sarah Vincent (DevOps)
+    Email:    dev@vortexautonomousvehicles.com
+    Password: Password@123
+    Rôle:     USER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+  • Nom:      Nicolas Michel (User)
+    Email:    user@vortexautonomousvehicles.com
+    Password: Password@123
+    Rôle:     USER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+════════════════════════════════════════════════════════════════════════════════
+ENTREPRISE: Zenith Architecture Studio (Statut: ACTIVE)
+════════════════════════════════════════════════════════════════════════════════
+  • Nom:      Bob Bernard (DevOps)
+    Email:    dev@zenitharchitecturestudio.com
+    Password: Password@123
+    Rôle:     USER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------
+  • Nom:      Julien Martinez (User)
+    Email:    user@zenitharchitecturestudio.com
+    Password: Password@123
+    Rôle:     USER
+    Statut:   ACTIVE
+    ----------------------------------------------------------------------------

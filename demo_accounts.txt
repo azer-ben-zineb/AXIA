@@ -1,0 +1,243 @@
+================================================================================
+                    AXIAVAULT — DEMO ACCOUNTS
+================================================================================
+
+SUPER ADMIN
+--------------------------------------------------------------------------------
+  Email:    superadmin@axiavault.com
+  Password: SuperAdmin@123
+  Role:     SUPER_ADMIN
+  Access:   Full platform control, manages all companies
+
+COMPANY ACCOUNTS (Password for all: Password@123)
+--------------------------------------------------------------------------------
+
+  🏢 AeroSpace Dynamics [BUSINESS Plan]
+     ADMIN      | admin@aerospacedynamics.com
+     MANAGER    | manager@aerospacedynamics.com
+     USER       | dev@aerospacedynamics.com
+     USER       | user@aerospacedynamics.com
+
+  🏢 Aether Telecom [BUSINESS Plan]
+     ADMIN      | admin@aethertelecom.com
+     MANAGER    | manager@aethertelecom.com
+     USER       | dev@aethertelecom.com
+     USER       | user@aethertelecom.com
+
+  🏢 Apex Media Global [PRO Plan]
+     ADMIN      | admin@apexmediaglobal.com
+     MANAGER    | manager@apexmediaglobal.com
+     USER       | user@apexmediaglobal.com
+
+  🏢 Atlas Freight & Cargo [BUSINESS Plan]
+     ADMIN      | admin@atlasfreightcargo.com
+     MANAGER    | manager@atlasfreightcargo.com
+     USER       | dev@atlasfreightcargo.com
+     USER       | user@atlasfreightcargo.com
+
+  🏢 Axiom Data Analytics [BUSINESS Plan]
+     ADMIN      | admin@axiomdataanalytics.com
+     MANAGER    | manager@axiomdataanalytics.com
+     USER       | user@axiomdataanalytics.com
+     USER       | dev@axiomdataanalytics.com
+
+  🏢 BioGenix Therapeutics [ENTERPRISE Plan]
+     ADMIN      | admin@biogenixtherapeutics.com
+     MANAGER    | manager@biogenixtherapeutics.com
+     USER       | user@biogenixtherapeutics.com
+     USER       | dev@biogenixtherapeutics.com
+
+  🏢 BlueWave Maritime Tech [PRO Plan]
+     ADMIN      | admin@bluewavemaritimetech.com
+     MANAGER    | manager@bluewavemaritimetech.com
+     USER       | user@bluewavemaritimetech.com
+
+  🏢 Boreal Forestry Tech [BUSINESS Plan]
+     ADMIN      | admin@borealforestrytech.com
+     MANAGER    | manager@borealforestrytech.com
+     USER       | user@borealforestrytech.com
+     USER       | dev@borealforestrytech.com
+
+  🏢 Cortex Neural Systems [FREE Plan]
+     ADMIN      | admin@cortexneuralsystems.com
+     MANAGER    | manager@cortexneuralsystems.com
+     USER       | user@cortexneuralsystems.com
+
+  🏢 CyberShield Security [PRO Plan]
+     ADMIN      | admin@cybershieldsecurity.com
+     MANAGER    | manager@cybershieldsecurity.com
+     USER       | user@cybershieldsecurity.com
+
+  🏢 FinanceGroup International [PRO Plan]
+     ADMIN      | admin@financegroupinternational.com
+     MANAGER    | manager@financegroupinternational.com
+     USER       | user@financegroupinternational.com
+
+  🏢 Genesis Genomics [PRO Plan]
+     ADMIN      | admin@genesisgenomics.com
+     MANAGER    | manager@genesisgenomics.com
+     USER       | user@genesisgenomics.com
+
+  🏢 Helios Renewable Energy [PRO Plan]
+     ADMIN      | admin@heliosrenewableenergy.com
+     MANAGER    | manager@heliosrenewableenergy.com
+     USER       | user@heliosrenewableenergy.com
+
+  🏢 Horizon Energy SAS [BUSINESS Plan]
+     ADMIN      | admin@horizonenergysas.com
+     MANAGER    | manager@horizonenergysas.com
+     USER       | dev@horizonenergysas.com
+     USER       | user@horizonenergysas.com
+
+  🏢 Hyperion Cloud Infrastructure [ENTERPRISE Plan]
+     ADMIN      | admin@hyperioncloudinfrastructure.com
+     MANAGER    | manager@hyperioncloudinfrastructure.com
+     USER       | user@hyperioncloudinfrastructure.com
+     USER       | dev@hyperioncloudinfrastructure.com
+
+  🏢 Ironclad Defense Systems [ENTERPRISE Plan]
+     ADMIN      | admin@ironcladdefensesystems.com
+     MANAGER    | manager@ironcladdefensesystems.com
+     USER       | user@ironcladdefensesystems.com
+     USER       | dev@ironcladdefensesystems.com
+
+  🏢 Krypton Security Labs [FREE Plan]
+     ADMIN      | admin@kryptonsecuritylabs.com
+     MANAGER    | manager@kryptonsecuritylabs.com
+     USER       | user@kryptonsecuritylabs.com
+
+  🏢 Meridian Asset Management [ENTERPRISE Plan]
+     ADMIN      | admin@meridianassetmanagement.com
+     MANAGER    | manager@meridianassetmanagement.com
+     USER       | dev@meridianassetmanagement.com
+     USER       | user@meridianassetmanagement.com
+
+  🏢 Nexus Health Cloud [BUSINESS Plan]
+     ADMIN      | admin@nexushealthcloud.com
+     MANAGER    | manager@nexushealthcloud.com
+     USER       | user@nexushealthcloud.com
+     USER       | dev@nexushealthcloud.com
+
+  🏢 Nordic Retail Systems [FREE Plan]
+     ADMIN      | admin@nordicretailsystems.com
+     MANAGER    | manager@nordicretailsystems.com
+     USER       | user@nordicretailsystems.com
+
+  🏢 OmniChannel Commerce [PRO Plan]
+     ADMIN      | admin@omnichannelcommerce.com
+     MANAGER    | manager@omnichannelcommerce.com
+     USER       | user@omnichannelcommerce.com
+
+  🏢 Optima Pharma Solutions [PRO Plan]
+     ADMIN      | admin@optimapharmasolutions.com
+     MANAGER    | manager@optimapharmasolutions.com
+     USER       | user@optimapharmasolutions.com
+
+  🏢 Orbit Satellite Comms [BUSINESS Plan]
+     ADMIN      | admin@orbitsatellitecomms.com
+     MANAGER    | manager@orbitsatellitecomms.com
+     USER       | user@orbitsatellitecomms.com
+     USER       | dev@orbitsatellitecomms.com
+
+  🏢 Pinnacle Global Consulting [ENTERPRISE Plan]
+     ADMIN      | admin@pinnacleglobalconsulting.com
+     MANAGER    | manager@pinnacleglobalconsulting.com
+     USER       | dev@pinnacleglobalconsulting.com
+     USER       | user@pinnacleglobalconsulting.com
+
+  🏢 Polymer Advanced Materials [ENTERPRISE Plan]
+     ADMIN      | admin@polymeradvancedmaterials.com
+     MANAGER    | manager@polymeradvancedmaterials.com
+     USER       | dev@polymeradvancedmaterials.com
+     USER       | user@polymeradvancedmaterials.com
+
+  🏢 Prism Augmented Reality [BUSINESS Plan]
+     ADMIN      | admin@prismaugmentedreality.com
+     MANAGER    | manager@prismaugmentedreality.com
+     USER       | dev@prismaugmentedreality.com
+     USER       | user@prismaugmentedreality.com
+
+  🏢 Pulse Digital Health [FREE Plan]
+     ADMIN      | admin@pulsedigitalhealth.com
+     MANAGER    | manager@pulsedigitalhealth.com
+     USER       | user@pulsedigitalhealth.com
+
+  🏢 Quantum AI Labs [ENTERPRISE Plan]
+     ADMIN      | admin@quantumailabs.com
+     MANAGER    | manager@quantumailabs.com
+     USER       | user@quantumailabs.com
+     USER       | dev@quantumailabs.com
+
+  🏢 Solaris CleanTech [FREE Plan]
+     ADMIN      | admin@solariscleantech.com
+     MANAGER    | manager@solariscleantech.com
+     USER       | user@solariscleantech.com
+
+  🏢 Sovereign Capital Partners [ENTERPRISE Plan]
+     ADMIN      | admin@sovereigncapitalpartners.com
+     MANAGER    | manager@sovereigncapitalpartners.com
+     USER       | dev@sovereigncapitalpartners.com
+     USER       | user@sovereigncapitalpartners.com
+
+  🏢 Spectra Photonics [FREE Plan]
+     ADMIN      | admin@spectraphotonics.com
+     MANAGER    | manager@spectraphotonics.com
+     USER       | user@spectraphotonics.com
+
+  🏢 Starlight Logistics [FREE Plan]
+     ADMIN      | admin@starlightlogistics.com
+     MANAGER    | manager@starlightlogistics.com
+     USER       | user@starlightlogistics.com
+
+  🏢 Stratosphere Cloud SAS [PRO Plan]
+     ADMIN      | admin@stratospherecloudsas.com
+     MANAGER    | manager@stratospherecloudsas.com
+     USER       | user@stratospherecloudsas.com
+
+  🏢 Synthetix BioTech [FREE Plan]
+     ADMIN      | admin@synthetixbiotech.com
+     MANAGER    | manager@synthetixbiotech.com
+     USER       | user@synthetixbiotech.com
+
+  🏢 TechCorp Solutions [FREE Plan]
+     ADMIN      | admin@techcorp.com
+     MANAGER    | manager@techcorp.com
+     USER       | user@techcorp.com
+
+  🏢 Titan Heavy Industries [ENTERPRISE Plan]
+     ADMIN      | admin@titanheavyindustries.com
+     MANAGER    | manager@titanheavyindustries.com
+     USER       | user@titanheavyindustries.com
+     USER       | dev@titanheavyindustries.com
+
+  🏢 Vanguard Robotics [FREE Plan]
+     ADMIN      | admin@vanguardrobotics.com
+     MANAGER    | manager@vanguardrobotics.com
+     USER       | user@vanguardrobotics.com
+
+  🏢 Veritas Law & Compliance [PRO Plan]
+     ADMIN      | admin@veritaslawcompliance.com
+     MANAGER    | manager@veritaslawcompliance.com
+     USER       | user@veritaslawcompliance.com
+
+  🏢 Vortex Autonomous Vehicles [ENTERPRISE Plan]
+     ADMIN      | admin@vortexautonomousvehicles.com
+     MANAGER    | manager@vortexautonomousvehicles.com
+     USER       | dev@vortexautonomousvehicles.com
+     USER       | user@vortexautonomousvehicles.com
+
+  🏢 Zenith Architecture Studio [BUSINESS Plan]
+     ADMIN      | admin@zenitharchitecturestudio.com
+     MANAGER    | manager@zenitharchitecturestudio.com
+     USER       | user@zenitharchitecturestudio.com
+     USER       | dev@zenitharchitecturestudio.com
+
+================================================================================
+QUICK REFERENCE
+--------------------------------------------------------------------------------
+  Super Admin:  superadmin@axiavault.com  / SuperAdmin@123
+  First Admin:  admin@techcorp.com        / Password@123
+  First Mgr:    manager@techcorp.com      / Password@123
+  First User:   user@techcorp.com         / Password@123
+  Total accounts: 141
+================================================================================

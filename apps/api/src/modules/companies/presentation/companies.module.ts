@@ -55,6 +55,14 @@ export class CompaniesController {
     return this.companiesService.findOne(user.companyId);
   }
 
+  @Get('my-company')
+  @RequirePermissions('companies:read')
+  @ApiOperation({ summary: 'Get current company profile alias' })
+  async getMyCompany(@CurrentUser() user: UserPayload) {
+    if (!user.companyId) throw new ForbiddenException('Super Admin has no company');
+    return this.companiesService.findOne(user.companyId);
+  }
+
   @Put('current')
   @RequirePermissions('companies:update')
   @ApiOperation({ summary: 'Update current company profile' })

@@ -1,65 +1,82 @@
-# AXIAVault — Manuel d'Utilisation
+# AXIAVault — Manuel d'Utilisation & Guide d'Architecture
 
-Bienvenue dans le manuel d'utilisation d'**AXIAVault**, la plateforme SaaS de gestion sécurisée des informations sensibles d'entreprise.
+Bienvenue dans le manuel d'utilisation d'**AXIAVault**, la plateforme SaaS multi-tenant de gestion sécurisée des informations sensibles d'entreprise.
 
 ---
 
-## 👥 Les Rôles et Permissions dans AXIAVault
+## 🚀 1. Processus d'Onboarding & Création de Compte
 
-AXIAVault intègre un système de contrôle d'accès basé sur les rôles (**RBAC**) garantissant qu'aucun utilisateur n'accède à des données non autorisées :
+L'application **ne comporte plus d'inscription publique libre**. L'accès est strictement encadré par un processus de validation sécurisé :
 
-| Rôle | Portée | Droits et Capacités |
+```mermaid
+sequenceDiagram
+    autonumber
+    actor V as Entreprise Visiteur
+    participant Web as AXIAVault Web
+    participant API as AXIAVault API
+    actor SA as Super Administrateur
+    actor AD as Admin Entreprise
+
+    V->>Web: Soumission Demande d'Abonnement (/subscribe)
+    Web->>API: POST /api/subscription-requests
+    API-->>SA: Notification de nouvelle demande d'entreprise
+    SA->>Web: Examen & Approbation dans le Dashboard Super Admin
+    Web->>API: POST /api/subscription-requests/:id/approve
+    API->>API: Création de l'Entreprise (Status: ACTIVE) & Émission Jeton (1h)
+    API-->>AD: Réception du lien d'activation sécurisé (/activate?token=...)
+    AD->>Web: Définition du mot de passe administrateur
+    Web->>API: POST /api/auth/activate
+    AD->>Web: Connexion unifiée sur /login
+```
+
+1. **Demande d'abonnement (`/subscribe`)** : Le responsable sélectionne un forfait (*Free, Pro, Business, Enterprise*), saisit les détails de l'entreprise, ses coordonnées et les données de facturation (simulation).
+2. **Examen par le Super Administrateur** : Validation des informations dans l'espace dédié `/dashboard/admin/subscription-requests`.
+3. **Lien d'activation à usage unique (1 heure)** : Lors de l'approbation, un jeton cryptographique sécurisé valable **strictement 1 heure** est émis.
+4. **Activation (`/activate?token=...`)** : L'administrateur définit son mot de passe pour finaliser l'ouverture du coffre-fort.
+5. **Connexion unifiée (`/login`)** : Une page de connexion unique dessert l'ensemble des rôles (`SUPER_ADMIN`, `ADMIN`, `MANAGER`, `USER`).
+
+---
+
+## 👥 2. Matrice des Rôles et Menus de Navigation
+
+AXIAVault adapte automatiquement son interface et ses menus latéraux en fonction du rôle connecté :
+
+| Rôle | Menu Latéral & Parcours Utilisateur |
+| :--- | :--- |
+| 👑 **SUPER_ADMIN** | **Vue d'ensemble** (`/dashboard/admin`), **Entreprises** (`/dashboard/admin/companies`), **Demandes d'abonnement** (`/dashboard/admin/subscription-requests`), **Demandes d'utilisateurs** (`/dashboard/admin/employee-requests`), **Utilisateurs** (`/dashboard/admin/users`), **Abonnements** (`/dashboard/admin/subscriptions`), **Audit Global** (`/dashboard/admin/audit`), **Notifications** (`/dashboard/notifications`), **Profil** (`/dashboard/settings`). |
+| 🏢 **ADMIN** | **Vue d'ensemble** (`/dashboard`), **Entreprise** (`/dashboard/company`), **Équipe** (`/dashboard/users`), **Catégorie** (`/dashboard/categories`), **Formulaire** (`/dashboard/forms`), **Coffre-fort** (`/dashboard/records`), **Audit** (`/dashboard/history`), **Gestion de profil** (`/dashboard/settings`). |
+| 💼 **MANAGER** | **Vue d'ensemble** (`/dashboard`), **Équipe** (`/dashboard/users`), **Catégorie** (`/dashboard/categories`), **Formulaire** (`/dashboard/forms`), **Coffre-fort** (`/dashboard/records`), **Gestion de profil** (`/dashboard/settings`). |
+| 👤 **USER** | **Vue d'ensemble** (`/dashboard`), **Coffre-fort** (`/dashboard/records`), **Gestion de profil** (`/dashboard/settings`). |
+
+---
+
+## 👨‍💼 3. Ajout de Collaborateurs (Demandes d'Employés)
+
+Les administrateurs d'entreprise ne créent pas directement des utilisateurs en contournant les forfaits :
+1. Sur `/dashboard/users`, l'Admin clique sur **"Demander un Collaborateur"**.
+2. Le système vérifie que le quota d'utilisateurs de l'abonnement en cours (*maxUsers*) n'est pas dépassé.
+3. La demande est soumise au Super Administrateur (`POST /api/employee-requests`).
+4. À l'approbation, le Super Admin émet le lien d'activation sécurisé (1h) destiné au collaborateur.
+
+---
+
+## 🗝️ 4. Coffre-Fort Numérique & Vue Liste Exclusive
+
+- **Vue Liste Exclusive** : L'ensemble des tableaux utilise exclusivement une vue tabulaire List View haute densité, responsive et épurée (les vues grille ont été supprimées).
+- **Pagination Côté Serveur** : Contrôleur avec sélection du nombre d'éléments par page (`10`, `50`, `100`).
+- **Tri & Recherche Côté Serveur** : Tri dynamique sur les colonnes et recherche instantanée.
+- **Sécurité Visuelle** : Masquage automatique des valeurs sensibles (`••••••••`), révélation à la demande et copie en 1 clic.
+- **Confirmation Modale** : Remplacement exhaustif de tous les `confirm()` et `alert()` natifs du navigateur par des modales de confirmation ergonomiques et sécurisées (`ConfirmationModal`).
+
+---
+
+## 🛡️ 5. Comptes Démo Pré-configurés
+
+Pour vos tests d'évaluation, les comptes suivants sont actifs :
+
+| Rôle | Email | Mot de Passe |
 | :--- | :--- | :--- |
-| 👑 **SUPER_ADMIN** | Global (Toutes les entreprises) | Supervision globale, suspension/activation de tenants, changement manuel de forfaits. |
-| 🏢 **ADMIN** | Tenant d'entreprise | Inscription d'équipe, gestion des abonnements, création des formulaires dynamiques, suppression de membres. |
-| 💼 **MANAGER** | Tenant d'entreprise | Création et édition des formulaires, catégories, dossiers et enregistrements du coffre-fort. |
-| 👤 **USER** | Tenant d'entreprise | Consultation et ajout de secrets dans les coffres-forts autorisés. |
-
----
-
-## 🗝️ Utilisation du Coffre-Fort Numérique
-
-### 1. Consulter et Chercher un Secret
-- Rendez-vous sur la page **Coffre-fort**.
-- Utilisez la barre de recherche flottante pour trouver un serveur par son nom (`srv-prod-01`), son adresse IP (`192.168.1.100`), ou un nom de banque.
-- Filtrez par **Catégorie** en cliquant sur les puces d'icônes en haut de l'écran.
-
-### 2. Démasquer et Copier un Mot de Passe
-- Sur chaque fiche du coffre-fort (`RecordCard`), les mots de passe et codes PIN sont masqués par défaut (`••••••••`).
-- Cliquez sur l'icône 👁️ pour afficher temporairement la valeur en clair.
-- Cliquez sur l'icône 📋 pour copier instantanément la valeur dans votre presse-papier.
-
-### 3. Ajouter un Nouveau Secret
-- Cliquez sur le bouton **Nouveau Secret**.
-- Choisissez le **Type de Formulaire Dynamique** (ex: *Serveur Linux*, *Compte Bancaire*, *Configuration SMTP*).
-- Renseignez le titre et les champs requis (adresse IP, port, utilisateur, mot de passe).
-- Cliquez sur **Enregistrer le secret**. Le moteur Zod validera automatiquement la conformité des données saisies.
-
----
-
-## 📝 Moteur de Formulaires Dynamiques
-
-Les administrateurs et managers peuvent concevoir leurs propres modèles de fiches :
-
-1. Accédez à la rubrique **Formulaires Dynamiques**.
-2. Cliquez sur **Nouveau Formulaire**.
-3. Choisissez le nom du modèle et la catégorie rattachée.
-4. Ajoutez autant de champs que nécessaire parmi les 17 types supportés :
-   - **Texte / Mot de passe** (avec contrôle de longueur et masquage)
-   - **Nombre** (avec limites min/max)
-   - **Email / URL** (avec validation de format)
-   - **Liste déroulante (Select)** (avec choix prédéfinis)
-   - **Zone de texte (Textarea)**
-5. Enregistrez : le formulaire devient immédiatement disponible pour toute l'équipe.
-
----
-
-## 📜 Consultation du Journal de Sécurité (Audit Log)
-
-Chaque action sensible réalisée dans AXIAVault est consignée de manière inaltérable :
-- Connexions d'utilisateurs
-- Création ou modification de secrets
-- Échecs d'authentification
-- Révocation de sessions
-
-Les administrateurs peuvent consulter le **Journal de Sécurité** pour auditer précisément qui a accédé à quelle ressource, à quelle heure et depuis quelle adresse IP.
+| **Super Admin** | `superadmin@axiavault.com` | `SuperAdmin@123` |
+| **Admin Entreprise** | `admin@techcorp.com` | `Password@123` |
+| **Manager** | `manager@techcorp.com` | `Password@123` |
+| **Utilisateur** | `user@techcorp.com` | `Password@123` |

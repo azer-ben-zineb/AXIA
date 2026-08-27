@@ -276,61 +276,96 @@ async function main() {
       totalUsersCreated++;
     }
 
-    // Create Categories & Forms for first 10 companies
-    if (i < 10) {
-      const catInfra = await prisma.category.create({
-        data: {
-          name: 'Infrastructure & Cloud',
-          color: '#3b82f6',
-          description: 'Serveurs Linux, clusters Kubernetes, bases PostgreSQL',
-          companyId: company.id,
-        },
-      });
-      const catFinance = await prisma.category.create({
-        data: {
-          name: 'Finances & Comptes Bancaires',
-          color: '#10b981',
-          description: 'IBAN, mandats SEPA, cartes virtuelles',
-          companyId: company.id,
-        },
-      });
+    // Create Categories & Forms for ALL companies
+    const catInfra = await prisma.category.create({
+      data: {
+        name: 'Infrastructure & Cloud',
+        color: '#3b82f6',
+        description: 'Serveurs Linux, clusters Kubernetes, bases PostgreSQL',
+        companyId: company.id,
+      },
+    });
+    const catFinance = await prisma.category.create({
+      data: {
+        name: 'Finances & Comptes Bancaires',
+        color: '#10b981',
+        description: 'IBAN, mandats SEPA, cartes virtuelles',
+        companyId: company.id,
+      },
+    });
 
-      const serverForm = await prisma.dynamicForm.create({
-        data: {
-          name: 'Serveur Linux Dédié',
-          description: 'Accès root, clés SSH et configurations',
-          categoryId: catInfra.id,
-          companyId: company.id,
-          version: 1,
-          fields: {
-            create: [
-              { label: 'Nom de l\'hôte', type: FieldType.TEXT, required: true, order: 0 },
-              { label: 'Adresse IP', type: FieldType.TEXT, required: true, order: 1 },
-              { label: 'Nom d\'utilisateur', type: FieldType.TEXT, required: true, order: 2 },
-              { label: 'Mot de passe root', type: FieldType.PASSWORD, required: true, order: 3 },
-              { label: 'Port SSH', type: FieldType.NUMBER, required: false, order: 4, defaultValue: 22 },
-            ],
-          },
+    const serverForm = await prisma.dynamicForm.create({
+      data: {
+        name: 'Serveur Linux Dédié',
+        description: 'Accès root, clés SSH et configurations',
+        categoryId: catInfra.id,
+        companyId: company.id,
+        version: 1,
+        fields: {
+          create: [
+            { label: 'Nom de l\'hôte', type: FieldType.TEXT, required: true, order: 0 },
+            { label: 'Adresse IP', type: FieldType.TEXT, required: true, order: 1 },
+            { label: 'Nom d\'utilisateur', type: FieldType.TEXT, required: true, order: 2 },
+            { label: 'Mot de passe root', type: FieldType.PASSWORD, required: true, order: 3 },
+            { label: 'Port SSH', type: FieldType.NUMBER, required: false, order: 4, defaultValue: 22 },
+          ],
         },
-      });
+      },
+    });
 
-      // Sample Record
-      await prisma.recordEntry.create({
-        data: {
-          title: `srv-${slug}-01 — Production Web`,
-          formId: serverForm.id,
-          companyId: company.id,
-          userId: adminUser.id,
-          values: {
-            'Nom de l\'hôte': `srv-${slug}-01`,
-            'Adresse IP': `10.0.${i + 1}.50`,
-            'Nom d\'utilisateur': 'root',
-            'Mot de passe root': `P@ssword_${slug}_2026!`,
-            'Port SSH': 22,
-          },
+    const bankForm = await prisma.dynamicForm.create({
+      data: {
+        name: 'Compte Bancaire Professionnel',
+        description: 'Coordonnées bancaires, IBAN et accès en ligne',
+        categoryId: catFinance.id,
+        companyId: company.id,
+        version: 1,
+        fields: {
+          create: [
+            { label: 'Nom de la banque', type: FieldType.TEXT, required: true, order: 0 },
+            { label: 'Titulaire du compte', type: FieldType.TEXT, required: true, order: 1 },
+            { label: 'IBAN', type: FieldType.TEXT, required: true, order: 2 },
+            { label: 'Code BIC / SWIFT', type: FieldType.TEXT, required: true, order: 3 },
+            { label: 'Identifiant E-Banking', type: FieldType.TEXT, required: false, order: 4 },
+            { label: 'Mot de passe E-Banking', type: FieldType.PASSWORD, required: false, order: 5 },
+          ],
         },
-      });
-    }
+      },
+    });
+
+    // Sample Records
+    await prisma.recordEntry.create({
+      data: {
+        title: `srv-${slug}-01 — Production Web`,
+        formId: serverForm.id,
+        companyId: company.id,
+        userId: adminUser.id,
+        values: {
+          'Nom de l\'hôte': `srv-${slug}-01`,
+          'Adresse IP': `10.0.${(i % 250) + 1}.50`,
+          'Nom d\'utilisateur': 'root',
+          'Mot de passe root': `P@ssword_${slug}_2026!`,
+          'Port SSH': 22,
+        },
+      },
+    });
+
+    await prisma.recordEntry.create({
+      data: {
+        title: `BNP Paribas — Compte Principal ${compName}`,
+        formId: bankForm.id,
+        companyId: company.id,
+        userId: adminUser.id,
+        values: {
+          'Nom de la banque': 'BNP Paribas Corporate',
+          'Titulaire du compte': compName,
+          'IBAN': `FR76 3000 4000 0100 ${String(1000 + i).padStart(11, '0')}`,
+          'Code BIC / SWIFT': 'BNPAFR21XXX',
+          'Identifiant E-Banking': `ebank_${slug}`,
+          'Mot de passe E-Banking': `BankPass_${slug}_2026!`,
+        },
+      },
+    });
   }
 
   console.log(`  ✅ Created 40 companies & ${totalUsersCreated} total users\n`);

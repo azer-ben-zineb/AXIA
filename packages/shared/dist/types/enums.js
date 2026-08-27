@@ -4,10 +4,11 @@
  * Used across backend and frontend for type safety.
  */
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.EntityType = exports.AuditResult = exports.AuditAction = exports.NotificationStatus = exports.NotificationType = exports.PaymentMethod = exports.PaymentStatus = exports.SubscriptionStatus = exports.PlanTier = exports.FieldType = exports.Status = exports.Role = void 0;
+exports.EntityType = exports.AuditResult = exports.AuditAction = exports.NotificationStatus = exports.NotificationType = exports.PaymentMethod = exports.PaymentStatus = exports.SubscriptionStatus = exports.PlanTier = exports.FieldType = exports.EmployeeRequestStatus = exports.SubscriptionRequestStatus = exports.Status = exports.Role = void 0;
 /** User roles within the system */
 var Role;
 (function (Role) {
+    Role["SUPER_ADMIN"] = "SUPER_ADMIN";
     Role["ADMIN"] = "ADMIN";
     Role["MANAGER"] = "MANAGER";
     Role["USER"] = "USER";
@@ -15,11 +16,27 @@ var Role;
 /** Company/User status */
 var Status;
 (function (Status) {
+    Status["PENDING"] = "PENDING";
     Status["ACTIVE"] = "ACTIVE";
     Status["INACTIVE"] = "INACTIVE";
     Status["SUSPENDED"] = "SUSPENDED";
+    Status["REJECTED"] = "REJECTED";
     Status["DELETED"] = "DELETED";
 })(Status || (exports.Status = Status = {}));
+/** Subscription request review status */
+var SubscriptionRequestStatus;
+(function (SubscriptionRequestStatus) {
+    SubscriptionRequestStatus["PENDING"] = "PENDING";
+    SubscriptionRequestStatus["APPROVED"] = "APPROVED";
+    SubscriptionRequestStatus["REJECTED"] = "REJECTED";
+})(SubscriptionRequestStatus || (exports.SubscriptionRequestStatus = SubscriptionRequestStatus = {}));
+/** Employee request review status */
+var EmployeeRequestStatus;
+(function (EmployeeRequestStatus) {
+    EmployeeRequestStatus["PENDING"] = "PENDING";
+    EmployeeRequestStatus["APPROVED"] = "APPROVED";
+    EmployeeRequestStatus["REJECTED"] = "REJECTED";
+})(EmployeeRequestStatus || (exports.EmployeeRequestStatus = EmployeeRequestStatus = {}));
 /** Supported field types for dynamic forms */
 var FieldType;
 (function (FieldType) {
@@ -107,6 +124,13 @@ var AuditAction;
     AuditAction["SUBSCRIPTION_CHANGE"] = "SUBSCRIPTION_CHANGE";
     AuditAction["COMPANY_DISABLED"] = "COMPANY_DISABLED";
     AuditAction["COMPANY_ENABLED"] = "COMPANY_ENABLED";
+    AuditAction["SUBSCRIPTION_REQUEST"] = "SUBSCRIPTION_REQUEST";
+    AuditAction["COMPANY_APPROVED"] = "COMPANY_APPROVED";
+    AuditAction["COMPANY_REJECTED"] = "COMPANY_REJECTED";
+    AuditAction["EMPLOYEE_REQUEST"] = "EMPLOYEE_REQUEST";
+    AuditAction["EMPLOYEE_APPROVED"] = "EMPLOYEE_APPROVED";
+    AuditAction["EMPLOYEE_REJECTED"] = "EMPLOYEE_REJECTED";
+    AuditAction["ACTIVATION"] = "ACTIVATION";
 })(AuditAction || (exports.AuditAction = AuditAction = {}));
 /** Audit log result */
 var AuditResult;
@@ -123,10 +147,11 @@ var EntityType;
     EntityType["DYNAMIC_FORM"] = "DYNAMIC_FORM";
     EntityType["FORM_FIELD"] = "FORM_FIELD";
     EntityType["RECORD_ENTRY"] = "RECORD_ENTRY";
-    EntityType["TAG"] = "TAG";
-    EntityType["FOLDER"] = "FOLDER";
     EntityType["ATTACHMENT"] = "ATTACHMENT";
     EntityType["SUBSCRIPTION"] = "SUBSCRIPTION";
+    EntityType["SUBSCRIPTION_REQUEST"] = "SUBSCRIPTION_REQUEST";
+    EntityType["EMPLOYEE_REQUEST"] = "EMPLOYEE_REQUEST";
+    EntityType["ACTIVATION_TOKEN"] = "ACTIVATION_TOKEN";
     EntityType["PAYMENT"] = "PAYMENT";
     EntityType["NOTIFICATION"] = "NOTIFICATION";
 })(EntityType || (exports.EntityType = EntityType = {}));
