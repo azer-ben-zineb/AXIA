@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Shield, Lock, Mail, ArrowRight, AlertCircle, Crown, Building2, UserCog, User } from 'lucide-react';
+import { Shield, Lock, Mail, ArrowRight, AlertCircle } from 'lucide-react';
 import { useAuth } from '@/context/auth-context';
 
 export default function LoginPage() {
@@ -29,24 +29,6 @@ export default function LoginPage() {
           'Email ou mot de passe incorrect, ou compte inactif.',
       );
     } finally {
-      setLoading(false);
-    }
-  };
-
-  // Quick Demo Login Handler
-  const handleQuickLogin = async (demoEmail: string, demoPass: string) => {
-    setEmail(demoEmail);
-    setPassword(demoPass);
-    setError(null);
-    setLoading(true);
-    try {
-      await login(demoEmail, demoPass);
-      router.push('/dashboard');
-    } catch (err: any) {
-      setError(
-        err.response?.data?.message ||
-          'Erreur lors de la connexion démo',
-      );
       setLoading(false);
     }
   };
@@ -141,47 +123,6 @@ export default function LoginPage() {
               </button>
             </div>
           </form>
-
-          {/* Quick Demo Logins */}
-          <div className="mt-6 pt-6 border-t border-[#ebebeb]">
-            <p className="text-[10px] font-bold text-[#717171] uppercase tracking-wider text-center mb-3">
-              Comptes Démo (Connexion Rapide)
-            </p>
-            <div className="grid grid-cols-2 gap-2">
-              <button
-                type="button"
-                onClick={() => handleQuickLogin('superadmin@axiavault.com', 'SuperAdmin@123')}
-                className="p-2.5 border border-purple-200 bg-purple-50/70 rounded-xl text-[11px] font-bold text-[#460479] hover:bg-purple-100 transition-all flex items-center justify-center gap-1.5 active:scale-95"
-              >
-                <Crown className="w-3.5 h-3.5" />
-                <span>Super Admin</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => handleQuickLogin('admin@techcorp.com', 'Password@123')}
-                className="p-2.5 border border-[#dddddd] bg-[#f7f7f7] rounded-xl text-[11px] font-bold text-[#222222] hover:bg-[#fff0f3] hover:text-[#ff385c] hover:border-[#ff385c] transition-all flex items-center justify-center gap-1.5 active:scale-95"
-              >
-                <Building2 className="w-3.5 h-3.5" />
-                <span>Admin Entreprise</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => handleQuickLogin('manager@techcorp.com', 'Password@123')}
-                className="p-2.5 border border-[#dddddd] bg-[#f7f7f7] rounded-xl text-[11px] font-bold text-[#222222] hover:bg-[#fff0f3] hover:text-[#ff385c] hover:border-[#ff385c] transition-all flex items-center justify-center gap-1.5 active:scale-95"
-              >
-                <UserCog className="w-3.5 h-3.5" />
-                <span>Manager</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => handleQuickLogin('user@techcorp.com', 'Password@123')}
-                className="p-2.5 border border-[#dddddd] bg-[#f7f7f7] rounded-xl text-[11px] font-bold text-[#222222] hover:bg-[#fff0f3] hover:text-[#ff385c] hover:border-[#ff385c] transition-all flex items-center justify-center gap-1.5 active:scale-95"
-              >
-                <User className="w-3.5 h-3.5" />
-                <span>Utilisateur</span>
-              </button>
-            </div>
-          </div>
 
           <div className="mt-6 text-center text-xs text-[#717171] font-medium">
             Pas encore d'espace entreprise ?{' '}

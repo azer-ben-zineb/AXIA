@@ -1,5 +1,5 @@
 ================================================================================
-                    AXIAVAULT — DEMO ACCOUNTS
+                    AXIAVAULT — COMPTES DE DÉMONSTRATION
 ================================================================================
 
 SUPER ADMIN
@@ -7,9 +7,9 @@ SUPER ADMIN
   Email:    superadmin@axiavault.com
   Password: SuperAdmin@123
   Role:     SUPER_ADMIN
-  Access:   Full platform control, manages all companies
+  Access:   Contrôle total de la plateforme, gestion de toutes les entreprises
 
-COMPANY ACCOUNTS (Password for all: Password@123)
+COMPTES ENTREPRISES (Mot de passe pour tous: Password@123)
 --------------------------------------------------------------------------------
 
   🏢 AeroSpace Dynamics [BUSINESS Plan]
@@ -21,8 +21,8 @@ COMPANY ACCOUNTS (Password for all: Password@123)
   🏢 Aether Telecom [BUSINESS Plan]
      ADMIN      | admin@aethertelecom.com
      MANAGER    | manager@aethertelecom.com
-     USER       | dev@aethertelecom.com
      USER       | user@aethertelecom.com
+     USER       | dev@aethertelecom.com
 
   🏢 Apex Media Global [PRO Plan]
      ADMIN      | admin@apexmediaglobal.com
@@ -55,8 +55,8 @@ COMPANY ACCOUNTS (Password for all: Password@123)
   🏢 Boreal Forestry Tech [BUSINESS Plan]
      ADMIN      | admin@borealforestrytech.com
      MANAGER    | manager@borealforestrytech.com
-     USER       | user@borealforestrytech.com
      USER       | dev@borealforestrytech.com
+     USER       | user@borealforestrytech.com
 
   🏢 Cortex Neural Systems [FREE Plan]
      ADMIN      | admin@cortexneuralsystems.com
@@ -86,8 +86,8 @@ COMPANY ACCOUNTS (Password for all: Password@123)
   🏢 Horizon Energy SAS [BUSINESS Plan]
      ADMIN      | admin@horizonenergysas.com
      MANAGER    | manager@horizonenergysas.com
-     USER       | dev@horizonenergysas.com
      USER       | user@horizonenergysas.com
+     USER       | dev@horizonenergysas.com
 
   🏢 Hyperion Cloud Infrastructure [ENTERPRISE Plan]
      ADMIN      | admin@hyperioncloudinfrastructure.com
@@ -98,8 +98,8 @@ COMPANY ACCOUNTS (Password for all: Password@123)
   🏢 Ironclad Defense Systems [ENTERPRISE Plan]
      ADMIN      | admin@ironcladdefensesystems.com
      MANAGER    | manager@ironcladdefensesystems.com
-     USER       | user@ironcladdefensesystems.com
      USER       | dev@ironcladdefensesystems.com
+     USER       | user@ironcladdefensesystems.com
 
   🏢 Krypton Security Labs [FREE Plan]
      ADMIN      | admin@kryptonsecuritylabs.com
@@ -109,8 +109,8 @@ COMPANY ACCOUNTS (Password for all: Password@123)
   🏢 Meridian Asset Management [ENTERPRISE Plan]
      ADMIN      | admin@meridianassetmanagement.com
      MANAGER    | manager@meridianassetmanagement.com
-     USER       | dev@meridianassetmanagement.com
      USER       | user@meridianassetmanagement.com
+     USER       | dev@meridianassetmanagement.com
 
   🏢 Nexus Health Cloud [BUSINESS Plan]
      ADMIN      | admin@nexushealthcloud.com
@@ -154,8 +154,8 @@ COMPANY ACCOUNTS (Password for all: Password@123)
   🏢 Prism Augmented Reality [BUSINESS Plan]
      ADMIN      | admin@prismaugmentedreality.com
      MANAGER    | manager@prismaugmentedreality.com
-     USER       | dev@prismaugmentedreality.com
      USER       | user@prismaugmentedreality.com
+     USER       | dev@prismaugmentedreality.com
 
   🏢 Pulse Digital Health [FREE Plan]
      ADMIN      | admin@pulsedigitalhealth.com
@@ -176,8 +176,8 @@ COMPANY ACCOUNTS (Password for all: Password@123)
   🏢 Sovereign Capital Partners [ENTERPRISE Plan]
      ADMIN      | admin@sovereigncapitalpartners.com
      MANAGER    | manager@sovereigncapitalpartners.com
-     USER       | dev@sovereigncapitalpartners.com
      USER       | user@sovereigncapitalpartners.com
+     USER       | dev@sovereigncapitalpartners.com
 
   🏢 Spectra Photonics [FREE Plan]
      ADMIN      | admin@spectraphotonics.com
@@ -223,8 +223,8 @@ COMPANY ACCOUNTS (Password for all: Password@123)
   🏢 Vortex Autonomous Vehicles [ENTERPRISE Plan]
      ADMIN      | admin@vortexautonomousvehicles.com
      MANAGER    | manager@vortexautonomousvehicles.com
-     USER       | dev@vortexautonomousvehicles.com
      USER       | user@vortexautonomousvehicles.com
+     USER       | dev@vortexautonomousvehicles.com
 
   🏢 Zenith Architecture Studio [BUSINESS Plan]
      ADMIN      | admin@zenitharchitecturestudio.com
@@ -233,11 +233,11 @@ COMPANY ACCOUNTS (Password for all: Password@123)
      USER       | dev@zenitharchitecturestudio.com
 
 ================================================================================
-QUICK REFERENCE
+RÉFÉRENCE RAPIDE
 --------------------------------------------------------------------------------
   Super Admin:  superadmin@axiavault.com  / SuperAdmin@123
   First Admin:  admin@techcorp.com        / Password@123
   First Mgr:    manager@techcorp.com      / Password@123
   First User:   user@techcorp.com         / Password@123
-  Total accounts: 141
+  Total comptes: 141
 ================================================================================

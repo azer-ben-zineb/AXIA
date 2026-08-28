@@ -25,8 +25,8 @@ export class CreateEmployeeRequestDto {
 }
 
 export class RejectEmployeeRequestDto {
-  @ApiProperty({ example: 'Quota d\'utilisateurs dépassé ou profil non éligible' })
+  @ApiProperty({ example: 'Demande rejetée', required: false })
   @IsString()
-  @IsNotEmpty()
-  reason!: string;
+  @IsOptional()
+  reason?: string;
 }

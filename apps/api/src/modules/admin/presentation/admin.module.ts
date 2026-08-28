@@ -73,9 +73,19 @@ export class AdminService {
 
     const orderBy: any = {};
     const sortField = params.sortBy || 'createdAt';
-    orderBy[sortField] = params.sortOrder === 'asc' ? 'asc' : 'desc';
+    const orderDirection = params.sortOrder === 'asc' ? 'asc' : 'desc';
 
-    const [total, data] = await Promise.all([
+    if (sortField === 'members' || sortField === 'users') {
+      orderBy.users = { _count: orderDirection };
+    } else if (sortField === 'vault' || sortField === 'records') {
+      orderBy.recordEntries = { _count: orderDirection };
+    } else if (sortField === 'name' || sortField === 'email' || sortField === 'status' || sortField === 'createdAt') {
+      orderBy[sortField] = orderDirection;
+    } else {
+      orderBy.createdAt = orderDirection;
+    }
+
+    const [total, rawData] = await Promise.all([
       this.prisma.company.count({ where }),
       this.prisma.company.findMany({
         where,
@@ -88,6 +98,17 @@ export class AdminService {
         orderBy,
       }),
     ]);
+
+    let data = rawData;
+    if (sortField === 'plan') {
+      data = [...rawData].sort((a, b) => {
+        const planA = a.subscriptions?.[0]?.plan?.name || 'Free';
+        const planB = b.subscriptions?.[0]?.plan?.name || 'Free';
+        return orderDirection === 'asc'
+          ? planA.localeCompare(planB)
+          : planB.localeCompare(planA);
+      });
+    }
 
     return {
       data,
@@ -164,14 +185,69 @@ export class AdminService {
     };
   }
 
-  async getAllSubscriptions() {
-    return this.prisma.subscription.findMany({
-      include: {
-        company: { select: { id: true, name: true, email: true, status: true } },
-        plan: true,
+  async getAllSubscriptions(params?: {
+    page?: number;
+    limit?: number;
+    search?: string;
+    plan?: string;
+    sortBy?: string;
+    sortOrder?: 'asc' | 'desc';
+  }) {
+    const page = Math.max(1, Number(params?.page) || 1);
+    const limit = Math.min(100, Math.max(1, Number(params?.limit) || 10));
+    const skip = (page - 1) * limit;
+
+    const where: any = {};
+    if (params?.plan) {
+      where.plan = { tier: params.plan };
+    }
+    if (params?.search) {
+      where.OR = [
+        { company: { name: { contains: params.search, mode: 'insensitive' } } },
+        { company: { email: { contains: params.search, mode: 'insensitive' } } },
+        { plan: { name: { contains: params.search, mode: 'insensitive' } } },
+      ];
+    }
+
+    const orderBy: any = {};
+    const sortField = params?.sortBy || 'createdAt';
+    if (sortField === 'company') {
+      orderBy.company = { name: params?.sortOrder === 'asc' ? 'asc' : 'desc' };
+    } else if (sortField === 'plan') {
+      orderBy.plan = { name: params?.sortOrder === 'asc' ? 'asc' : 'desc' };
+    } else if (sortField === 'price') {
+      orderBy.plan = { price: params?.sortOrder === 'asc' ? 'asc' : 'desc' };
+    } else if (sortField === 'endDate') {
+      orderBy.endDate = params?.sortOrder === 'asc' ? 'asc' : 'desc';
+    } else if (sortField === 'status') {
+      orderBy.status = params?.sortOrder === 'asc' ? 'asc' : 'desc';
+    } else {
+      orderBy[sortField] = params?.sortOrder === 'asc' ? 'asc' : 'desc';
+    }
+
+    const [total, data] = await Promise.all([
+      this.prisma.subscription.count({ where }),
+      this.prisma.subscription.findMany({
+        where,
+        include: {
+          company: { select: { id: true, name: true, email: true, status: true } },
+          plan: true,
+        },
+        skip,
+        take: limit,
+        orderBy,
+      }),
+    ]);
+
+    return {
+      data,
+      meta: {
+        total,
+        page,
+        limit,
+        totalPages: Math.ceil(total / limit),
       },
-      orderBy: { createdAt: 'desc' },
-    });
+    };
   }
 
   async getAuditLogs(params: {
@@ -180,6 +256,8 @@ export class AdminService {
     search?: string;
     action?: any;
     entity?: any;
+    sortBy?: string;
+    sortOrder?: 'asc' | 'desc';
   }) {
     const page = Math.max(1, Number(params.page) || 1);
     const limit = Math.min(100, Math.max(1, Number(params.limit) || 10));
@@ -188,6 +266,31 @@ export class AdminService {
     const where: any = {};
     if (params.action) where.action = params.action;
     if (params.entity) where.entity = params.entity;
+
+    if (params.search) {
+      where.OR = [
+        { user: { name: { contains: params.search, mode: 'insensitive' } } },
+        { user: { email: { contains: params.search, mode: 'insensitive' } } },
+        { company: { name: { contains: params.search, mode: 'insensitive' } } },
+        { ip: { contains: params.search, mode: 'insensitive' } },
+      ];
+    }
+
+    const orderBy: any = {};
+    const sortField = params.sortBy || 'timestamp';
+    if (sortField === 'user') {
+      orderBy.user = { name: params.sortOrder === 'asc' ? 'asc' : 'desc' };
+    } else if (sortField === 'company') {
+      orderBy.company = { name: params.sortOrder === 'asc' ? 'asc' : 'desc' };
+    } else if (sortField === 'action') {
+      orderBy.action = params.sortOrder === 'asc' ? 'asc' : 'desc';
+    } else if (sortField === 'entity') {
+      orderBy.entity = params.sortOrder === 'asc' ? 'asc' : 'desc';
+    } else if (sortField === 'result') {
+      orderBy.result = params.sortOrder === 'asc' ? 'asc' : 'desc';
+    } else {
+      orderBy[sortField] = params.sortOrder === 'asc' ? 'asc' : 'desc';
+    }
 
     const [total, data] = await Promise.all([
       this.prisma.auditLog.count({ where }),
@@ -199,7 +302,7 @@ export class AdminService {
         },
         skip,
         take: limit,
-        orderBy: { timestamp: 'desc' },
+        orderBy,
       }),
     ]);
 
@@ -325,8 +428,22 @@ export class AdminController {
   @Get('subscriptions')
   @RequirePermissions('admin:access')
   @ApiOperation({ summary: 'Super Admin: List all company subscriptions' })
-  async getSubscriptions() {
-    return this.adminService.getAllSubscriptions();
+  async getSubscriptions(
+    @Query('page') page?: number,
+    @Query('limit') limit?: number,
+    @Query('search') search?: string,
+    @Query('plan') plan?: string,
+    @Query('sortBy') sortBy?: string,
+    @Query('sortOrder') sortOrder?: 'asc' | 'desc',
+  ) {
+    return this.adminService.getAllSubscriptions({
+      page,
+      limit,
+      search,
+      plan,
+      sortBy,
+      sortOrder,
+    });
   }
 
   @Get('audit')
@@ -338,6 +455,8 @@ export class AdminController {
     @Query('search') search?: string,
     @Query('action') action?: any,
     @Query('entity') entity?: any,
+    @Query('sortBy') sortBy?: string,
+    @Query('sortOrder') sortOrder?: 'asc' | 'desc',
   ) {
     return this.adminService.getAuditLogs({
       page,
@@ -345,6 +464,8 @@ export class AdminController {
       search,
       action,
       entity,
+      sortBy,
+      sortOrder,
     });
   }
 

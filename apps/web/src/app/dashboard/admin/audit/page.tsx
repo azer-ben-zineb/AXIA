@@ -10,6 +10,9 @@ import {
   AlertTriangle,
   Building,
   User,
+  ArrowUpDown,
+  ArrowUp,
+  ArrowDown,
 } from 'lucide-react';
 import { Pagination } from '@/components/ui/pagination';
 
@@ -18,13 +21,27 @@ export default function AdminAuditPage() {
   const [limit, setLimit] = useState(10);
   const [search, setSearch] = useState('');
   const [actionFilter, setActionFilter] = useState('');
+  const [sortBy, setSortBy] = useState<string>('timestamp');
+  const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('desc');
+
+  const handleSort = (field: string) => {
+    if (sortBy === field) {
+      setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
+    } else {
+      setSortBy(field);
+      setSortOrder('asc');
+    }
+    setPage(1);
+  };
 
   const { data: responseData, isLoading } = useQuery({
-    queryKey: ['admin-global-audit', page, limit, search, actionFilter],
+    queryKey: ['admin-global-audit', page, limit, search, actionFilter, sortBy, sortOrder],
     queryFn: async () => {
       const params = new URLSearchParams({
         page: String(page),
         limit: String(limit),
+        sortBy,
+        sortOrder,
       });
       if (search) params.append('search', search);
       if (actionFilter) params.append('action', actionFilter);
@@ -114,13 +131,109 @@ export default function AdminAuditPage() {
             <table className="w-full text-left text-xs">
               <thead className="bg-[#f7f7f7] border-b border-[#ebebeb] text-[#717171] font-bold uppercase text-[10px]">
                 <tr>
-                  <th className="px-5 py-3.5">Horodatage</th>
-                  <th className="px-5 py-3.5">Auteur</th>
-                  <th className="px-5 py-3.5">Entreprise</th>
-                  <th className="px-5 py-3.5">Action</th>
-                  <th className="px-5 py-3.5">Entité</th>
+                  <th
+                    onClick={() => handleSort('timestamp')}
+                    className="px-5 py-3.5 cursor-pointer hover:text-[#222222] transition-colors select-none"
+                  >
+                    <div className="flex items-center gap-1.5">
+                      <span>Horodatage</span>
+                      {sortBy === 'timestamp' ? (
+                        sortOrder === 'asc' ? (
+                          <ArrowUp className="w-3.5 h-3.5 text-[#ff385c]" />
+                        ) : (
+                          <ArrowDown className="w-3.5 h-3.5 text-[#ff385c]" />
+                        )
+                      ) : (
+                        <ArrowUpDown className="w-3.5 h-3.5 text-gray-400" />
+                      )}
+                    </div>
+                  </th>
+                  <th
+                    onClick={() => handleSort('user')}
+                    className="px-5 py-3.5 cursor-pointer hover:text-[#222222] transition-colors select-none"
+                  >
+                    <div className="flex items-center gap-1.5">
+                      <span>Auteur (A-Z)</span>
+                      {sortBy === 'user' ? (
+                        sortOrder === 'asc' ? (
+                          <ArrowUp className="w-3.5 h-3.5 text-[#ff385c]" />
+                        ) : (
+                          <ArrowDown className="w-3.5 h-3.5 text-[#ff385c]" />
+                        )
+                      ) : (
+                        <ArrowUpDown className="w-3.5 h-3.5 text-gray-400" />
+                      )}
+                    </div>
+                  </th>
+                  <th
+                    onClick={() => handleSort('company')}
+                    className="px-5 py-3.5 cursor-pointer hover:text-[#222222] transition-colors select-none"
+                  >
+                    <div className="flex items-center gap-1.5">
+                      <span>Entreprise (A-Z)</span>
+                      {sortBy === 'company' ? (
+                        sortOrder === 'asc' ? (
+                          <ArrowUp className="w-3.5 h-3.5 text-[#ff385c]" />
+                        ) : (
+                          <ArrowDown className="w-3.5 h-3.5 text-[#ff385c]" />
+                        )
+                      ) : (
+                        <ArrowUpDown className="w-3.5 h-3.5 text-gray-400" />
+                      )}
+                    </div>
+                  </th>
+                  <th
+                    onClick={() => handleSort('action')}
+                    className="px-5 py-3.5 cursor-pointer hover:text-[#222222] transition-colors select-none"
+                  >
+                    <div className="flex items-center gap-1.5">
+                      <span>Action</span>
+                      {sortBy === 'action' ? (
+                        sortOrder === 'asc' ? (
+                          <ArrowUp className="w-3.5 h-3.5 text-[#ff385c]" />
+                        ) : (
+                          <ArrowDown className="w-3.5 h-3.5 text-[#ff385c]" />
+                        )
+                      ) : (
+                        <ArrowUpDown className="w-3.5 h-3.5 text-gray-400" />
+                      )}
+                    </div>
+                  </th>
+                  <th
+                    onClick={() => handleSort('entity')}
+                    className="px-5 py-3.5 cursor-pointer hover:text-[#222222] transition-colors select-none"
+                  >
+                    <div className="flex items-center gap-1.5">
+                      <span>Entité</span>
+                      {sortBy === 'entity' ? (
+                        sortOrder === 'asc' ? (
+                          <ArrowUp className="w-3.5 h-3.5 text-[#ff385c]" />
+                        ) : (
+                          <ArrowDown className="w-3.5 h-3.5 text-[#ff385c]" />
+                        )
+                      ) : (
+                        <ArrowUpDown className="w-3.5 h-3.5 text-gray-400" />
+                      )}
+                    </div>
+                  </th>
                   <th className="px-5 py-3.5">Adresse IP</th>
-                  <th className="px-5 py-3.5">Résultat</th>
+                  <th
+                    onClick={() => handleSort('result')}
+                    className="px-5 py-3.5 cursor-pointer hover:text-[#222222] transition-colors select-none"
+                  >
+                    <div className="flex items-center gap-1.5">
+                      <span>Résultat</span>
+                      {sortBy === 'result' ? (
+                        sortOrder === 'asc' ? (
+                          <ArrowUp className="w-3.5 h-3.5 text-[#ff385c]" />
+                        ) : (
+                          <ArrowDown className="w-3.5 h-3.5 text-[#ff385c]" />
+                        )
+                      ) : (
+                        <ArrowUpDown className="w-3.5 h-3.5 text-gray-400" />
+                      )}
+                    </div>
+                  </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#ebebeb] font-medium">

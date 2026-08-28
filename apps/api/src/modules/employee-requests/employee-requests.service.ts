@@ -197,22 +197,6 @@ export class EmployeeRequestsService {
       throw new BadRequestException(`Cette demande est déjà traitée (${request.status}).`);
     }
 
-    // Verify limit again
-    const activeSub = request.company.subscriptions[0];
-    if (activeSub?.plan?.limits) {
-      const limits: any = activeSub.plan.limits;
-      if (limits.maxUsers !== undefined && limits.maxUsers !== -1) {
-        const count = await this.prisma.user.count({
-          where: { companyId: request.companyId, deletedAt: null },
-        });
-        if (count >= limits.maxUsers) {
-          throw new ForbiddenException(
-            `La limite d'utilisateurs (${limits.maxUsers}) pour cette entreprise est atteinte.`,
-          );
-        }
-      }
-    }
-
     const token = uuidv4();
     const expiresAt = new Date(Date.now() + 60 * 60 * 1000); // 1 hour
 
@@ -274,12 +258,14 @@ export class EmployeeRequestsService {
       throw new BadRequestException(`Cette demande est déjà traitée (${request.status}).`);
     }
 
+    const reason = dto?.reason?.trim() || "Demande rejetée par l'administrateur";
+
     await this.prisma.$transaction(async (tx) => {
       await tx.employeeRequest.update({
         where: { id },
         data: {
           status: Status.REJECTED,
-          rejectionReason: dto.reason,
+          rejectionReason: reason,
           reviewedBy: superAdminId,
           reviewedAt: new Date(),
         },
@@ -292,7 +278,7 @@ export class EmployeeRequestsService {
           entityId: id,
           userId: superAdminId,
           companyId: request.companyId,
-          newValue: { reason: dto.reason },
+          newValue: { reason },
           result: AuditResult.SUCCESS,
         },
       });

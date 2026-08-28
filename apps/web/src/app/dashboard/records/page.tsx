@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { apiClient } from '@/lib/api-client';
 import { VaultSearchBar } from '@/components/ui/vault-search-bar';
@@ -60,22 +61,28 @@ export default function RecordsPage() {
   const [revealedRecords, setRevealedRecords] = useState<Record<string, boolean>>({});
 
   // Fetch Categories
-  const { data: categories = [] } = useQuery({
+  const { data: categoriesResponse } = useQuery({
     queryKey: ['categories'],
     queryFn: async () => {
       const res: any = await apiClient.get('/categories');
-      return res.data || res;
+      return res;
     },
   });
+  const categories = Array.isArray(categoriesResponse)
+    ? categoriesResponse
+    : categoriesResponse?.data || [];
 
   // Fetch Available Dynamic Forms
-  const { data: forms = [] } = useQuery({
+  const { data: formsResponse } = useQuery({
     queryKey: ['dynamic-forms'],
     queryFn: async () => {
       const res: any = await apiClient.get('/forms');
-      return res.data || res;
+      return res;
     },
   });
+  const forms = Array.isArray(formsResponse)
+    ? formsResponse
+    : formsResponse?.data || [];
 
   // Fetch Records with server-side pagination, sorting, search
   const { data: recordsResponse, isLoading } = useQuery({
@@ -91,12 +98,16 @@ export default function RecordsPage() {
       if (selectedCategoryId) params.append('categoryId', selectedCategoryId);
 
       const res: any = await apiClient.get(`/records?${params.toString()}`);
-      return res.data || res;
+      return res;
     },
   });
 
-  const records = recordsResponse?.data || recordsResponse?.records || [];
-  const meta = recordsResponse?.meta || { total: 0, page: 1, limit: 10, totalPages: 1 };
+  const records = Array.isArray(recordsResponse)
+    ? recordsResponse
+    : Array.isArray(recordsResponse?.data)
+    ? recordsResponse.data
+    : recordsResponse?.records || [];
+  const meta = recordsResponse?.meta || { total: records.length, page: 1, limit: 10, totalPages: 1 };
 
   const activeForm = forms.find((f: any) => f.id === selectedFormId);
 
@@ -464,27 +475,42 @@ export default function RecordsPage() {
             )}
 
             <form onSubmit={handleCreateSubmit} className="space-y-4">
-              <div>
-                <label className="block text-xs font-bold text-[#222222] mb-1">
-                  Modèle de Formulaire *
-                </label>
-                <select
-                  value={selectedFormId}
-                  onChange={(e) => {
-                    setSelectedFormId(e.target.value);
-                    setFormValues({});
-                  }}
-                  className="w-full p-2.5 border border-[#dddddd] rounded-xl text-xs text-[#222222] font-semibold focus:outline-none focus:border-[#ff385c]"
-                  required
-                >
-                  <option value="">Sélectionnez un modèle (Serveur, Banque, SMTP...)</option>
-                  {forms.map((f: any) => (
-                    <option key={f.id} value={f.id}>
-                      {f.name} ({f.category?.name || 'Général'})
-                    </option>
-                  ))}
-                </select>
-              </div>
+              {forms.length === 0 ? (
+                <div className="p-4 bg-[#fff0f3] border border-[#ffd1da] rounded-2xl text-xs text-[#222222] space-y-2">
+                  <p className="font-bold text-[#c13515]">Aucun modèle de formulaire disponible</p>
+                  <p className="text-[#484848] text-[11px] leading-relaxed">
+                    Pour créer un secret dans le coffre-fort, vous devez d'abord définir au moins un modèle de formulaire dynamique (ex: Serveur Linux, Compte Bancaire, Clé API...).
+                  </p>
+                  <Link
+                    href="/dashboard/forms"
+                    className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full text-xs font-bold text-white bg-[#ff385c] hover:bg-[#e00b41] transition-colors"
+                  >
+                    <span>Créer un Modèle de Formulaire</span>
+                  </Link>
+                </div>
+              ) : (
+                <div>
+                  <label className="block text-xs font-bold text-[#222222] mb-1">
+                    Modèle de Formulaire *
+                  </label>
+                  <select
+                    value={selectedFormId}
+                    onChange={(e) => {
+                      setSelectedFormId(e.target.value);
+                      setFormValues({});
+                    }}
+                    className="w-full p-2.5 border border-[#dddddd] rounded-xl text-xs text-[#222222] font-semibold focus:outline-none focus:border-[#ff385c]"
+                    required
+                  >
+                    <option value="">Sélectionnez un modèle (Serveur, Banque, SMTP...)</option>
+                    {forms.map((f: any) => (
+                      <option key={f.id} value={f.id}>
+                        {f.name} ({f.category?.name || 'Général'})
+                      </option>
+                    ))}
+                  </select>
+                </div>
+              )}
 
               <div>
                 <label className="block text-xs font-bold text-[#222222] mb-1">

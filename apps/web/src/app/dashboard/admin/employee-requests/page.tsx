@@ -13,6 +13,9 @@ import {
   Copy,
   Check,
   Clock,
+  ArrowUpDown,
+  ArrowUp,
+  ArrowDown,
 } from 'lucide-react';
 import { Pagination } from '@/components/ui/pagination';
 import { ConfirmationModal } from '@/components/ui/confirmation-modal';
@@ -23,12 +26,13 @@ export default function EmployeeRequestsPage() {
   const [limit, setLimit] = useState(10);
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState<string>('PENDING');
+  const [sortBy, setSortBy] = useState<string>('createdAt');
+  const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('desc');
 
   // Modals state
   const [selectedRequest, setSelectedRequest] = useState<any>(null);
   const [isApproveModalOpen, setIsApproveModalOpen] = useState(false);
   const [isRejectModalOpen, setIsRejectModalOpen] = useState(false);
-  const [rejectionReason, setRejectionReason] = useState('');
 
   // Activation Link result state
   const [activationResult, setActivationResult] = useState<{
@@ -39,11 +43,13 @@ export default function EmployeeRequestsPage() {
   const [copied, setCopied] = useState(false);
 
   const { data: responseData, isLoading } = useQuery({
-    queryKey: ['admin-employee-requests', page, limit, search, statusFilter],
+    queryKey: ['admin-employee-requests', page, limit, search, statusFilter, sortBy, sortOrder],
     queryFn: async () => {
       const params = new URLSearchParams({
         page: String(page),
         limit: String(limit),
+        sortBy,
+        sortOrder,
       });
       if (search) params.append('search', search);
       if (statusFilter) params.append('status', statusFilter);
@@ -52,6 +58,16 @@ export default function EmployeeRequestsPage() {
       return res;
     },
   });
+
+  const handleSort = (field: string) => {
+    if (sortBy === field) {
+      setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
+    } else {
+      setSortBy(field);
+      setSortOrder('asc');
+    }
+    setPage(1);
+  };
 
   const requests = Array.isArray(responseData)
     ? responseData
@@ -67,26 +83,33 @@ export default function EmployeeRequestsPage() {
       queryClient.invalidateQueries({ queryKey: ['admin-employee-requests'] });
       queryClient.invalidateQueries({ queryKey: ['admin-stats'] });
       setIsApproveModalOpen(false);
-      if (resData.activationUrl) {
+      const url = resData?.activationUrl || resData?.data?.activationUrl;
+      const token = resData?.activationToken || resData?.data?.activationToken;
+      if (url) {
         setActivationResult({
-          activationUrl: resData.activationUrl,
-          token: resData.activationToken,
+          activationUrl: url,
+          token: token,
           email: selectedRequest?.email || '',
         });
       }
     },
+    onError: (err: any) => {
+      alert(err.response?.data?.message || "Erreur lors de l'approbation de l'employé.");
+    },
   });
 
   const rejectMutation = useMutation({
-    mutationFn: async ({ id, reason }: { id: string; reason: string }) => {
+    mutationFn: async ({ id, reason }: { id: string; reason?: string }) => {
       return apiClient.post(`/employee-requests/${id}/reject`, { reason });
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['admin-employee-requests'] });
       queryClient.invalidateQueries({ queryKey: ['admin-stats'] });
       setIsRejectModalOpen(false);
-      setRejectionReason('');
       setSelectedRequest(null);
+    },
+    onError: (err: any) => {
+      alert(err.response?.data?.message || "Erreur lors du rejet de la demande.");
     },
   });
 
@@ -213,11 +236,76 @@ export default function EmployeeRequestsPage() {
           <table className="w-full text-left text-xs">
             <thead className="bg-[#f7f7f7] border-b border-[#ebebeb] text-[#717171] font-bold uppercase text-[10px]">
               <tr>
-                <th className="px-5 py-3.5">Candidat</th>
-                <th className="px-5 py-3.5">Entreprise & Demandeur</th>
-                <th className="px-5 py-3.5">Rôle Demandé</th>
-                <th className="px-5 py-3.5">Statut</th>
-                <th className="px-5 py-3.5">Date</th>
+                <th className="px-5 py-3.5">
+                  <button
+                    onClick={() => handleSort('name')}
+                    className="flex items-center gap-1.5 hover:text-[#222222] transition-colors uppercase font-bold text-[10px]"
+                    title="Trier par Candidat"
+                  >
+                    <span>Candidat</span>
+                    {sortBy === 'name' ? (
+                      sortOrder === 'asc' ? <ArrowUp className="w-3.5 h-3.5 text-[#ff385c]" /> : <ArrowDown className="w-3.5 h-3.5 text-[#ff385c]" />
+                    ) : (
+                      <ArrowUpDown className="w-3.5 h-3.5 opacity-40 hover:opacity-100" />
+                    )}
+                  </button>
+                </th>
+                <th className="px-5 py-3.5">
+                  <button
+                    onClick={() => handleSort('company')}
+                    className="flex items-center gap-1.5 hover:text-[#222222] transition-colors uppercase font-bold text-[10px]"
+                    title="Trier par Entreprise"
+                  >
+                    <span>Entreprise & Demandeur</span>
+                    {sortBy === 'company' ? (
+                      sortOrder === 'asc' ? <ArrowUp className="w-3.5 h-3.5 text-[#ff385c]" /> : <ArrowDown className="w-3.5 h-3.5 text-[#ff385c]" />
+                    ) : (
+                      <ArrowUpDown className="w-3.5 h-3.5 opacity-40 hover:opacity-100" />
+                    )}
+                  </button>
+                </th>
+                <th className="px-5 py-3.5">
+                  <button
+                    onClick={() => handleSort('role')}
+                    className="flex items-center gap-1.5 hover:text-[#222222] transition-colors uppercase font-bold text-[10px]"
+                    title="Trier par Rôle"
+                  >
+                    <span>Rôle Demandé</span>
+                    {sortBy === 'role' ? (
+                      sortOrder === 'asc' ? <ArrowUp className="w-3.5 h-3.5 text-[#ff385c]" /> : <ArrowDown className="w-3.5 h-3.5 text-[#ff385c]" />
+                    ) : (
+                      <ArrowUpDown className="w-3.5 h-3.5 opacity-40 hover:opacity-100" />
+                    )}
+                  </button>
+                </th>
+                <th className="px-5 py-3.5">
+                  <button
+                    onClick={() => handleSort('status')}
+                    className="flex items-center gap-1.5 hover:text-[#222222] transition-colors uppercase font-bold text-[10px]"
+                    title="Trier par Statut"
+                  >
+                    <span>Statut</span>
+                    {sortBy === 'status' ? (
+                      sortOrder === 'asc' ? <ArrowUp className="w-3.5 h-3.5 text-[#ff385c]" /> : <ArrowDown className="w-3.5 h-3.5 text-[#ff385c]" />
+                    ) : (
+                      <ArrowUpDown className="w-3.5 h-3.5 opacity-40 hover:opacity-100" />
+                    )}
+                  </button>
+                </th>
+                <th className="px-5 py-3.5">
+                  <button
+                    onClick={() => handleSort('createdAt')}
+                    className="flex items-center gap-1.5 hover:text-[#222222] transition-colors uppercase font-bold text-[10px]"
+                    title="Trier par Date"
+                  >
+                    <span>Date</span>
+                    {sortBy === 'createdAt' ? (
+                      sortOrder === 'asc' ? <ArrowUp className="w-3.5 h-3.5 text-[#ff385c]" /> : <ArrowDown className="w-3.5 h-3.5 text-[#ff385c]" />
+                    ) : (
+                      <ArrowUpDown className="w-3.5 h-3.5 opacity-40 hover:opacity-100" />
+                    )}
+                  </button>
+                </th>
                 <th className="px-5 py-3.5 text-right">Actions Super Admin</th>
               </tr>
             </thead>
@@ -333,60 +421,25 @@ export default function EmployeeRequestsPage() {
         isLoading={approveMutation.isPending}
       />
 
-      {/* Rejection Modal */}
-      {isRejectModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/40 backdrop-blur-sm animate-fadeIn">
-          <div className="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-[#ebebeb]">
-            <h3 className="text-lg font-bold text-[#222222]">
-              Rejeter la demande pour "{selectedRequest?.name}"
-            </h3>
-            <p className="text-xs text-[#717171] font-medium mt-1">
-              Veuillez spécifier le motif de refus pour cette entreprise.
-            </p>
-
-            <div className="mt-4">
-              <label className="block text-xs font-bold text-[#222222] mb-1">
-                Motif du refus *
-              </label>
-              <textarea
-                required
-                rows={3}
-                value={rejectionReason}
-                onChange={(e) => setRejectionReason(e.target.value)}
-                placeholder="ex: Quota d'utilisateurs atteint ou profil non éligible..."
-                className="w-full p-3 border border-[#dddddd] rounded-2xl text-xs text-[#222222] focus:outline-none focus:border-[#ff385c]"
-              />
-            </div>
-
-            <div className="mt-6 flex items-center justify-end gap-2.5">
-              <button
-                type="button"
-                onClick={() => {
-                  setIsRejectModalOpen(false);
-                  setRejectionReason('');
-                }}
-                className="px-4 py-2 text-xs font-bold text-[#484848] hover:bg-[#f7f7f7] rounded-full border border-[#dddddd]"
-              >
-                Annuler
-              </button>
-              <button
-                type="button"
-                disabled={!rejectionReason.trim() || rejectMutation.isPending}
-                onClick={() =>
-                  selectedRequest &&
-                  rejectMutation.mutate({
-                    id: selectedRequest.id,
-                    reason: rejectionReason,
-                  })
-                }
-                className="px-5 py-2.5 rounded-full text-xs font-bold text-white bg-red-600 hover:bg-red-700 disabled:opacity-50 transition-colors shadow-md"
-              >
-                {rejectMutation.isPending ? 'Rejet...' : 'Confirmer le Rejet'}
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      {/* Confirmation Modal: Reject */}
+      <ConfirmationModal
+        isOpen={isRejectModalOpen}
+        onClose={() => {
+          setIsRejectModalOpen(false);
+          setSelectedRequest(null);
+        }}
+        onConfirm={() =>
+          selectedRequest &&
+          rejectMutation.mutate({
+            id: selectedRequest.id,
+          })
+        }
+        title={`Rejeter la demande pour "${selectedRequest?.name}" ?`}
+        message={`Êtes-vous sûr de vouloir rejeter cette demande de collaborateur ?`}
+        confirmText="Confirmer le Rejet"
+        variant="danger"
+        isLoading={rejectMutation.isPending}
+      />
     </div>
   );
 }

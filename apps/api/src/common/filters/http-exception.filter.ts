@@ -32,11 +32,19 @@ export class HttpExceptionFilter implements ExceptionFilter {
       message = message.message;
     }
 
+    const formattedMessage =
+      typeof message === 'string'
+        ? message
+        : Array.isArray(message)
+        ? message.join(', ')
+        : (message as any)?.message || 'Une erreur est survenue';
+
     const errorResponse = {
       statusCode: status,
       timestamp: new Date().toISOString(),
       path: request.url,
       method: request.method,
+      message: formattedMessage,
       error: Array.isArray(message) ? message : [message],
     };
 

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { apiClient } from '@/lib/api-client';
 import {
@@ -11,12 +11,20 @@ import {
   Search,
   AlertCircle,
   Layers,
+  ArrowUpDown,
+  ArrowUp,
+  ArrowDown,
 } from 'lucide-react';
 import { ConfirmationModal } from '@/components/ui/confirmation-modal';
+
+type SortField = 'name' | 'category' | 'version' | 'fields';
+type SortOrder = 'asc' | 'desc';
 
 export default function FormsPage() {
   const queryClient = useQueryClient();
   const [search, setSearch] = useState('');
+  const [sortField, setSortField] = useState<SortField>('name');
+  const [sortOrder, setSortOrder] = useState<SortOrder>('asc');
   const [isModalOpen, setIsModalOpen] = useState(false);
 
   // Form Builder State
@@ -36,28 +44,68 @@ export default function FormsPage() {
   const [isDeleteModalOpen, setIsDeleteModalOpen] = useState(false);
 
   // Fetch Forms
-  const { data: forms = [], isLoading } = useQuery({
+  const { data: formsResponse, isLoading } = useQuery({
     queryKey: ['dynamic-forms'],
     queryFn: async () => {
       const res: any = await apiClient.get('/forms');
-      return res.data || res;
+      return res;
     },
   });
+  const forms = Array.isArray(formsResponse)
+    ? formsResponse
+    : Array.isArray(formsResponse?.data)
+    ? formsResponse.data
+    : formsResponse?.forms || [];
 
   // Fetch Categories
-  const { data: categories = [] } = useQuery({
+  const { data: categoriesResponse } = useQuery({
     queryKey: ['categories'],
     queryFn: async () => {
       const res: any = await apiClient.get('/categories');
-      return res.data || res;
+      return res;
     },
   });
+  const categories = Array.isArray(categoriesResponse)
+    ? categoriesResponse
+    : Array.isArray(categoriesResponse?.data)
+    ? categoriesResponse.data
+    : categoriesResponse?.categories || [];
 
-  const filteredForms = forms.filter((f: any) =>
-    f.name.toLowerCase().includes(search.toLowerCase()) ||
-    (f.description && f.description.toLowerCase().includes(search.toLowerCase())) ||
-    (f.category?.name && f.category.name.toLowerCase().includes(search.toLowerCase()))
-  );
+  const handleSort = (field: SortField) => {
+    if (sortField === field) {
+      setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
+    } else {
+      setSortField(field);
+      setSortOrder('asc');
+    }
+  };
+
+  const sortedAndFilteredForms = useMemo(() => {
+    const filtered = forms.filter((f: any) =>
+      f.name.toLowerCase().includes(search.toLowerCase()) ||
+      (f.description && f.description.toLowerCase().includes(search.toLowerCase())) ||
+      (f.category?.name && f.category.name.toLowerCase().includes(search.toLowerCase()))
+    );
+
+    return [...filtered].sort((a: any, b: any) => {
+      let comparison = 0;
+      switch (sortField) {
+        case 'name':
+          comparison = (a.name || '').localeCompare(b.name || '', 'fr', { sensitivity: 'base' });
+          break;
+        case 'category':
+          comparison = (a.category?.name || '').localeCompare(b.category?.name || '', 'fr', { sensitivity: 'base' });
+          break;
+        case 'version':
+          comparison = (a.version || 0) - (b.version || 0);
+          break;
+        case 'fields':
+          comparison = (a.fields?.length || 0) - (b.fields?.length || 0);
+          break;
+      }
+      return sortOrder === 'asc' ? comparison : -comparison;
+    });
+  }, [forms, search, sortField, sortOrder]);
 
   const addField = () => {
     setFields((prev) => [...prev, { label: '', type: 'TEXT', required: false }]);
@@ -75,10 +123,14 @@ export default function FormsPage() {
 
   const createFormMutation = useMutation({
     mutationFn: async () => {
+      const selectedCategory = categoryId || categories[0]?.id;
+      if (!selectedCategory) {
+        throw new Error('Veuillez sélectionner ou créer une catégorie d\'abord.');
+      }
       return apiClient.post('/forms', {
         name,
         description,
-        categoryId: categoryId || categories[0]?.id,
+        categoryId: selectedCategory,
         fields: fields.map((f, idx) => ({ ...f, order: idx })),
       });
     },
@@ -88,13 +140,15 @@ export default function FormsPage() {
       setIsModalOpen(false);
       setName('');
       setDescription('');
+      setCategoryId('');
       setFormError(null);
     },
     onError: (err: any) => {
+      const msg = err.response?.data?.message;
       setFormError(
-        err.response?.data?.message ||
-          err.message ||
-          'Erreur lors de la création du modèle de formulaire'
+        Array.isArray(msg)
+          ? msg.join(', ')
+          : msg || err.message || 'Erreur lors de la création du modèle de formulaire'
       );
     },
   });
@@ -109,6 +163,17 @@ export default function FormsPage() {
       setDeletingForm(null);
     },
   });
+
+  const renderSortIcon = (field: SortField) => {
+    if (sortField !== field) {
+      return <ArrowUpDown className="w-3.5 h-3.5 opacity-40 group-hover:opacity-100 transition-opacity" />;
+    }
+    return sortOrder === 'asc' ? (
+      <ArrowUp className="w-3.5 h-3.5 text-[#ff385c]" />
+    ) : (
+      <ArrowDown className="w-3.5 h-3.5 text-[#ff385c]" />
+    );
+  };
 
   return (
     <div className="space-y-6 max-w-7xl">
@@ -135,16 +200,41 @@ export default function FormsPage() {
         </button>
       </div>
 
-      {/* Search Bar */}
-      <div className="bg-white p-4 rounded-3xl border border-[#ebebeb] shadow-sm flex items-center gap-3">
-        <Search className="w-4 h-4 text-[#717171] shrink-0" />
-        <input
-          type="text"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          placeholder="Rechercher un formulaire ou une catégorie..."
-          className="w-full text-xs text-[#222222] placeholder-[#717171] focus:outline-none bg-transparent"
-        />
+      {/* Search & Sort Bar */}
+      <div className="flex flex-col sm:flex-row items-center gap-3">
+        <div className="flex-1 w-full bg-white p-3.5 rounded-3xl border border-[#ebebeb] shadow-sm flex items-center gap-3">
+          <Search className="w-4 h-4 text-[#717171] shrink-0" />
+          <input
+            type="text"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Rechercher un formulaire ou une catégorie..."
+            className="w-full text-xs text-[#222222] placeholder-[#717171] focus:outline-none bg-transparent"
+          />
+        </div>
+
+        <div className="flex items-center gap-2 bg-white px-4 py-2.5 rounded-3xl border border-[#ebebeb] shadow-sm shrink-0 w-full sm:w-auto justify-between sm:justify-start">
+          <div className="flex items-center gap-1.5 text-xs text-[#717171] font-bold">
+            <ArrowUpDown className="w-3.5 h-3.5 text-[#ff385c]" />
+            <span>Trier par :</span>
+          </div>
+          <select
+            value={`${sortField}-${sortOrder}`}
+            onChange={(e) => {
+              const [field, order] = e.target.value.split('-');
+              setSortField(field as SortField);
+              setSortOrder(order as SortOrder);
+            }}
+            className="px-3 py-1 rounded-full border border-[#dddddd] bg-[#f7f7f7] text-[#222222] font-bold text-xs focus:outline-none focus:border-[#ff385c]"
+          >
+            <option value="name-asc">Nom (A → Z)</option>
+            <option value="name-desc">Nom (Z → A)</option>
+            <option value="category-asc">Catégorie (A → Z)</option>
+            <option value="version-desc">Version (Plus récente)</option>
+            <option value="fields-desc">Nombre de champs (Plus grand)</option>
+            <option value="fields-asc">Nombre de champs (Plus petit)</option>
+          </select>
+        </div>
       </div>
 
       {/* Forms List View Table */}
@@ -153,7 +243,7 @@ export default function FormsPage() {
           <div className="p-12 text-center text-xs text-[#717171] font-medium">
             Chargement des formulaires...
           </div>
-        ) : filteredForms.length === 0 ? (
+        ) : sortedAndFilteredForms.length === 0 ? (
           <div className="p-12 text-center text-xs text-[#717171] font-medium">
             Aucun formulaire trouvé.
           </div>
@@ -161,15 +251,51 @@ export default function FormsPage() {
           <table className="w-full text-left text-xs">
             <thead className="bg-[#f7f7f7] border-b border-[#ebebeb] text-[#717171] font-bold uppercase text-[10px]">
               <tr>
-                <th className="px-5 py-3.5">Modèle de Formulaire</th>
-                <th className="px-5 py-3.5">Catégorie</th>
-                <th className="px-5 py-3.5">Version</th>
-                <th className="px-5 py-3.5">Champs Définis</th>
+                <th className="px-5 py-3.5">
+                  <button
+                    onClick={() => handleSort('name')}
+                    className="flex items-center gap-1.5 hover:text-[#222222] transition-colors group focus:outline-none uppercase font-bold text-[10px]"
+                    title="Trier par Nom (A-Z / Z-A)"
+                  >
+                    <span>Modèle de Formulaire</span>
+                    {renderSortIcon('name')}
+                  </button>
+                </th>
+                <th className="px-5 py-3.5">
+                  <button
+                    onClick={() => handleSort('category')}
+                    className="flex items-center gap-1.5 hover:text-[#222222] transition-colors group focus:outline-none uppercase font-bold text-[10px]"
+                    title="Trier par Catégorie"
+                  >
+                    <span>Catégorie</span>
+                    {renderSortIcon('category')}
+                  </button>
+                </th>
+                <th className="px-5 py-3.5">
+                  <button
+                    onClick={() => handleSort('version')}
+                    className="flex items-center gap-1.5 hover:text-[#222222] transition-colors group focus:outline-none uppercase font-bold text-[10px]"
+                    title="Trier par Version"
+                  >
+                    <span>Version</span>
+                    {renderSortIcon('version')}
+                  </button>
+                </th>
+                <th className="px-5 py-3.5">
+                  <button
+                    onClick={() => handleSort('fields')}
+                    className="flex items-center gap-1.5 hover:text-[#222222] transition-colors group focus:outline-none uppercase font-bold text-[10px]"
+                    title="Trier par nombre de Champs"
+                  >
+                    <span>Champs Définis</span>
+                    {renderSortIcon('fields')}
+                  </button>
+                </th>
                 <th className="px-5 py-3.5 text-right">Actions</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#ebebeb] font-medium">
-              {filteredForms.map((f: any) => (
+              {sortedAndFilteredForms.map((f: any) => (
                 <tr key={f.id} className="hover:bg-[#fff0f3]/40 transition-colors">
                   <td className="px-5 py-4 font-bold text-[#222222]">
                     <div>
@@ -201,7 +327,7 @@ export default function FormsPage() {
                     </div>
                   </td>
 
-                  <td className="px-5 py-4 text-right">
+                  <td className="px-5 py-4 text-right space-x-2">
                     <button
                       onClick={() => {
                         setDeletingForm(f);
@@ -220,45 +346,56 @@ export default function FormsPage() {
         )}
       </div>
 
-      {/* Create Form Modal */}
+      {/* Form Builder Modal */}
       {isModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/40 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="bg-white rounded-3xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl animate-fadeIn space-y-4 border border-[#ebebeb]">
-            <h3 className="text-base font-bold text-[#222222]">
-              Créer un Modèle de Formulaire Dynamique
-            </h3>
+          <div className="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 shadow-2xl space-y-4 animate-fadeIn border border-[#ebebeb]">
+            <div className="flex items-center gap-2">
+              <div className="w-8 h-8 rounded-xl bg-[#fff0f3] text-[#ff385c] flex items-center justify-center font-bold">
+                <FileSpreadsheet className="w-4 h-4" />
+              </div>
+              <h3 className="text-base font-bold text-[#222222]">Nouveau Modèle de Formulaire</h3>
+            </div>
 
             {formError && (
-              <div className="p-3 rounded-xl bg-[#fff0f3] border border-[#ffd1da] text-xs text-[#c13515] flex items-center gap-2">
-                <AlertCircle className="w-4 h-4 text-[#c13515] shrink-0" />
+              <div className="flex items-center gap-2 p-3 bg-[#fff0f3] border border-[#ffd1da] rounded-xl text-xs font-semibold text-[#c13515]">
+                <AlertCircle className="w-4 h-4 shrink-0" />
                 <span>{formError}</span>
               </div>
             )}
 
             <div>
-              <label className="block text-xs font-bold text-[#222222] mb-1">
-                Nom du modèle *
-              </label>
+              <label className="block text-xs font-bold text-[#222222] mb-1">Nom du formulaire *</label>
               <input
                 type="text"
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                placeholder="ex: Serveur Kubernetes & Cluster Prod"
+                placeholder="ex: Serveur Linux Dédié, Compte Bancaire, Clé API..."
                 className="w-full p-2.5 border border-[#dddddd] rounded-xl text-xs text-[#222222] focus:outline-none focus:border-[#ff385c]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-[#222222] mb-1">
-                Catégorie *
-              </label>
+              <label className="block text-xs font-bold text-[#222222] mb-1">Description</label>
+              <input
+                type="text"
+                value={description}
+                onChange={(e) => setDescription(e.target.value)}
+                placeholder="ex: Identifiants root, clés SSH, ports et configurations"
+                className="w-full p-2.5 border border-[#dddddd] rounded-xl text-xs text-[#222222] focus:outline-none focus:border-[#ff385c]"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-[#222222] mb-1">Catégorie associée *</label>
               <select
                 value={categoryId}
                 onChange={(e) => setCategoryId(e.target.value)}
-                className="w-full p-2.5 border border-[#dddddd] rounded-xl text-xs text-[#222222] font-semibold"
+                className="w-full p-2.5 border border-[#dddddd] rounded-xl text-xs text-[#222222] font-semibold focus:outline-none focus:border-[#ff385c]"
+                required
               >
-                <option value="">Sélectionnez une catégorie...</option>
+                <option value="">Sélectionnez une catégorie (Infrastructure, Finances...)</option>
                 {categories.map((c: any) => (
                   <option key={c.id} value={c.id}>
                     {c.name}
@@ -267,86 +404,76 @@ export default function FormsPage() {
               </select>
             </div>
 
-            <div>
-              <label className="block text-xs font-bold text-[#222222] mb-1">
-                Description
-              </label>
-              <textarea
-                rows={2}
-                value={description}
-                onChange={(e) => setDescription(e.target.value)}
-                placeholder="Notes explicatives sur l'usage de ce modèle..."
-                className="w-full p-2.5 border border-[#dddddd] rounded-xl text-xs text-[#222222] focus:outline-none focus:border-[#ff385c]"
-              />
-            </div>
-
             {/* Dynamic Fields Builder */}
-            <div>
-              <div className="flex items-center justify-between mb-2">
-                <label className="block text-xs font-bold text-[#222222]">
-                  Champs du formulaire ({fields.length})
-                </label>
+            <div className="space-y-3 pt-3 border-t border-[#ebebeb]">
+              <div className="flex items-center justify-between">
+                <label className="block text-xs font-bold text-[#222222]">Champs du Formulaire</label>
                 <button
                   type="button"
                   onClick={addField}
-                  className="text-xs font-bold text-[#ff385c] flex items-center gap-1 hover:underline"
+                  className="px-3 py-1 bg-[#fff0f3] text-[#ff385c] rounded-full text-xs font-bold hover:bg-[#ffe5ea] transition-colors inline-flex items-center gap-1 border border-[#ffd1da]"
                 >
-                  <Plus className="w-3.5 h-3.5" />
+                  <Plus className="w-3 h-3" />
                   <span>Ajouter un champ</span>
                 </button>
               </div>
 
-              <div className="space-y-2 max-h-56 overflow-y-auto p-1">
+              <div className="space-y-2 max-h-60 overflow-y-auto pr-1">
                 {fields.map((field, idx) => (
                   <div
                     key={idx}
-                    className="flex items-center gap-2 bg-[#f7f7f7] p-2.5 rounded-xl border border-[#ebebeb]"
+                    className="flex items-center gap-2 p-2.5 bg-[#f7f7f7] rounded-2xl border border-[#ebebeb]"
                   >
                     <input
                       type="text"
-                      required
+                      placeholder="Libellé du champ (ex: Mot de passe)"
                       value={field.label}
                       onChange={(e) => updateField(idx, 'label', e.target.value)}
-                      placeholder="Nom du champ (ex: Port SSH)"
-                      className="flex-1 p-2 bg-white border border-[#dddddd] rounded-lg text-xs text-[#222222]"
+                      className="flex-1 p-1.5 border border-[#dddddd] rounded-xl text-xs text-[#222222] bg-white focus:outline-none focus:border-[#ff385c]"
+                      required
                     />
+
                     <select
                       value={field.type}
                       onChange={(e) => updateField(idx, 'type', e.target.value)}
-                      className="p-2 bg-white border border-[#dddddd] rounded-lg text-xs text-[#222222] font-semibold"
+                      className="p-1.5 border border-[#dddddd] rounded-xl text-xs text-[#222222] bg-white focus:outline-none focus:border-[#ff385c]"
                     >
-                      <option value="TEXT">Texte</option>
+                      <option value="TEXT">Texte simple</option>
                       <option value="PASSWORD">Mot de passe / Secret</option>
                       <option value="NUMBER">Nombre</option>
                       <option value="EMAIL">Email</option>
-                      <option value="TEXTAREA">Zone de texte</option>
+                      <option value="URL">URL / Lien</option>
+                      <option value="TEXTAREA">Zone de texte (Multi-lignes)</option>
                     </select>
-                    <label className="flex items-center gap-1 text-[11px] font-semibold text-[#484848] cursor-pointer">
+
+                    <label className="flex items-center gap-1 text-xs text-[#484848] font-bold cursor-pointer shrink-0">
                       <input
                         type="checkbox"
                         checked={field.required}
                         onChange={(e) => updateField(idx, 'required', e.target.checked)}
-                        className="accent-[#ff385c]"
+                        className="rounded text-[#ff385c] focus:ring-[#ff385c]"
                       />
                       <span>Requis</span>
                     </label>
+
                     <button
                       type="button"
                       onClick={() => removeField(idx)}
-                      className="p-1.5 text-red-500 hover:bg-red-50 rounded-lg"
+                      disabled={fields.length <= 1}
+                      className="p-1 text-red-500 hover:bg-red-50 rounded-lg disabled:opacity-30"
                     >
-                      <Trash2 className="w-4 h-4" />
+                      <Trash2 className="w-3.5 h-3.5" />
                     </button>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="pt-3 flex items-center justify-end gap-2.5 border-t border-[#ebebeb]">
+            <div className="flex justify-end gap-2.5 pt-4 border-t border-[#ebebeb]">
               <button
                 type="button"
                 onClick={() => setIsModalOpen(false)}
-                className="px-4 py-2 text-xs font-bold text-[#484848] hover:bg-[#f7f7f7] rounded-full border border-[#dddddd]"
+                className="px-4 py-2 rounded-full text-xs font-bold text-[#484848] hover:bg-[#f7f7f7] border border-[#dddddd]"
               >
                 Annuler
               </button>
@@ -354,23 +481,23 @@ export default function FormsPage() {
                 type="button"
                 disabled={!name.trim() || createFormMutation.isPending}
                 onClick={() => createFormMutation.mutate()}
-                className="px-5 py-2.5 rounded-full text-xs font-bold text-white bg-gradient-to-r from-[#ff385c] to-[#e00b41] hover:opacity-95 disabled:opacity-50 transition-colors shadow-md shadow-[#ff385c]/25"
+                className="px-5 py-2.5 rounded-full text-xs font-bold text-white bg-gradient-to-r from-[#ff385c] to-[#e00b41] hover:opacity-95 disabled:opacity-50 shadow-md shadow-[#ff385c]/20"
               >
-                {createFormMutation.isPending ? 'Création...' : 'Créer le Formulaire'}
+                {createFormMutation.isPending ? 'Enregistrement...' : 'Créer le modèle'}
               </button>
             </div>
           </div>
         </div>
       )}
 
-      {/* Confirmation Modal: Delete Form */}
+      {/* Delete Confirmation Modal */}
       <ConfirmationModal
         isOpen={isDeleteModalOpen}
         onClose={() => setIsDeleteModalOpen(false)}
         onConfirm={() => deletingForm && deleteFormMutation.mutate(deletingForm.id)}
         title={`Supprimer le modèle "${deletingForm?.name}" ?`}
-        message="Cette action supprimera la définition de ce formulaire. Les enregistrements de coffre-fort existants utilisant ce formulaire conserveront leurs valeurs."
-        confirmText="Supprimer le Modèle"
+        message="Cette action supprimera le gabarit. Les données des coffres-forts existants restent conservées."
+        confirmText="Supprimer définitivement"
         variant="danger"
         isLoading={deleteFormMutation.isPending}
       />

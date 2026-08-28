@@ -13,6 +13,9 @@ import {
   Power,
   Trash2,
   Users,
+  ArrowUpDown,
+  ArrowUp,
+  ArrowDown,
 } from 'lucide-react';
 import { Pagination } from '@/components/ui/pagination';
 import { ConfirmationModal } from '@/components/ui/confirmation-modal';
@@ -23,6 +26,18 @@ export default function AdminCompaniesPage() {
   const [limit, setLimit] = useState(10);
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState<string>('');
+  const [sortBy, setSortBy] = useState<string>('createdAt');
+  const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>('desc');
+
+  const handleSort = (field: string) => {
+    if (sortBy === field) {
+      setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc');
+    } else {
+      setSortBy(field);
+      setSortOrder('asc');
+    }
+    setPage(1);
+  };
 
   // Plan override modal state
   const [editingCompany, setEditingCompany] = useState<any>(null);
@@ -49,11 +64,13 @@ export default function AdminCompaniesPage() {
 
   // Fetch companies
   const { data: responseData, isLoading } = useQuery({
-    queryKey: ['admin-companies', page, limit, search, statusFilter],
+    queryKey: ['admin-companies', page, limit, search, statusFilter, sortBy, sortOrder],
     queryFn: async () => {
       const params = new URLSearchParams({
         page: String(page),
         limit: String(limit),
+        sortBy,
+        sortOrder,
       });
       if (search) params.append('search', search);
       if (statusFilter) params.append('status', statusFilter);
@@ -180,11 +197,91 @@ export default function AdminCompaniesPage() {
           <table className="w-full text-left text-xs">
             <thead className="bg-[#f7f7f7] border-b border-[#ebebeb] text-[#717171] font-bold uppercase text-[10px]">
               <tr>
-                <th className="px-5 py-3.5">Entreprise</th>
-                <th className="px-5 py-3.5">Forfait Actif</th>
-                <th className="px-5 py-3.5">Membres</th>
-                <th className="px-5 py-3.5">Coffre-fort</th>
-                <th className="px-5 py-3.5">Statut</th>
+                <th
+                  onClick={() => handleSort('name')}
+                  className="px-5 py-3.5 cursor-pointer hover:text-[#222222] transition-colors select-none"
+                >
+                  <div className="flex items-center gap-1.5">
+                    <span>Entreprise (A-Z)</span>
+                    {sortBy === 'name' ? (
+                      sortOrder === 'asc' ? (
+                        <ArrowUp className="w-3.5 h-3.5 text-[#ff385c]" />
+                      ) : (
+                        <ArrowDown className="w-3.5 h-3.5 text-[#ff385c]" />
+                      )
+                    ) : (
+                      <ArrowUpDown className="w-3.5 h-3.5 text-gray-400" />
+                    )}
+                  </div>
+                </th>
+                <th
+                  onClick={() => handleSort('plan')}
+                  className="px-5 py-3.5 cursor-pointer hover:text-[#222222] transition-colors select-none"
+                >
+                  <div className="flex items-center gap-1.5">
+                    <span>Forfait Actif</span>
+                    {sortBy === 'plan' ? (
+                      sortOrder === 'asc' ? (
+                        <ArrowUp className="w-3.5 h-3.5 text-[#ff385c]" />
+                      ) : (
+                        <ArrowDown className="w-3.5 h-3.5 text-[#ff385c]" />
+                      )
+                    ) : (
+                      <ArrowUpDown className="w-3.5 h-3.5 text-gray-400" />
+                    )}
+                  </div>
+                </th>
+                <th
+                  onClick={() => handleSort('members')}
+                  className="px-5 py-3.5 cursor-pointer hover:text-[#222222] transition-colors select-none"
+                >
+                  <div className="flex items-center gap-1.5">
+                    <span>Membres</span>
+                    {sortBy === 'members' ? (
+                      sortOrder === 'asc' ? (
+                        <ArrowUp className="w-3.5 h-3.5 text-[#ff385c]" />
+                      ) : (
+                        <ArrowDown className="w-3.5 h-3.5 text-[#ff385c]" />
+                      )
+                    ) : (
+                      <ArrowUpDown className="w-3.5 h-3.5 text-gray-400" />
+                    )}
+                  </div>
+                </th>
+                <th
+                  onClick={() => handleSort('vault')}
+                  className="px-5 py-3.5 cursor-pointer hover:text-[#222222] transition-colors select-none"
+                >
+                  <div className="flex items-center gap-1.5">
+                    <span>Coffre-fort</span>
+                    {sortBy === 'vault' ? (
+                      sortOrder === 'asc' ? (
+                        <ArrowUp className="w-3.5 h-3.5 text-[#ff385c]" />
+                      ) : (
+                        <ArrowDown className="w-3.5 h-3.5 text-[#ff385c]" />
+                      )
+                    ) : (
+                      <ArrowUpDown className="w-3.5 h-3.5 text-gray-400" />
+                    )}
+                  </div>
+                </th>
+                <th
+                  onClick={() => handleSort('status')}
+                  className="px-5 py-3.5 cursor-pointer hover:text-[#222222] transition-colors select-none"
+                >
+                  <div className="flex items-center gap-1.5">
+                    <span>Statut</span>
+                    {sortBy === 'status' ? (
+                      sortOrder === 'asc' ? (
+                        <ArrowUp className="w-3.5 h-3.5 text-[#ff385c]" />
+                      ) : (
+                        <ArrowDown className="w-3.5 h-3.5 text-[#ff385c]" />
+                      )
+                    ) : (
+                      <ArrowUpDown className="w-3.5 h-3.5 text-gray-400" />
+                    )}
+                  </div>
+                </th>
                 <th className="px-5 py-3.5 text-right">Actions Super Admin</th>
               </tr>
             </thead>

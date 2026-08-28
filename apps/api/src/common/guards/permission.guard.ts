@@ -30,8 +30,10 @@ export class PermissionGuard implements CanActivate {
       throw new ForbiddenException('User context missing');
     }
 
-
     const userRole = user.role as Role;
+    if (userRole === Role.SUPER_ADMIN || (user.role as any) === 'SUPER_ADMIN') {
+      return true;
+    }
 
     const hasAllPermissions = requiredPermissions.every((permission) => {
       const allowedRoles = PERMISSIONS[permission];

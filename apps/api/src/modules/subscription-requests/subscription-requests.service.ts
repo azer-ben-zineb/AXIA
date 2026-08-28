@@ -265,12 +265,14 @@ export class SubscriptionRequestsService {
       throw new BadRequestException(`Cette demande est déjà traitée (${request.status}).`);
     }
 
+    const reason = dto?.reason?.trim() || "Demande rejetée par l'administrateur";
+
     await this.prisma.$transaction(async (tx) => {
       await tx.subscriptionRequest.update({
         where: { id },
         data: {
           status: Status.REJECTED,
-          rejectionReason: dto.reason,
+          rejectionReason: reason,
           reviewedBy: superAdminId,
           reviewedAt: new Date(),
         },
@@ -290,7 +292,7 @@ export class SubscriptionRequestsService {
           entityId: id,
           userId: superAdminId,
           companyId: request.companyId,
-          newValue: { reason: dto.reason },
+          newValue: { reason },
           result: AuditResult.SUCCESS,
         },
       });

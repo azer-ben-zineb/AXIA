@@ -34,8 +34,8 @@ export class CreateSubscriptionRequestDto {
 }
 
 export class RejectSubscriptionRequestDto {
-  @ApiProperty({ example: 'Informations de facturation invalides ou incomplètes' })
+  @ApiProperty({ example: 'Demande rejetée', required: false })
   @IsString()
-  @IsNotEmpty()
-  reason!: string;
+  @IsOptional()
+  reason?: string;
 }
