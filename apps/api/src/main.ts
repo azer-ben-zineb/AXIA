@@ -39,7 +39,7 @@ async function bootstrap() {
   );
 
   const config = new DocumentBuilder()
-    .setTitle('AXIAVault API')
+    .setTitle('AzerDataVolt API')
     .setDescription('Secure universal digital vault platform API with multi-tenant isolation, dynamic form engine, and Argon2 authentication.')
     .setVersion('1.0')
     .addBearerAuth()

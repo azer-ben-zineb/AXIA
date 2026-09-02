@@ -7,7 +7,7 @@ import {
 } from '@nestjs/common';
 import { Observable } from 'rxjs';
 import { UserPayload } from '../decorators/current-user.decorator';
-import { Role } from '@axiavault/shared';
+import { Role } from '@azerdatavolt/shared';
 
 @Injectable()
 export class TenantInterceptor implements NestInterceptor {

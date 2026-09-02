@@ -73,7 +73,7 @@ export default function CompanyPage() {
           Paramètres de l'Entreprise
         </h1>
         <p className="text-xs text-gray-500 font-medium mt-1">
-          Informations de votre organisation enregistrée dans AXIAVault.
+          Informations de votre organisation enregistrée dans AzerDataVolt.
         </p>
       </div>
 

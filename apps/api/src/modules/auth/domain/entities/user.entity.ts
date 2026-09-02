@@ -1,4 +1,4 @@
-import { Role, Status } from '@axiavault/shared';
+import { Role, Status } from '@azerdatavolt/shared';
 
 export class UserEntity {
   constructor(

@@ -1,5 +1,5 @@
 // ──────────────────────────────────────────────────────────────────
-// AXIAVault — Prisma Schema
+// AzerDataVolt — Prisma Schema
 // Shared-database, shared-schema multi-tenant model.
 // Every tenant-scoped table carries a mandatory `companyId` FK.
 // ──────────────────────────────────────────────────────────────────

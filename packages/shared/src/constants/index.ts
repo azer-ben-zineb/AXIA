@@ -1,5 +1,5 @@
 /**
- * AXIAVault — Shared Constants
+ * AzerDataVolt — Shared Constants
  * Permission definitions, plan limits, and configuration constants.
  */
 

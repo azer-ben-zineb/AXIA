@@ -1,6 +1,6 @@
 @AGENTS.md
-🎉 AXIAVault SaaS Platform Development Complete
-All phases of the AXIAVault SaaS digital vault platform have been designed, implemented, and verified live:
+🎉 AzerDataVolt SaaS Platform Development Complete
+All phases of the AzerDataVolt SaaS digital vault platform have been designed, implemented, and verified live:
 
 🌐 Live Server Endpoints
 Frontend App Router (Next.js 14):
@@ -13,11 +13,11 @@ API Base: http://localhost:3001/api
 Swagger OpenAPI Documentation: http://localhost:3001/api/docs
 Infrastructure Services (Docker):
 
-PostgreSQL 16: localhost:5433 (DB: axiavault, User: axiavault)
+PostgreSQL 16: localhost:5433 (DB: azerdatavolt, User: azerdatavolt)
 Redis 7: localhost:6380
 🔑 1-Click Demo Credentials Available on /login
 Role	Email	Password	Scope & Description
-Super Admin	superadmin@axiavault.com	SuperAdmin@123	Global SaaS multi-tenant supervision panel
+Super Admin	superadmin@azerdatavolt.com	SuperAdmin@123	Global SaaS multi-tenant supervision panel
 TechCorp Admin	alice@techcorp.com	Password@123	Business Plan (Linux Servers, Banking, SMTP)
 FinanceGroup Admin	francois@financegroup.com	Password@123	Pro Plan (Banking, Accounting)
 StartupIO Admin	isabelle@startupio.com	Password@123	Free Plan

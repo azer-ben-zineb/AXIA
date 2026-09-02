@@ -1,6 +1,6 @@
-# AXIAVault — Guide d'Installation & Déploiement
+# AzerDataVolt — Guide d'Installation & Déploiement
 
-Ce document détaille les instructions nécessaires pour installer, configurer et exécuter la plateforme **AXIAVault** en environnement de développement et de production.
+Ce document détaille les instructions nécessaires pour installer, configurer et exécuter la plateforme **AzerDataVolt** en environnement de développement et de production.
 
 ---
 
@@ -16,7 +16,7 @@ Ce document détaille les instructions nécessaires pour installer, configurer e
 
 ## 🛠️ Infrastructure Local (Docker)
 
- AXIAVault s'appuie sur deux services de données conteneurisés :
+ AzerDataVolt s'appuie sur deux services de données conteneurisés :
 1. **PostgreSQL 16** (Base de données relationnelle multi-tenant) avec l'extension `pg_trgm` activée.
 2. **Redis 7** (Cache d'agrégation, gestionnaire de sessions, liste noire de tokens JWT, OTP).
 
@@ -34,7 +34,7 @@ Vérifiez le statut des conteneurs :
 docker ps
 ```
 
-Vous devez voir `axiavault-postgres` (port `5433:5432`) et `axiavault-redis` (port `6380:6379`).
+Vous devez voir `azerdatavolt-postgres` (port `5433:5432`) et `azerdatavolt-redis` (port `6380:6379`).
 
 ---
 
@@ -49,11 +49,11 @@ NODE_ENV=development
 API_PORT=3001
 CORS_ORIGINS="http://localhost:3000"
 
-DATABASE_URL="postgresql://axiavault:axiavault_dev_password@localhost:5433/axiavault?schema=public"
+DATABASE_URL="postgresql://azerdatavolt:azerdatavolt_dev_password@localhost:5433/azerdatavolt?schema=public"
 REDIS_URL="redis://localhost:6380"
 
-JWT_ACCESS_SECRET="axiavault_super_secret_jwt_access_key_2026"
-JWT_REFRESH_SECRET="axiavault_super_secret_jwt_refresh_key_2026"
+JWT_ACCESS_SECRET="azerdatavolt_super_secret_jwt_access_key_2026"
+JWT_REFRESH_SECRET="azerdatavolt_super_secret_jwt_refresh_key_2026"
 JWT_ACCESS_EXPIRATION="15m"
 JWT_REFRESH_EXPIRATION="7d"
 
@@ -121,7 +121,7 @@ Sur la page de connexion (`http://localhost:3000/login`), vous pouvez utiliser l
 
 | Rôle | Email | Mot de passe | Description |
 | :--- | :--- | :--- | :--- |
-| **Super Admin** | `superadmin@axiavault.com` | `SuperAdmin@123` | Supervision globale multi-tenant |
+| **Super Admin** | `superadmin@azerdatavolt.com` | `SuperAdmin@123` | Supervision globale multi-tenant |
 | **Admin TechCorp** | `alice@techcorp.com` | `Password@123` | Entreprise Business (Serveurs Linux, Banques) |
 | **Admin FinanceGroup** | `francois@financegroup.com` | `Password@123` | Entreprise Pro (Banques, Comptabilité) |
 | **Admin StartupIO** | `isabelle@startupio.com` | `Password@123` | Entreprise Free |

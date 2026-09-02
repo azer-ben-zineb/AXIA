@@ -136,7 +136,7 @@ function SubscribeContent() {
               <span>Prochaines étapes :</span>
             </div>
             <p className="text-[#484848] leading-relaxed">
-              1. Un <strong>Super Administrateur AXIAVault</strong> examine vos informations d'entreprise.
+              1. Un <strong>Super Administrateur AzerDataVolt</strong> examine vos informations d'entreprise.
             </p>
             <p className="text-[#484848] leading-relaxed">
               2. Dès approbation, un <strong>lien d'activation sécurisé valable 1 heure</strong> sera envoyé à l'adresse <strong>{subscriberEmail}</strong>.

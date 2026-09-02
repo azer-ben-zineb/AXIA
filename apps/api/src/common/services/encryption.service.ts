@@ -10,9 +10,9 @@ export class EncryptionService {
   constructor(private readonly configService: ConfigService) {
     const masterSecret = this.configService.get<string>(
       'ENCRYPTION_MASTER_KEY',
-      'axiavault-master-encryption-key-32bytes-secret!',
+      'azerdatavolt-master-encryption-key-32bytes-secret!',
     );
-    this.key = crypto.scryptSync(masterSecret, 'axiavault-aes-256-salt', 32);
+    this.key = crypto.scryptSync(masterSecret, 'azerdatavolt-aes-256-salt', 32);
   }
 
   encrypt(text: string): string {

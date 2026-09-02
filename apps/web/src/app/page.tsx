@@ -250,7 +250,7 @@ export default function RootPage() {
 
       {/* Footer */}
       <footer className="py-8 text-center text-xs text-[#717171] border-t border-[#ebebeb] bg-white">
-        © {new Date().getFullYear()} AXIAVault SaaS. Tous droits réservés.
+        © {new Date().getFullYear()} AzerDataVolt SaaS. Tous droits réservés.
       </footer>
     </div>
   );

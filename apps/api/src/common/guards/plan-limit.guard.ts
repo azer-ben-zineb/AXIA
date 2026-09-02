@@ -8,7 +8,7 @@ import {
 import { Reflector } from '@nestjs/core';
 import { PrismaService } from '../../prisma/prisma.service';
 import { UserPayload } from '../decorators/current-user.decorator';
-import { Role } from '@axiavault/shared';
+import { Role } from '@azerdatavolt/shared';
 
 export type PlanLimitResource = 'users' | 'forms' | 'records';
 export const PLAN_LIMIT_RESOURCE_KEY = 'planLimitResource';

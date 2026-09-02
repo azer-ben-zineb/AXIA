@@ -1,6 +1,6 @@
 "use strict";
 /**
- * AXIAVault — Shared Enums
+ * AzerDataVolt — Shared Enums
  * Used across backend and frontend for type safety.
  */
 Object.defineProperty(exports, "__esModule", { value: true });

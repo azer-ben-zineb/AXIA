@@ -3,7 +3,7 @@ import {
   ICATEGORY_REPOSITORY,
 } from '../../domain/repositories/category.repository.interface';
 import type { ICategoryRepository } from '../../domain/repositories/category.repository.interface';
-import type { CreateCategoryInput, UpdateCategoryInput } from '@axiavault/shared';
+import type { CreateCategoryInput, UpdateCategoryInput } from '@azerdatavolt/shared';
 
 @Injectable()
 export class CategoriesService {

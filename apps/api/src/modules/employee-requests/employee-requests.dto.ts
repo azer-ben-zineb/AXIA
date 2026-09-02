@@ -1,6 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { IsEmail, IsEnum, IsNotEmpty, IsString, IsOptional } from 'class-validator';
-import { Role } from '@axiavault/shared';
+import { Role } from '@azerdatavolt/shared';
 
 export class CreateEmployeeRequestDto {
   @ApiProperty({ example: 'David Guetta', description: 'Employee full name' })

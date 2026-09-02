@@ -1,6 +1,6 @@
-# AXIAVault — Documentation Technique de l'API REST
+# AzerDataVolt — Documentation Technique de l'API REST
 
-Documentation des points de terminaison de l'API AXIAVault.
+Documentation des points de terminaison de l'API AzerDataVolt.
 
 ---
 
@@ -51,7 +51,7 @@ Authentification unifiée pour tous les rôles (`SUPER_ADMIN`, `ADMIN`, `MANAGER
 - **Body :**
   ```json
   {
-    "email": "superadmin@axiavault.com",
+    "email": "superadmin@azerdatavolt.com",
     "password": "SuperAdmin@123"
   }
   ```
@@ -61,7 +61,7 @@ Authentification unifiée pour tous les rôles (`SUPER_ADMIN`, `ADMIN`, `MANAGER
     "accessToken": "eyJhbGci...",
     "user": {
       "id": "usr_01...",
-      "email": "superadmin@axiavault.com",
+      "email": "superadmin@azerdatavolt.com",
       "name": "Super Admin",
       "role": "SUPER_ADMIN",
       "companyId": null

@@ -1,5 +1,5 @@
 ================================================================================
-                   AXIAVAULT — COMPTES DE DÉMONSTRATION
+                   AZERDATAVOLT — COMPTES DE DÉMONSTRATION
 ================================================================================
 
 Total des comptes: 141
@@ -10,7 +10,7 @@ Mot de passe Super Admin:                   SuperAdmin@123
 1. COMPTE SUPER ADMINISTRATEUR (Accès Global)
 --------------------------------------------------------------------------------
 Nom:      Super Administrateur
-Email:    superadmin@axiavault.com
+Email:    superadmin@azerdatavolt.com
 Password: SuperAdmin@123
 Rôle:     SUPER_ADMIN
 Portail:  /dashboard/admin

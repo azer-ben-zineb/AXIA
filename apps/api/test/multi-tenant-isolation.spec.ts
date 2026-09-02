@@ -1,6 +1,6 @@
 import { TenantInterceptor } from '../src/common/interceptors/tenant.interceptor';
 import { ForbiddenException, ExecutionContext } from '@nestjs/common';
-import { Role } from '@axiavault/shared';
+import { Role } from '@azerdatavolt/shared';
 
 describe('TenantInterceptor - Multi-Tenant Isolation Verification', () => {
   let interceptor: TenantInterceptor;

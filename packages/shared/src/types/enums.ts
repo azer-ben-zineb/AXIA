@@ -1,5 +1,5 @@
 /**
- * AXIAVault — Shared Enums
+ * AzerDataVolt — Shared Enums
  * Used across backend and frontend for type safety.
  */
 

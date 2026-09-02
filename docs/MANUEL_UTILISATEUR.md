@@ -1,6 +1,6 @@
-# AXIAVault — Manuel d'Utilisation & Guide d'Architecture
+# AzerDataVolt — Manuel d'Utilisation & Guide d'Architecture
 
-Bienvenue dans le manuel d'utilisation d'**AXIAVault**, la plateforme SaaS multi-tenant de gestion sécurisée des informations sensibles d'entreprise.
+Bienvenue dans le manuel d'utilisation d'**AzerDataVolt**, la plateforme SaaS multi-tenant de gestion sécurisée des informations sensibles d'entreprise.
 
 ---
 
@@ -12,8 +12,8 @@ L'application **ne comporte plus d'inscription publique libre**. L'accès est st
 sequenceDiagram
     autonumber
     actor V as Entreprise Visiteur
-    participant Web as AXIAVault Web
-    participant API as AXIAVault API
+    participant Web as AzerDataVolt Web
+    participant API as AzerDataVolt API
     actor SA as Super Administrateur
     actor AD as Admin Entreprise
 
@@ -39,7 +39,7 @@ sequenceDiagram
 
 ## 👥 2. Matrice des Rôles et Menus de Navigation
 
-AXIAVault adapte automatiquement son interface et ses menus latéraux en fonction du rôle connecté :
+AzerDataVolt adapte automatiquement son interface et ses menus latéraux en fonction du rôle connecté :
 
 | Rôle | Menu Latéral & Parcours Utilisateur |
 | :--- | :--- |
@@ -76,7 +76,7 @@ Pour vos tests d'évaluation, les comptes suivants sont actifs :
 
 | Rôle | Email | Mot de Passe |
 | :--- | :--- | :--- |
-| **Super Admin** | `superadmin@axiavault.com` | `SuperAdmin@123` |
+| **Super Admin** | `superadmin@azerdatavolt.com` | `SuperAdmin@123` |
 | **Admin Entreprise** | `admin@techcorp.com` | `Password@123` |
 | **Manager** | `manager@techcorp.com` | `Password@123` |
 | **Utilisateur** | `user@techcorp.com` | `Password@123` |

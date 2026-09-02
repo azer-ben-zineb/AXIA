@@ -1,5 +1,5 @@
 /**
- * AXIAVault — Shared Zod Schemas
+ * AzerDataVolt — Shared Zod Schemas
  * Validation schemas used by both backend (NestJS) and frontend (React Hook Form).
  */
 

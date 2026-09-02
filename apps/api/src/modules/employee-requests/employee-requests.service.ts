@@ -17,7 +17,7 @@ import {
   AuditAction,
   EntityType,
   AuditResult,
-} from '@axiavault/shared';
+} from '@azerdatavolt/shared';
 import { v4 as uuidv4 } from 'uuid';
 
 @Injectable()

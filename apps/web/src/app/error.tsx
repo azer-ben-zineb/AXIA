@@ -72,7 +72,7 @@ export default function Error({
         </div>
 
         <p className="text-[11px] text-gray-400 pt-4 font-mono">
-          AXIAVault &copy; {new Date().getFullYear()}
+          AzerDataVolt &copy; {new Date().getFullYear()}
         </p>
       </div>
     </div>

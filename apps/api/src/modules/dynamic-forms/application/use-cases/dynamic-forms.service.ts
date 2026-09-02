@@ -10,7 +10,7 @@ import {
   IDYNAMIC_FORM_REPOSITORY,
 } from '../../domain/repositories/dynamic-form.repository.interface';
 import type { IDynamicFormRepository } from '../../domain/repositories/dynamic-form.repository.interface';
-import type { CreateDynamicFormInput, UpdateDynamicFormInput } from '@axiavault/shared';
+import type { CreateDynamicFormInput, UpdateDynamicFormInput } from '@azerdatavolt/shared';
 
 @Injectable()
 export class DynamicFormsService {

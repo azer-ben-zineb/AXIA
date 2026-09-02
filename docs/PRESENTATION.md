@@ -1,8 +1,8 @@
-# AXIAVault — Document de Présentation pour Soutenance de Stage
+# AzerDataVolt — Document de Présentation pour Soutenance de Stage
 
 ## 📌 Présentation du Projet
 
-**AXIAVault** est une plateforme SaaS (Software as a Service) de coffre-fort numérique universel conçue pour permettre aux entreprises de stocker, structurer, partager et auditer de manière ultra-sécurisée leurs informations sensibles :
+**AzerDataVolt** est une plateforme SaaS (Software as a Service) de coffre-fort numérique universel conçue pour permettre aux entreprises de stocker, structurer, partager et auditer de manière ultra-sécurisée leurs informations sensibles :
 
 - Identifiants de serveurs (Linux, Windows, Docker, Kubernetes)
 - Comptes et coordonnées bancaires (IBAN, BIC, PIN)
@@ -22,7 +22,7 @@ Le backend est organisé en couches strictement isolées :
 - **Presentation**: Contrôleurs REST, décorateurs Swagger, filtres d'exceptions et gardes d'interception.
 
 ### 2. Moteur de Formulaires Dynamiques avec Validation Zod à la Volée
-Contrairement aux coffres-forts statiques traditionnels, AXIAVault permet de définir dynamiquement des types de fiches personnalisées. Le système génère automatiquement à l'exécution un schéma de validation Zod qui garantit l'intégrité et le formatage exact de chaque valeur saisie.
+Contrairement aux coffres-forts statiques traditionnels, AzerDataVolt permet de définir dynamiquement des types de fiches personnalisées. Le système génère automatiquement à l'exécution un schéma de validation Zod qui garantit l'intégrité et le formatage exact de chaque valeur saisie.
 
 ### 3. Isolation Multi-Tenant Hermétique
 Toutes les tables d'entreprise contiennent une colonne obligatoire `companyId`. L'intercepteur `TenantInterceptor` et le middleware Prisma verrouillent automatiquement la portée des requêtes SQL à l'entreprise de l'utilisateur connecté, empêchant toute fuite cross-tenant.

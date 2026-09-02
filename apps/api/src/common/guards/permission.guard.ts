@@ -5,7 +5,7 @@ import {
   ForbiddenException,
 } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
-import { Permission, PERMISSIONS, Role } from '@axiavault/shared';
+import { Permission, PERMISSIONS, Role } from '@azerdatavolt/shared';
 import { PERMISSIONS_KEY } from '../decorators/permissions.decorator';
 import { UserPayload } from '../decorators/current-user.decorator';
 

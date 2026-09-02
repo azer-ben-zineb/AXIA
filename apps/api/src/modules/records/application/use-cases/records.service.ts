@@ -3,7 +3,7 @@ import { IRECORD_REPOSITORY } from '../../domain/repositories/record.repository.
 import type { IRecordRepository } from '../../domain/repositories/record.repository.interface';
 import { DynamicFormsService } from '../../../dynamic-forms/application/use-cases/dynamic-forms.service';
 import { EncryptionService } from '../../../../common/services/encryption.service';
-import type { CreateRecordInput, UpdateRecordInput } from '@axiavault/shared';
+import type { CreateRecordInput, UpdateRecordInput } from '@azerdatavolt/shared';
 
 @Injectable()
 export class RecordsService {

@@ -10,8 +10,8 @@ import {
   IUSER_REPOSITORY,
 } from '../../domain/repositories/user.repository.interface';
 import type { IUserRepository } from '../../domain/repositories/user.repository.interface';
-import type { CreateUserInput, UpdateUserInput } from '@axiavault/shared';
-import { Role } from '@axiavault/shared';
+import type { CreateUserInput, UpdateUserInput } from '@azerdatavolt/shared';
+import { Role } from '@azerdatavolt/shared';
 
 @Injectable()
 export class UsersService {

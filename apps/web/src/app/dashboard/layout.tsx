@@ -26,7 +26,7 @@ export default function DashboardLayout({
         <div className="flex flex-col items-center gap-3">
           <div className="w-12 h-12 border-4 border-[#92174D] border-t-transparent rounded-full animate-spin" />
           <p className="text-xs font-bold text-gray-500 uppercase tracking-wider">
-            Chargement d'AXIAVault...
+            Chargement d'AzerDataVolt...
           </p>
         </div>
       </div>

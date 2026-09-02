@@ -1,7 +1,7 @@
 {
-  "name": "@axiavault/shared",
+  "name": "@azerdatavolt/shared",
   "version": "1.0.0",
-  "description": "Shared types, schemas, and constants for AXIAVault",
+  "description": "Shared types, schemas, and constants for AzerDataVolt",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {

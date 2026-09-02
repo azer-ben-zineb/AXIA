@@ -1,10 +1,10 @@
 ================================================================================
-                    AXIAVAULT — COMPTES DE DÉMONSTRATION
+                    AZERDATAVOLT — COMPTES DE DÉMONSTRATION
 ================================================================================
 
 SUPER ADMIN
 --------------------------------------------------------------------------------
-  Email:    superadmin@axiavault.com
+  Email:    superadmin@azerdatavolt.com
   Password: SuperAdmin@123
   Role:     SUPER_ADMIN
   Access:   Contrôle total de la plateforme, gestion de toutes les entreprises
@@ -235,7 +235,7 @@ COMPTES ENTREPRISES (Mot de passe pour tous: Password@123)
 ================================================================================
 RÉFÉRENCE RAPIDE
 --------------------------------------------------------------------------------
-  Super Admin:  superadmin@axiavault.com  / SuperAdmin@123
+  Super Admin:  superadmin@azerdatavolt.com  / SuperAdmin@123
   First Admin:  admin@techcorp.com        / Password@123
   First Mgr:    manager@techcorp.com      / Password@123
   First User:   user@techcorp.com         / Password@123

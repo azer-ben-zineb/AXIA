@@ -19,7 +19,7 @@
     "forceConsistentCasingInFileNames": false,
     "noFallthroughCasesInSwitch": false,
     "paths": {
-      "@axiavault/shared": ["../../packages/shared/dist/index"]
+      "@azerdatavolt/shared": ["../../packages/shared/dist/index"]
     }
   }
 }

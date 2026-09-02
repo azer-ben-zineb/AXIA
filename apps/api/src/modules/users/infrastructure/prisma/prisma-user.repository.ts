@@ -2,7 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { PrismaService } from '../../../../prisma/prisma.service';
 import { IUserRepository } from '../../domain/repositories/user.repository.interface';
 import { UserEntity } from '../../../auth/domain/entities/user.entity';
-import { Role, Status } from '@axiavault/shared';
+import { Role, Status } from '@azerdatavolt/shared';
 
 @Injectable()
 export class PrismaUserRepository implements IUserRepository {

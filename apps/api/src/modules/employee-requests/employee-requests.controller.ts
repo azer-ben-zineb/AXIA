@@ -23,7 +23,7 @@ import {
 import { CurrentUser, UserPayload } from '../../common/decorators/current-user.decorator';
 import { RequirePermissions } from '../../common/decorators/permissions.decorator';
 import { PermissionGuard } from '../../common/guards/permission.guard';
-import { Status, Role } from '@axiavault/shared';
+import { Status, Role } from '@azerdatavolt/shared';
 
 @ApiTags('Employee Requests')
 @ApiBearerAuth()

@@ -1,6 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { IsEmail, IsEnum, IsNotEmpty, IsOptional, IsString } from 'class-validator';
-import { PlanTier } from '@axiavault/shared';
+import { PlanTier } from '@azerdatavolt/shared';
 
 export class CreateSubscriptionRequestDto {
   @ApiProperty({ example: 'Acme Innovation SAS', description: 'Company name' })

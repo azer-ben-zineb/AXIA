@@ -1,6 +1,6 @@
 "use strict";
 /**
- * AXIAVault — Shared Constants
+ * AzerDataVolt — Shared Constants
  * Permission definitions, plan limits, and configuration constants.
  */
 Object.defineProperty(exports, "__esModule", { value: true });

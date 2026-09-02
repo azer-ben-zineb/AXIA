@@ -24,7 +24,7 @@ import { Public } from '../../common/decorators/public.decorator';
 import { CurrentUser, UserPayload } from '../../common/decorators/current-user.decorator';
 import { RequirePermissions } from '../../common/decorators/permissions.decorator';
 import { PermissionGuard } from '../../common/guards/permission.guard';
-import { Status } from '@axiavault/shared';
+import { Status } from '@azerdatavolt/shared';
 
 @ApiTags('Subscription Requests')
 @Controller('subscription-requests')

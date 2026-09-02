@@ -22,7 +22,7 @@ import {
   ResetPasswordDto,
 } from '../dto/auth.dto';
 import { UserEntity } from '../../domain/entities/user.entity';
-import { Role, Status, AuditAction, EntityType, AuditResult } from '@axiavault/shared';
+import { Role, Status, AuditAction, EntityType, AuditResult } from '@azerdatavolt/shared';
 
 export interface AuthTokens {
   accessToken: string;

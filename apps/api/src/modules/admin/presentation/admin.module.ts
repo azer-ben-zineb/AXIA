@@ -14,7 +14,7 @@ import { ApiTags, ApiOperation, ApiBearerAuth } from '@nestjs/swagger';
 import { PrismaService } from '../../../prisma/prisma.service';
 import { RequirePermissions } from '../../../common/decorators/permissions.decorator';
 import { PermissionGuard } from '../../../common/guards/permission.guard';
-import { Status, Role } from '@axiavault/shared';
+import { Status, Role } from '@azerdatavolt/shared';
 
 @Injectable()
 export class AdminService {

@@ -169,7 +169,7 @@ function ActivateContent() {
           <Shield className="w-6 h-6 fill-current stroke-none" />
         </div>
         <h2 className="text-2xl font-black text-[#222222] tracking-tight">
-          Activez votre compte <span className="text-[#ff385c]">AXIAVault</span>
+          Activez votre compte <span className="text-[#ff385c]">AzerDataVolt</span>
         </h2>
         <p className="mt-1 text-xs text-[#717171] font-medium">
           Définissez votre mot de passe pour finaliser l'ouverture de votre espace

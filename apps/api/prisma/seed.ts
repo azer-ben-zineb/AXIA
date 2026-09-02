@@ -1,5 +1,5 @@
 /**
- * AXIAVault — Large Database Seed Script
+ * AzerDataVolt — Large Database Seed Script
  * Populates the Super Admin database with 120+ accounts, 40+ companies,
  * subscription requests, employee requests, dynamic forms, and vault records.
  */
@@ -88,7 +88,7 @@ const LAST_NAMES = [
 ];
 
 async function main() {
-  console.log('🌱 Starting Large Seed for AXIAVault (120+ Accounts)...\n');
+  console.log('🌱 Starting Large Seed for AzerDataVolt (120+ Accounts)...\n');
 
   // ─── 0. Cleanup ───
   console.log('🧹 Cleaning existing data...');
@@ -162,14 +162,14 @@ async function main() {
   const superAdmin = await prisma.user.create({
     data: {
       name: 'Super Administrateur',
-      email: 'superadmin@axiavault.com',
+      email: 'superadmin@azerdatavolt.com',
       password: superAdminPass,
       role: Role.SUPER_ADMIN,
       companyId: null,
       status: Status.ACTIVE,
     },
   });
-  console.log(`  ✅ Created Super Admin: superadmin@axiavault.com\n`);
+  console.log(`  ✅ Created Super Admin: superadmin@azerdatavolt.com\n`);
 
   // ─── 3. Create 40 Companies & 120+ Users ───
   console.log('🏢 Creating 40 companies & 120+ active accounts...');
@@ -498,7 +498,7 @@ async function main() {
   console.log('════════════════════════════════════════════════════════════');
   console.log('🎉 LARGE SEED COMPLETED SUCCESSFULLY!');
   console.log(`📊 Summary:`);
-  console.log(`   👑 Super Admin: 1 account (superadmin@axiavault.com / SuperAdmin@123)`);
+  console.log(`   👑 Super Admin: 1 account (superadmin@azerdatavolt.com / SuperAdmin@123)`);
   console.log(`   🏢 Companies:   40 active companies`);
   console.log(`   👤 Users:       ${totalUsersCreated} total users (Password: Password@123)`);
   console.log(`   📨 Sub. Req.:   ${SUB_CANDIDATES.length} subscription requests (including azer.benzineb@gmail.com)`);

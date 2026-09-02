@@ -477,7 +477,7 @@ export default function UsersPage() {
             </div>
 
             <p className="text-xs text-[#717171] leading-relaxed">
-              Cette demande sera transmise au <strong>Super Administrateur AXIAVault</strong>. Après validation selon les quotas de votre abonnement, un lien d'activation sécurisé (1h) sera envoyé.
+              Cette demande sera transmise au <strong>Super Administrateur AzerDataVolt</strong>. Après validation selon les quotas de votre abonnement, un lien d'activation sécurisé (1h) sera envoyé.
             </p>
 
             {requestSuccessMessage && (

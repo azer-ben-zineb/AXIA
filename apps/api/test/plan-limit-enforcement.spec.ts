@@ -1,6 +1,6 @@
 import { PlanLimitGuard } from '../src/common/guards/plan-limit.guard';
 import { ForbiddenException, ExecutionContext } from '@nestjs/common';
-import { Role } from '@axiavault/shared';
+import { Role } from '@azerdatavolt/shared';
 
 describe('PlanLimitGuard - Subscription Limits Enforcement', () => {
   let guard: PlanLimitGuard;
